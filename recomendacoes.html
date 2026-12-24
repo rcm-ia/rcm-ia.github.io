@@ -1191,4 +1191,4 @@ td ul.hoje{min-width:240px}
     if (d > -60) rail.scrollTop += d + rail.clientHeight / 3;
   })();
 })();
-</script></body></html>
+</script><script id="menu-fecha">(function(){var r=document.querySelector('.rail'),b=document.querySelector('.menu-mob');if(!r||!b)return;function f(){r.classList.remove('aberto');b.setAttribute('aria-expanded','false')}document.addEventListener('click',function(e){if(!r.classList.contains('aberto')||r.contains(e.target)||b.contains(e.target))return;e.preventDefault();e.stopPropagation();f()},true);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&r.classList.contains('aberto')){f();b.focus()}});r.addEventListener('click',function(e){if(e.target.closest('a'))b.setAttribute('aria-expanded','false')})})()</script></body></html>
