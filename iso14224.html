@@ -1,0 +1,1077 @@
+<!DOCTYPE html><html lang='pt-BR'><head><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>ISO 14224 · RCM-IA</title><meta name='color-scheme' content='light dark'><script>try{var t=localStorage.getItem('rcmia-tema');if(t==='escuro'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.tema='escuro'}catch(e){}</script><style>
+:root{
+  --rail:#0e3a46;--rail-2:#13495a;--rail-ink:#e6eff1;--rail-mute:#a9c3c9;
+  --chao:#edf1f2;--sup:#fff;--tinta:#162226;--mudo:#55636a;--linha:#d3dcdf;--linha-2:#e5ebed;
+  --amb:#f0a81c;--amb-2:#fdf1d6;--pet:#0e3a46;--pet-2:#e4eef0;
+  --w52:#b8c0c3;--w12:#efcf72;--w4:#e2722b;
+  --ruim:#b3261e;--ruim-2:#fbe9e7;--bom:#25683f;--bom-2:#e4f2ea;--neutro:#4f5e64;
+  --r:10px;--sombra:0 1px 2px rgba(20,26,28,.05),0 6px 18px -10px rgba(20,26,28,.16);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font:15px/1.55 var(--fonte);color:var(--tinta);background:var(--chao);font-variant-numeric:tabular-nums}
+::selection{background:var(--amb);color:#1d2326}
+a{color:var(--pet);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--amb);outline-offset:2px;border-radius:4px}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.rail{background:var(--rail);color:var(--rail-ink);position:sticky;top:0;height:100vh;overflow-y:auto;padding:18px 14px 24px;display:flex;flex-direction:column;gap:18px;scrollbar-color:var(--rail-2) transparent}
+.marca{display:flex;gap:10px;align-items:center;padding:2px 6px 10px;border-bottom:1px solid var(--rail-2)}
+.marca svg{flex:none}
+.marca b{display:block;font:700 17px/1.1 var(--fonte-d);letter-spacing:.02em}
+.marca small{color:var(--rail-mute);font-size:12px}
+.rail .grupo{margin:0 0 6px 8px;font:600 12.5px/1 var(--fonte);letter-spacing:.08em;text-transform:uppercase;color:var(--rail-mute)}
+.rail nav{display:flex;flex-direction:column;flex-wrap:nowrap;gap:2px;position:static;background:none;border:0;padding:0;z-index:auto}
+.rail svg,.menu-mob svg,.atalho svg{width:auto;max-width:none;background:none;border:0}
+.rail a{display:flex;align-items:center;gap:10px;color:var(--rail-ink);text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:500;font-size:14.5px;transition:background .2s var(--ease)}
+.rail a svg{flex:none;opacity:.85}
+.rail a:hover{background:var(--rail-2)}
+.rail a[aria-current=page]{background:var(--amb);color:#1d2326;font-weight:600}
+.rail a[aria-current=page] svg{opacity:1}
+.rail .sub a{padding:5px 10px 5px 38px;font-size:13.5px;color:var(--rail-mute)}
+.rail .sub a:hover{color:var(--rail-ink)}
+.rail .rodape{margin-top:auto;font-size:12px;color:var(--rail-mute);padding:0 8px}
+.menu-mob{display:none}
+.conteudo{min-width:0}
+.topo-pg{padding:26px 36px 18px;background:var(--sup);border-bottom:1px solid var(--linha)}
+.topo-pg h1{margin:0;font:700 clamp(24px,2.4vw,32px)/1.15 var(--fonte-d);letter-spacing:-.005em;text-wrap:balance}
+.topo-pg p{margin:6px 0 0;color:var(--mudo);max-width:90ch}
+.miolo{padding:22px 36px 64px;max-width:1500px}
+.bloco{background:var(--sup);border:1px solid var(--linha);border-radius:var(--r);padding:18px 20px;margin:0 0 20px;box-shadow:var(--sombra)}
+.bloco>h2,.bloco>header h2{margin:0 0 4px;font:700 21px/1.2 var(--fonte-d)}
+.bloco>p.sub,.bloco header p{margin:0 0 14px;color:var(--mudo)}
+h3{font:600 16.5px/1.3 var(--fonte);margin:18px 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:4px 0 6px}
+.kpi{border:1px solid var(--linha);border-radius:8px;padding:12px 14px;background:var(--sup)}
+.kpi b{display:block;font:700 26px/1.1 var(--fonte-d);color:var(--pet)}
+.kpi span{color:var(--mudo);font-size:13.5px}
+.kpi.alerta b{color:var(--ruim)}.kpi.ok b{color:var(--bom)}
+.legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mudo);margin:6px 0 10px}
+.legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.c52{background:var(--w52)}.c12{background:var(--w12)}.c4{background:var(--w4)}
+.tend{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:13px;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.tend.piorando{background:var(--ruim-2);color:var(--ruim)}.tend.melhorando{background:var(--bom-2);color:var(--bom)}.tend.estável{background:#eef1f2;color:var(--neutro)}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:600;background:var(--pet-2);color:var(--pet)}
+.pill.amb{background:var(--amb-2);color:#7a5200}.pill.ruim{background:var(--ruim-2);color:var(--ruim)}.pill.bom{background:var(--bom-2);color:var(--bom)}
+.grade2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
+.grade3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.cartao{border:1px solid var(--linha);border-radius:8px;padding:12px 14px;background:var(--sup)}
+.cartao h3{margin:0 0 6px;font:600 15px/1.3 var(--fonte)}
+.foco-box{outline:2px dashed var(--pet);outline-offset:3px;border-radius:6px}
+svg.graf{width:100%;height:auto;display:block}
+svg.graf text{font:12px var(--fonte);fill:#38464c}
+svg.graf .val{font:600 12px var(--fonte);fill:#38464c}
+.nota{font-size:13px;color:var(--mudo);margin:8px 0 0}
+.aviso{border:1px solid #ecd08a;background:var(--amb-2);border-radius:8px;padding:10px 14px;font-size:14px;margin:0 0 16px}
+
+.abas{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--linha);margin:0 0 16px}
+.abas button{font:600 14.5px var(--fonte);background:none;border:0;border-bottom:3px solid transparent;padding:9px 14px;color:var(--mudo);cursor:pointer;min-height:44px}
+.abas button[aria-selected=true]{color:var(--pet);border-bottom-color:var(--amb)}
+.abas button:hover{color:var(--tinta)}
+[role=tabpanel][hidden]{display:none}
+
+.lista{margin:6px 0 4px}
+.barra-lista{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.barra-lista .busca{position:relative;flex:1 1 220px;max-width:340px}
+.barra-lista .busca svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--mudo)}
+.barra-lista input,.barra-lista select{font:14px var(--fonte);border:1px solid var(--linha);border-radius:8px;background:var(--sup);color:var(--tinta);min-height:38px;padding:6px 10px}
+.barra-lista input{width:100%;padding-left:32px}
+.barra-lista select{max-width:220px}
+.barra-lista .cont{font-size:13px;color:var(--mudo);margin-left:auto}
+.menu-lista{position:relative}
+.menu-lista>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--linha);border-radius:8px;padding:6px 10px;min-height:38px;font:600 13.5px var(--fonte);background:var(--sup)}
+.menu-lista>summary::-webkit-details-marker{display:none}
+.menu-lista[open]>summary{border-color:var(--pet)}
+.menu-lista .painel{position:absolute;right:0;top:calc(100% + 6px);z-index:20;background:var(--sup);border:1px solid var(--linha);border-radius:10px;box-shadow:0 12px 30px -12px rgba(20,26,28,.3);padding:8px;min-width:230px;animation:surge .18s var(--ease)}
+.menu-lista .painel button{display:flex;width:100%;gap:8px;align-items:center;font:500 14px var(--fonte);background:none;border:0;padding:8px 10px;border-radius:6px;cursor:pointer;text-align:left;color:var(--tinta)}
+.menu-lista .painel button:hover{background:var(--pet-2)}
+.menu-lista .painel hr{border:0;border-top:1px solid var(--linha-2);margin:6px 0}
+.menu-lista .painel label{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:3px 10px;cursor:pointer}
+.menu-lista .painel .cols{max-height:220px;overflow:auto}
+@keyframes surge{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.tabela{overflow:auto;border:1px solid var(--linha);border-radius:8px;max-height:620px;background:var(--sup)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+th{position:sticky;top:0;z-index:2;background:#eef2f2;color:#24343a;font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--linha);white-space:nowrap}
+th[data-ord]{cursor:pointer;user-select:none}
+th[data-ord]::after{content:"";display:inline-block;width:0;height:0;margin-left:6px;border:4px solid transparent;border-top-color:#9aa6aa;vertical-align:-2px;opacity:.6}
+th[aria-sort=ascending]::after{border-top-color:transparent;border-bottom-color:var(--pet);vertical-align:2px;opacity:1}
+th[aria-sort=descending]::after{border-top-color:var(--pet);opacity:1}
+td{padding:7px 10px;border-bottom:1px solid var(--linha-2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#f6f9f9}
+td.num,th.num{text-align:right}
+tr.foco td{background:#fff8e6}
+.vazio{padding:18px;text-align:center;color:var(--mudo)}
+.trio{display:inline-flex;align-items:flex-end;gap:2px;height:22px;vertical-align:middle;margin-right:6px}
+.trio i{width:7px;border-radius:2px 2px 0 0;display:block}
+
+.fta{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 0 10px;overflow-x:auto}
+.fta .topo-ev{border:2px solid var(--ruim);background:var(--ruim-2);border-radius:10px;padding:10px 16px;max-width:760px;text-align:center;font-weight:600}
+.fta .topo-ev small{display:block;font-weight:500;color:#5c2a25;margin-top:3px}
+.fta .tronco{width:2px;height:22px;background:#8c9aa0}
+.fta .porta{width:46px;height:40px}
+.fta .ramos{display:grid;grid-template-columns:repeat(var(--n),minmax(220px,1fr));gap:14px;width:100%;position:relative;padding-top:18px}
+.fta .ramos::before{content:"";position:absolute;top:0;left:calc(100%/(var(--n)*2));right:calc(100%/(var(--n)*2));height:2px;background:#8c9aa0}
+.fta .ramo{position:relative;display:flex;flex-direction:column;gap:8px}
+.fta .ramo::before{content:"";position:absolute;top:-18px;left:50%;width:2px;height:18px;background:#8c9aa0}
+.fta .causa{border:1.5px solid var(--pet);border-radius:10px;padding:10px 12px;background:var(--sup)}
+.fta .causa .m6{font:600 12.5px var(--fonte);letter-spacing:.06em;text-transform:uppercase;color:var(--pet)}
+.fta .causa b{display:block;margin:2px 0 4px}
+.fta .causa .ev{font-size:13px;color:var(--mudo)}
+.fta .causa.prova{border-color:var(--amb);box-shadow:0 0 0 3px var(--amb-2)}
+.fta .seta{align-self:center;color:#8c9aa0}
+.fta .blind{border:1.5px solid var(--bom);background:var(--bom-2);border-radius:10px;padding:9px 12px;font-size:13.5px}
+.fta .blind b{color:var(--bom)}
+.estrategia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:10px}
+.estrategia .cartao b{color:var(--pet)}
+
+
+.atalhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.atalho{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--linha);border-radius:10px;text-decoration:none;color:var(--tinta);background:var(--sup);transition:border-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+.atalho svg{flex:none;color:var(--pet);margin-top:2px}
+.atalho b{display:block;font-weight:600;margin-bottom:2px}
+.atalho small{color:var(--mudo);font-size:13.5px;line-height:1.4}
+.atalho:hover{border-color:var(--pet);transform:translateY(-1px);box-shadow:var(--sombra)}
+.seletor{display:inline-flex;align-items:center;gap:10px;font-weight:600;margin:0 0 14px;flex-wrap:wrap}
+.seletor select{flex:1 1 280px;min-width:0;font:500 15px var(--fonte);border:1px solid var(--pet);border-radius:8px;min-height:42px;padding:6px 12px;background:var(--sup);color:var(--tinta);max-width:min(100%,640px)}
+.plano{border-top:1px solid var(--linha);padding:16px 0 4px;margin-top:16px}
+.bloco.plano h3{margin-top:0}
+.arvore{overflow-x:auto;padding:4px 0}
+.arvore .no{display:inline-flex;flex-direction:column;gap:2px;border:1.5px solid var(--pet);border-radius:10px;padding:8px 12px;background:var(--sup)}
+.arvore .kpi-no{background:var(--pet);color:#fff;border-color:var(--pet)}
+.arvore .kpi-no span{color:#cfe1e5;font-size:13.5px}
+.arvore ul{list-style:none;margin:0;padding-left:26px;position:relative}
+.arvore>ul{margin-top:10px}
+.arvore li{position:relative;padding:6px 0 6px 18px}
+.arvore li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid #c3cccf}
+.arvore li:last-child::before{bottom:calc(100% - 22px)}
+.arvore li::after{content:"";position:absolute;left:0;top:22px;width:14px;border-top:2px solid #c3cccf}
+.arvore li li{font-size:14px;padding:3px 0 3px 18px}
+.arvore li li::after{top:14px}.arvore li li:last-child::before{bottom:calc(100% - 14px)}
+.fta .inter{border:1.5px solid var(--pet);background:var(--pet-2);border-radius:10px;padding:8px 16px;text-align:center;max-width:560px}
+.fta .inter small{display:block;color:var(--mudo);font-size:12.5px}
+.fta .causa .classe{display:block;font-size:12.5px;font-weight:600;color:#7a5200;margin-bottom:4px}
+.fta .causa .ev,.fta .blind .ev{display:block;font-size:12.5px;color:var(--mudo);margin-top:3px}
+.turno{display:grid;grid-template-columns:90px 1fr 60px;align-items:center;gap:10px;margin:6px 0;font-size:14px}
+.turno i{display:block;height:14px;border-radius:3px;background:var(--pet)}
+.turno b{text-align:right;font-weight:600}
+.estrategia .cartao p{margin:4px 0 0;font-size:14px}
+.fta-painel,.foco-painel{animation:surge .3s var(--ease)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .rail{position:fixed;inset:0 auto 0 0;width:270px;z-index:50;transform:translateX(-100%);transition:transform .25s var(--ease)}
+  .rail.aberto{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+  .menu-mob{display:inline-flex;align-items:center;gap:8px;position:sticky;top:0;z-index:40;width:100%;background:var(--rail);color:#fff;border:0;padding:12px 16px;font:600 15px var(--fonte);min-height:48px}
+  .topo-pg,.miolo{padding-left:16px;padding-right:16px}
+  .abas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.abas button{white-space:nowrap}
+  .rolagem{overflow-x:auto}.rolagem svg.graf{min-width:600px}
+  .seletor{display:flex}.seletor select{width:100%}
+  .fta .ramos{grid-template-columns:1fr}.fta .ramos::before,.fta .ramo::before{display:none}
+}
+@media print{.rail,.menu-mob,.barra-lista{display:none}.app{display:block}.tabela{max-height:none;overflow:visible}}
+.rail .sub a[aria-current=page],.rail a[aria-current=page]:hover{background:var(--amb);color:#1d2326}
+.estrategia .cartao{border:0;background:var(--pet-2)}
+
+.leitura{background:var(--pet-2);border-radius:8px;padding:12px 16px;margin:14px 0;max-width:100ch;line-height:1.6}
+.leitura b{color:var(--pet)}
+.selo{display:inline-block;font:600 12px/1 var(--fonte);background:var(--amb-2);color:#6b4a00;border-radius:999px;padding:3px 8px;margin-left:6px;vertical-align:1px}
+.caso{background:var(--chao);border-radius:8px;padding:14px 16px}
+.caso h3,.caso h4{margin:0 0 6px;font:700 15.5px/1.3 var(--fonte);color:var(--pet)}
+.caso p,.caso ul,.caso ol{margin:6px 0;font-size:14px}
+.caso ul,.caso ol{padding-left:20px}
+.lista-simples{columns:2 320px;padding-left:18px;font-size:14px}
+tr.ruim td{background:var(--ruim-2)}
+tr.destaque td{background:var(--pet-2);font-weight:600}
+.cascata{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:0;margin:6px 0 18px;border-radius:var(--r);overflow:hidden}
+.nivel-c{background:var(--pet);color:#fff;padding:14px 18px;position:relative}
+.nivel-c:nth-child(2){background:#1c5161}.nivel-c:nth-child(3){background:#2c6474}.nivel-c:nth-child(4){background:#3f7685}
+.nivel-c h3{margin:0;font:600 12.5px/1.2 var(--fonte);letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.nivel-c b{display:block;font:700 28px/1.15 var(--fonte-d);margin:4px 0}
+.nivel-c span{font-size:13px;color:#fff}
+.recs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;counter-reset:r}
+.recs li{background:var(--sup);border:1px solid var(--linha);border-radius:var(--r);padding:16px 18px;transition:box-shadow .25s var(--ease),transform .25s var(--ease)}
+.recs li:hover{box-shadow:var(--sombra);transform:translateY(-1px)}
+.recs h3{margin:8px 0 6px;font:700 18.5px/1.3 var(--fonte);color:var(--tinta)}
+.recs p{margin:6px 0;font-size:14.5px}
+.rec-cab{display:flex;gap:8px;align-items:center}
+.prazo{font:600 12px/1 var(--fonte);border-radius:999px;padding:4px 10px}
+.prazo.ruim{background:var(--ruim-2);color:var(--ruim)}.prazo.medio{background:var(--amb-2);color:#6b4a00}.prazo.ok{background:var(--bom-2);color:var(--bom)}
+.tema{font-size:13px;color:var(--mudo)}
+@media (prefers-reduced-motion:reduce){.recs li{transition:none}.recs li:hover{transform:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.secao{border-top:1px solid var(--linha);margin:22px 0 0;padding-top:16px}
+.secao>h3{margin:0 0 4px;font:700 18px/1.25 var(--fonte)}
+.secao>p.sub{margin:0 0 12px;color:var(--mudo)}
+
+details.recolhe>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:8px;margin:-4px -6px 6px;padding:4px 6px}
+details.recolhe>summary::-webkit-details-marker{display:none}
+details.recolhe>summary h2{margin:0;font:700 21px/1.2 var(--fonte-d)}
+details.recolhe>summary:hover{background:var(--chao)}
+.dica-rec{flex:none;font:600 13px/1 var(--fonte);color:var(--pet);border:1px solid var(--linha);border-radius:999px;padding:6px 12px;background:var(--sup)}
+.dica-rec::before{content:"Recolher"}
+details.recolhe:not([open])>summary .dica-rec::before{content:"Expandir"}
+details.recolhe:not([open])>summary{margin-bottom:-4px}
+.pior-painel{border-top:1px solid var(--linha);margin-top:12px;padding-top:10px}
+table.comparar td:first-child{color:var(--mudo)}
+ol.sug{padding-left:20px;margin:6px 0}ol.sug li{margin:6px 0}
+
+.rail-sub>summary{list-style:none;display:flex;align-items:center;gap:10px;color:var(--rail-ink);padding:8px 10px;border-radius:8px;font-weight:500;font-size:14.5px;cursor:pointer;transition:background .2s var(--ease)}
+.rail-sub>summary::-webkit-details-marker{display:none}
+.rail-sub>summary:hover{background:var(--rail-2)}
+.rail-sub>summary svg:first-child{flex:none;opacity:.85}
+.rail-sub>summary .chev{margin-left:auto;transition:transform .2s var(--ease);opacity:.8}
+.rail-sub[open]>summary .chev{transform:rotate(90deg)}
+.rail-sub>summary.atual{color:#fff;font-weight:600;background:var(--rail-2)}
+.rail-sub .sub{display:flex;flex-direction:column;gap:1px;padding:2px 0 6px}
+.rail-sub[open] .sub{animation:surge .2s var(--ease)}
+.rec-tudo{display:flex;gap:8px;margin-top:12px}
+.rec-tudo[hidden]{display:none}
+.rec-tudo button,.bt-rec{font:600 13px/1 var(--fonte);color:var(--pet);border:1px solid var(--linha);border-radius:999px;padding:7px 12px;background:var(--sup);cursor:pointer;min-height:32px;display:inline-flex;align-items:center;gap:6px;transition:border-color .2s var(--ease),background .2s var(--ease)}
+.rec-tudo button:hover,.bt-rec:hover{border-color:var(--pet);background:var(--pet-2)}
+.bt-rec svg{transition:transform .2s var(--ease)}
+.bt-rec[aria-expanded=false] svg{transform:rotate(-90deg)}
+.cab-rec{display:flex;align-items:flex-start;gap:12px;justify-content:space-between}
+.cab-rec>.bt-rec{flex:none;margin-top:2px}
+header.cab-rec{flex-wrap:wrap}
+header.cab-rec>h2{flex:1 1 60%}
+header.cab-rec>p.sub{flex-basis:100%;order:3}
+.cab-rec>h2,.cab-rec>h3{margin-bottom:4px}
+.recolhida{padding-bottom:12px}
+.recolhida .cab-rec>h2,.recolhida .cab-rec>h3{margin-bottom:0}
+.recolhida>header.cab-rec>p.sub{display:none}
+.rec-corpo[hidden]{display:none}
+.bloco.env{background:var(--sup);border:1px solid var(--linha);border-radius:var(--r);padding:16px 20px;margin:18px 0;box-shadow:var(--sombra)}
+.bloco.env>.cab-rec>h2{margin-top:0}
+
+.sumario-linha{position:sticky;top:0;z-index:15;display:flex;gap:6px;flex-wrap:wrap;background:rgba(237,241,242,.94);backdrop-filter:blur(6px);padding:10px 0 10px;margin:-6px 0 14px;border-bottom:1px solid var(--linha)}
+.sumario-linha a{font:600 13.5px/1 var(--fonte);text-decoration:none;color:var(--pet);background:var(--sup);border:1px solid var(--linha);border-radius:999px;padding:8px 12px;transition:border-color .2s var(--ease)}
+.sumario-linha a:hover{border-color:var(--pet)}
+.outras-linhas{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.outras-linhas a{font:600 13px/1 var(--fonte);text-decoration:none;border:1px solid var(--linha);border-radius:8px;padding:7px 10px;color:var(--tinta);background:var(--sup)}
+.outras-linhas a[aria-current=page]{background:var(--pet);color:#fff;border-color:var(--pet)}
+.drill{display:grid;grid-template-columns:repeat(4,minmax(200px,1fr));gap:12px;overflow-x:auto;padding-bottom:4px}
+.drill .col{border:1px solid var(--linha);border-radius:10px;padding:10px;background:var(--sup);min-width:200px}
+.drill h4{margin:0 0 8px;font:700 12.5px/1.2 var(--fonte);letter-spacing:.06em;text-transform:uppercase;color:var(--mudo)}
+.drill button{display:grid;grid-template-columns:1fr;gap:3px;width:100%;text-align:left;font:500 14px var(--fonte);color:var(--tinta);background:none;border:1px solid transparent;border-radius:8px;padding:7px 8px;cursor:pointer;margin-bottom:2px}
+.drill button:hover:not(:disabled){background:var(--pet-2)}
+.drill button[aria-pressed=true]{border-color:var(--amb);background:var(--amb-2);font-weight:600}
+.drill button:disabled{cursor:default;opacity:1}
+.drill .br{display:block;height:8px;background:var(--linha-2);border-radius:4px;overflow:hidden}
+.drill .br i{display:block;height:100%;background:var(--pet);border-radius:4px}
+.drill button[aria-pressed=true] .br i{background:var(--w4)}
+.drill .vl{font-size:12.5px;color:var(--mudo)}
+.alterna{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.alterna button{font:600 14px var(--fonte);border:2px solid var(--pet);background:var(--sup);color:var(--pet);border-radius:999px;padding:8px 14px;min-height:42px;cursor:pointer}
+.alterna button[aria-pressed=true]{background:var(--pet);color:#fff}
+.zonas{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mudo);margin:6px 0}
+.zonas span{display:inline-flex;align-items:center;gap:6px}.zonas i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.quad-leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin:8px 0}
+.quad-leg div{border:1px solid var(--linha);background:var(--chao);border-radius:6px;padding:8px 10px;font-size:13.5px}
+.quad-leg b{display:block}
+
+.como-ler{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:4px 0 16px;counter-reset:passo}
+.como-ler div{background:var(--pet-2);border-radius:10px;padding:12px 14px 12px 46px;position:relative;font-size:14.5px;line-height:1.45}
+.como-ler div::before{counter-increment:passo;content:counter(passo);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--pet);color:#fff;font:700 14px/24px var(--fonte);text-align:center}
+.como-ler b{display:block;color:var(--pet);font-size:15px}
+.fta-legenda{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin:0 0 10px}
+.fta-legenda span{display:inline-flex;align-items:center;gap:8px}
+.fta-legenda i{width:22px;height:14px;border-radius:4px;display:inline-block;border:2px solid}
+.fta .topo-ev{font-size:18px;padding:14px 22px;border-width:2.5px}
+.fta .topo-ev small{font-size:14px}
+.fta .inter{font-size:16.5px;padding:12px 20px;border-width:2px}
+.fta .inter small{font-size:13.5px}
+.fta .porta{width:64px;height:54px}
+.fta .causa{padding:14px 16px;font-size:15px}
+.fta .causa b{font-size:16.5px;line-height:1.3}
+.fta .causa .m6{font-size:13px}
+.fta .causa .classe,.fta .causa .ev,.fta .blind .ev{font-size:13.5px}
+.fta .blind{font-size:15px;padding:12px 14px}
+.fta .tronco{height:26px;width:3px}
+.fta .ramos{grid-template-columns:repeat(var(--n),minmax(250px,1fr))}
+.fta .num-ramo{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pet);color:#fff;font:700 13px var(--fonte);margin-right:6px;vertical-align:1px}
+.fta .causa.prova .num-ramo{background:#9a6a00}
+.ftaq{display:flex;flex-direction:column;align-items:center;gap:0;overflow-x:auto;padding:4px 0}
+.ftaq .topo{border:2.5px solid var(--ruim);background:var(--ruim-2);border-radius:12px;padding:12px 20px;font:600 17px/1.35 var(--fonte);text-align:center}
+.ftaq .topo small{display:block;font:500 14px var(--fonte);color:#5c2a25}
+.ftaq .ramos2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;width:100%;margin-top:10px}
+.ftaq .sub{border:2px solid var(--pet);border-radius:10px;background:var(--sup);padding:10px 12px}
+.ftaq .sub>b{display:block;font-size:16px;color:var(--pet)}
+.ftaq .sub .pp{font-size:13.5px;color:var(--mudo);margin:2px 0 8px}
+.ftaq .bas{border-top:1px dashed var(--linha);padding:6px 0;font-size:14px}
+.ftaq .bas .br{display:block;height:6px;background:var(--linha-2);border-radius:3px;margin-top:4px}
+.ftaq .bas .br i{display:block;height:100%;background:var(--w4);border-radius:3px}
+@media (max-width:900px){.drill{grid-template-columns:repeat(4,240px)}.ftaq .ramos2{grid-template-columns:1fr}.sumario-linha{position:static}}
+.bloco[id]{scroll-margin-top:120px}
+.quad-leg b::before{content:'';display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c,var(--pet));margin-right:7px;vertical-align:0}
+
+.cab-rec{flex-wrap:nowrap}
+.cab-rec>h2,.cab-rec>h3,.cab-rec>h4{flex:1 1 auto;min-width:0;overflow-wrap:normal;word-break:normal}
+.cab-rec>button.bt-rec{flex:0 0 auto;width:auto;max-width:max-content;white-space:nowrap;margin-left:auto}
+header.cab-rec{flex-wrap:wrap}
+header.cab-rec>h2{flex:1 1 0;min-width:min(60%,420px)}
+.cab-rec{align-items:center}.cab-rec>h3,.cab-rec>h2{margin-top:0}
+
+
+.tema-bt{display:inline-flex;align-items:center;gap:5px;margin:-8px 0 0 2px;padding:2px 9px;min-height:24px;border-radius:6px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:var(--rail-ink);font:600 11.5px/1 var(--fonte);cursor:pointer;align-self:flex-start;transition:background .2s var(--ease)}
+.tema-bt:hover{background:rgba(255,255,255,.18)}
+.tema-bt:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.tema-bt svg{width:12px;height:12px;flex:none}
+:root[data-tema=escuro]{color-scheme:dark;
+  --rail:#0a1f26;--rail-2:#12323d;
+  --chao:#0f181b;--sup:#172327;--tinta:#e2e9eb;--mudo:#9db0b6;--linha:#2c3d43;--linha-2:#223237;
+  --amb-2:#3b2f12;--pet:#2a7486;--pet-2:#18343c;
+  --ruim:#ff8b7e;--ruim-2:#3c1f1b;--bom:#6fd19a;--bom-2:#163326;--neutro:#a6b5ba;
+  --sombra:0 1px 2px rgba(0,0,0,.4),0 6px 18px -10px rgba(0,0,0,.6)}
+[data-tema=escuro] th{background:#1e2d32;color:#d5dfe2}
+[data-tema=escuro] tbody tr:hover td{background:#1c2a2f}
+[data-tema=escuro] tr.foco td{background:#33290f}
+[data-tema=escuro] .tend.estável{background:#22333a}
+[data-tema=escuro] svg.graf text,[data-tema=escuro] svg.graf .val{fill:#c9d4d7}
+[data-tema=escuro] .arvore li::before,[data-tema=escuro] .arvore li::after{border-color:#46595f}
+[data-tema=escuro] [style*="background:#fff"],[data-tema=escuro] [style*="background: #fff"],[data-tema=escuro] [style*="background:white"]{background:var(--sup)!important}
+[data-tema=escuro] [style*="color:#162226"],[data-tema=escuro] [style*="color:#1d2a2f"],[data-tema=escuro] [style*="color:#333"],[data-tema=escuro] [style*="color:#555"]{color:var(--tinta)!important}
+[data-tema=escuro] svg text[style*="fill:#162226"],[data-tema=escuro] svg text[style*="fill:#1d2a2f"],[data-tema=escuro] svg text[style*="fill:#38464c"],[data-tema=escuro] svg text[style*="fill:#55636a"],
+[data-tema=escuro] svg text[fill="#162226"],[data-tema=escuro] svg text[fill="#1d2a2f"],[data-tema=escuro] svg text[fill="#38464c"],[data-tema=escuro] svg text[fill="#55636a"],[data-tema=escuro] svg text[fill="#333"]{fill:#d5dfe2!important}
+[data-tema=escuro] svg [fill="#eef5fd"]{fill:#1b3047}
+[data-tema=escuro] svg [fill="#cce3fd"]{fill:#24486f}
+[data-tema=escuro] svg [fill="#fff"],[data-tema=escuro] svg [fill="#ffffff"]{fill:var(--sup)}
+[data-tema=escuro] svg [stroke="#d3dcdf"],[data-tema=escuro] svg [stroke="#e5ebed"]{stroke:#34464c}
+[data-tema=escuro] img{background:#fff;border-radius:6px}
+
+[data-tema=escuro]{--pet:#8fd0de;--pet-2:#18343c}
+[data-tema=escuro] .arvore .kpi-no,[data-tema=escuro] .turno i,[data-tema=escuro] .nivel-c,[data-tema=escuro] .outras-linhas a[aria-current=page],[data-tema=escuro] .drill .br i,[data-tema=escuro] .alterna button[aria-pressed=true],[data-tema=escuro] .como-ler div::before,[data-tema=escuro] .fta .num-ramo{background:#2a7486!important;border-color:#2a7486!important;color:#fff!important}
+[data-tema=escuro] .sumario-linha{background:rgba(15,24,27,.94)}
+[data-tema=escuro] .alterna button{border-color:#2a7486}
+
+
+:root{
+  --fonte:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --fonte-d:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --chao:#f2f2f7;--sup:#fff;--sup-2:#f7f7fa;--tinta:#1d1d1f;--mudo:#636369;--linha:#d9d9de;--linha-2:#ececf0;
+  --pet:#0e5468;--pet-2:#e5eff2;--sel:#0e5468;--sel-ink:#fff;
+  --amb:#f0a81c;--amb-2:#fdf3dc;--amb-ink:#8a5a00;
+  --rail:rgba(244,244,247,.86);--rail-2:rgba(0,0,0,.055);--rail-ink:#1d1d1f;--rail-mute:#636369;
+  --fill:rgba(120,120,128,.16);--fill-2:rgba(120,120,128,.09);
+  --ruim:#c4281c;--ruim-2:#fdecea;--bom:#1f7a43;--bom-2:#e5f4ea;
+  --r:14px;--r-s:10px;
+  --sombra:0 0 0 .5px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.04),0 4px 14px -6px rgba(0,0,0,.08);
+  --sombra-2:0 0 0 .5px rgba(0,0,0,.05),0 8px 28px -10px rgba(0,0,0,.18);
+  --ease:cubic-bezier(.22,1,.36,1);--ease-folha:cubic-bezier(.32,.72,0,1);
+}
+:root[data-tema=escuro]{color-scheme:dark;
+  --chao:#000;--sup:#1c1c1e;--sup-2:#232326;--tinta:#f5f5f7;--mudo:#a1a1a8;--linha:#38383c;--linha-2:#2c2c2f;
+  --pet:#7cc4d4;--pet-2:#13303a;--sel:#2f7d90;--sel-ink:#fff;
+  --amb-2:#3a2d10;--amb-ink:#ffc65c;
+  --rail:rgba(28,28,30,.82);--rail-2:rgba(255,255,255,.07);--rail-ink:#f5f5f7;--rail-mute:#a1a1a8;
+  --fill:rgba(120,120,128,.32);--fill-2:rgba(120,120,128,.2);
+  --ruim:#ff7b6e;--ruim-2:#3a1c19;--bom:#5fd38f;--bom-2:#143222;
+  --sombra:0 0 0 .5px rgba(255,255,255,.06);--sombra-2:0 0 0 .5px rgba(255,255,255,.08),0 10px 30px -10px rgba(0,0,0,.7);
+}
+html{-webkit-text-size-adjust:100%}
+body{font:15px/1.5 var(--fonte);letter-spacing:-.006em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::selection{background:color-mix(in srgb,var(--amb) 45%,transparent);color:inherit}
+a{color:var(--pet)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--pet) 55%,transparent);outline-offset:2px;border-radius:6px}
+button,a,summary,select,[role=tab],th[data-ord]{cursor:pointer}
+input,select,textarea{caret-color:var(--pet)}
+*{scrollbar-color:color-mix(in srgb,var(--mudo) 40%,transparent) transparent}
+
+
+.app{grid-template-columns:260px minmax(0,1fr)}
+.rail{background:var(--rail);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);border-right:.5px solid var(--linha);padding:16px 12px 22px;gap:16px}
+.marca{border-bottom:0;padding:4px 8px 4px;gap:11px}
+.marca svg{border-radius:9px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.marca b{font:700 17px/1.1 var(--fonte-d);letter-spacing:-.01em}
+.marca small{font-size:12px;color:var(--rail-mute)}
+.rail .grupo{margin:0 0 4px 10px;font:600 11.5px/1 var(--fonte);letter-spacing:.02em;text-transform:none;color:var(--rail-mute)}
+.rail a,.rail-sub>summary{color:var(--rail-ink);padding:7px 10px;border-radius:8px;font:500 14px/1.3 var(--fonte);gap:10px;min-height:32px;transition:background-color .18s var(--ease),color .18s var(--ease)}
+.rail a svg,.rail-sub>summary svg:first-child{color:var(--pet);opacity:1}
+.rail a:hover,.rail-sub>summary:hover{background:var(--rail-2)}
+.rail a[aria-current=page],.rail .sub a[aria-current=page],.rail a[aria-current=page]:hover{background:var(--sel);color:var(--sel-ink);font-weight:600}
+.rail a[aria-current=page] svg{color:var(--sel-ink)}
+.rail-sub>summary.atual{font-weight:600}
+.rail .sub a{padding:5px 10px 5px 40px;font-size:13.5px;color:var(--rail-mute);min-height:28px}
+.rail .sub a:hover{color:var(--rail-ink)}
+.rail .rodape{font-size:11.5px;line-height:1.45;color:var(--rail-mute);border-top:.5px solid var(--linha);padding-top:12px}
+.tema-bt{border:0;background:var(--fill-2);color:var(--rail-ink);font:600 11.5px/1 var(--fonte);border-radius:999px;padding:3px 10px;margin:-6px 0 0 8px;min-height:24px}
+.tema-bt:hover{background:var(--fill)}
+
+
+.topo-pg{background:transparent;border-bottom:0;padding:34px 40px 8px}
+.topo-pg h1{font:700 clamp(28px,3vw,34px)/1.12 var(--fonte-d);letter-spacing:-.022em}
+.topo-pg p{font-size:16px;line-height:1.45;color:var(--mudo);margin-top:8px;max-width:72ch}
+.miolo{padding:18px 40px 72px;max-width:1440px}
+.rec-tudo{margin-top:14px}
+
+
+.bloco{border:0;border-radius:var(--r);box-shadow:var(--sombra);padding:18px 22px;margin:0 0 14px}
+.bloco>h2,.bloco>header h2,details.recolhe>summary h2,.cab-rec>h2{font:650 20px/1.25 var(--fonte-d);letter-spacing:-.015em}
+.cab-rec>h3,.secao>h3,h3{font-family:var(--fonte-d);letter-spacing:-.01em}
+.bloco>p.sub,.bloco header p,.secao>p.sub{color:var(--mudo);font-size:14.5px}
+.recolhida{padding-top:14px;padding-bottom:14px}
+.recolhida:hover{box-shadow:var(--sombra-2)}
+.bloco,.recs li{transition:box-shadow .25s var(--ease)}
+.rec-tudo button,.bt-rec,.dica-rec{font:600 13px/1 var(--fonte);color:var(--pet);border:0;background:var(--fill-2);border-radius:999px;padding:7px 12px;min-height:30px;transition:background-color .18s var(--ease)}
+.rec-tudo button:hover,.bt-rec:hover{background:var(--fill);border:0}
+.bt-rec svg{transition:transform .3s var(--ease-folha)}
+details.recolhe>summary:hover{background:var(--fill-2)}
+.secao{border-top:.5px solid var(--linha)}
+
+
+.kpis{gap:10px}
+.kpi{border:0;background:var(--sup-2);border-radius:12px;padding:14px 16px}
+.kpi b{font:650 26px/1.1 var(--fonte-d);letter-spacing:-.02em;color:var(--tinta);font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;line-height:1.4}
+.kpi.alerta b{color:var(--ruim)}.kpi.ok b{color:var(--bom)}
+
+
+.tabela{border:.5px solid var(--linha);border-radius:12px}
+table{font-size:13.5px}
+th{background:var(--sup);color:var(--mudo);font:600 12.5px/1.3 var(--fonte);border-bottom:.5px solid var(--linha);padding:9px 10px}
+td{border-bottom:.5px solid var(--linha-2);padding:8px 10px}
+tbody tr:hover td{background:var(--fill-2)}
+tr.foco td{background:var(--amb-2)}
+[data-tema=escuro] th{background:var(--sup);color:var(--mudo)}
+[data-tema=escuro] tbody tr:hover td{background:var(--fill-2)}
+[data-tema=escuro] tr.foco td{background:var(--amb-2)}
+.barra-lista input,.barra-lista select,.seletor select{font:14px var(--fonte);border:0;background:var(--fill-2);border-radius:9px;color:var(--tinta);min-height:34px}
+.barra-lista input:focus,.barra-lista select:focus,.seletor select:focus{background:var(--sup);box-shadow:0 0 0 3px color-mix(in srgb,var(--pet) 35%,transparent);outline:0}
+.menu-lista>summary{border:0;background:var(--fill-2);border-radius:9px;font:600 13px var(--fonte);min-height:34px}
+.menu-lista .painel{border:.5px solid var(--linha);border-radius:12px;box-shadow:var(--sombra-2);background:color-mix(in srgb,var(--sup) 92%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.menu-lista .painel button:hover{background:var(--fill-2)}
+
+
+.abas{display:inline-flex;flex-wrap:wrap;gap:2px;border:0;background:var(--fill-2);border-radius:10px;padding:3px;margin:0 0 16px;max-width:100%}
+.abas button{font:600 13.5px var(--fonte);border:0;border-radius:8px;padding:6px 14px;min-height:32px;color:var(--tinta);transition:background-color .2s var(--ease),box-shadow .2s var(--ease)}
+.abas button:hover{background:var(--fill-2)}
+.abas button[aria-selected=true]{background:var(--sup);color:var(--tinta);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+[data-tema=escuro] .abas button[aria-selected=true]{background:#636366;color:#fff}
+.abas:has(>button:nth-child(6)){background:none;padding:0;gap:6px}
+.abas:has(>button:nth-child(6)) button{background:var(--fill-2)}
+.abas:has(>button:nth-child(6)) button[aria-selected=true]{background:var(--sel);color:var(--sel-ink);box-shadow:none}
+.sumario-linha{background:color-mix(in srgb,var(--chao) 86%,transparent);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:.5px solid var(--linha)}
+[data-tema=escuro] .sumario-linha{background:rgba(0,0,0,.78)}
+.sumario-linha a,.outras-linhas a{font:600 13px/1 var(--fonte);border:0;background:var(--sup);box-shadow:var(--sombra);color:var(--tinta);border-radius:999px;padding:8px 13px;transition:background-color .18s var(--ease)}
+.sumario-linha a:hover,.outras-linhas a:hover{background:var(--pet-2)}
+.outras-linhas a[aria-current=page]{background:var(--sel);color:var(--sel-ink)}
+.alterna{background:var(--fill-2);border-radius:10px;padding:3px;gap:2px;display:inline-flex}
+.alterna button{border:0;background:none;color:var(--tinta);border-radius:8px;min-height:32px;padding:6px 14px;font:600 13.5px var(--fonte)}
+.alterna button[aria-pressed=true]{background:var(--sup);color:var(--tinta);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+[data-tema=escuro] .alterna button[aria-pressed=true]{background:#636366!important;color:#fff!important;border-color:transparent!important}
+.pill,.selo,.prazo,.tend{font-family:var(--fonte)}
+
+
+.cartao,.drill .col,.recs li{border:0;background:var(--sup-2);border-radius:12px}
+.recs li{background:var(--sup);box-shadow:var(--sombra)}
+.recs li:hover{box-shadow:var(--sombra-2);transform:none}
+.leitura,.caso{border-radius:12px}
+.aviso{border:0;background:var(--amb-2);color:var(--tinta);border-radius:12px}
+.como-ler div{background:var(--sup-2);border-radius:12px}
+.como-ler div::before{background:var(--sel);font-family:var(--fonte)}
+.nivel-c{background:var(--sel)}
+svg.graf text,svg.graf .val{font-family:var(--fonte)}
+
+
+.atalhos{gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.atalho{border:0;border-radius:0;background:none;padding:12px 4px;align-items:center;border-bottom:.5px solid var(--linha-2);transition:background-color .18s var(--ease)}
+.atalho:hover{transform:none;box-shadow:none;background:var(--fill-2);border-radius:10px}
+.atalho svg{width:34px;height:34px;padding:7px;border-radius:9px;background:var(--sel);color:#fff;margin:0;flex:none}
+.atalho span{flex:1;min-width:0}
+.atalho b{font-size:15px}
+.atalho small{font-size:13px}
+.atalho::after{content:"";width:8px;height:8px;border-right:2px solid var(--mudo);border-top:2px solid var(--mudo);transform:rotate(45deg);opacity:.5;flex:none;margin-right:6px}
+
+
+.hero{position:relative;margin:0 0 18px}
+.hero-tese{font:600 clamp(19px,1.7vw,23px)/1.35 var(--fonte-d);letter-spacing:-.016em;max-width:46ch;margin:0 0 18px;color:var(--tinta);text-wrap:balance}
+.hero-tese em{font-style:normal;color:var(--ruim)}
+.hero-num{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));background:var(--sup);border-radius:var(--r);box-shadow:var(--sombra);overflow:hidden}
+.hero-num>div{padding:18px 20px;border-right:.5px solid var(--linha-2)}
+.hero-num>div:last-child{border-right:0}
+.hero-num b{display:flex;align-items:flex-end;gap:8px;font:650 clamp(26px,2.6vw,34px)/1 var(--fonte-d);letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.hero-num b small{font-size:.5em;font-weight:600;color:var(--mudo);letter-spacing:0}
+.hero-num>div>span{display:block;margin-top:8px;font-size:13px;line-height:1.4;color:var(--mudo)}
+.hero-num .ruim b{color:var(--ruim)}
+.hero-num .trio{height:30px}.hero-num .trio i{width:9px}
+.fluxo-cab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 10px}
+.fluxo-cab h2{margin:0;font:650 20px/1.25 var(--fonte-d);letter-spacing:-.015em}
+.fluxo-cab p{margin:0;color:var(--mudo);font-size:14px}
+.fluxo{display:grid;grid-template-columns:1fr 1.35fr 1fr 1fr;gap:0;background:var(--sup);border-radius:var(--r);box-shadow:var(--sombra);overflow:hidden;counter-reset:etapa}
+.etapa{padding:18px 18px 16px;position:relative;border-right:.5px solid var(--linha-2)}
+.etapa:last-child{border-right:0}
+.etapa:not(:last-child)::after{content:"";position:absolute;right:-7px;top:26px;width:12px;height:12px;background:var(--sup);border-top:.5px solid var(--linha);border-right:.5px solid var(--linha);transform:rotate(45deg);z-index:1}
+.etapa h3{margin:0 0 2px;font:650 15px/1.3 var(--fonte-d);display:flex;align-items:center;gap:8px}
+.etapa h3::before{counter-increment:etapa;content:counter(etapa);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--fill);color:var(--tinta);font:700 12px/1 var(--fonte)}
+.etapa.agente h3::before{background:var(--sel);color:var(--sel-ink)}
+.etapa>p{margin:0 0 12px;font-size:13px;color:var(--mudo);line-height:1.4}
+.etapa ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.etapa li>a,.etapa li>span{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:9px;background:var(--sup-2);text-decoration:none;color:var(--tinta);font-size:13.5px;line-height:1.3;transition:background-color .18s var(--ease),transform .25s var(--ease)}
+.etapa li a:hover{background:var(--pet-2)}
+.etapa li a:active{transform:scale(.98)}
+.etapa li svg{flex:none;color:var(--pet)}
+.etapa li>a>span{display:flex;flex-direction:column;gap:1px;min-width:0;font-weight:550}
+.etapa li small{display:block;color:var(--mudo);font-size:12px;font-weight:400}
+.etapa.agente{background:linear-gradient(180deg,color-mix(in srgb,var(--pet-2) 70%,transparent),transparent 70%)}
+.etapa .regra{margin:12px 0 0;font-size:12.5px;color:var(--mudo);border-top:.5px solid var(--linha-2);padding-top:10px}
+.etapa .regra b{color:var(--tinta)}
+.leia-524{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:14px 2px 0;font-size:13px;color:var(--mudo)}
+.leia-524 .trio{height:22px}
+.leia-524 b{color:var(--tinta);font-weight:600}
+@media (max-width:1100px){.fluxo{grid-template-columns:1fr 1fr}.etapa:nth-child(2){border-right:0}.etapa:nth-child(-n+2){border-bottom:.5px solid var(--linha-2)}.etapa:nth-child(2)::after{display:none}}
+@media (max-width:640px){.fluxo{grid-template-columns:1fr}.etapa{border-right:0;border-bottom:.5px solid var(--linha-2)}.etapa:not(:last-child)::after{right:auto;left:26px;top:auto;bottom:-7px;transform:rotate(135deg)}.hero-num>div{border-right:0;border-bottom:.5px solid var(--linha-2)}}
+
+
+@keyframes rcm-sobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes rcm-abre{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .anima .topo-pg>*,.anima .miolo>*,.anima .hero-num>div,.anima .etapa{animation:rcm-sobe .6s var(--ease) both;animation-delay:calc(var(--i,0) * 60ms)}
+  .rec-corpo:not([hidden]){animation:rcm-abre .32s var(--ease-folha)}
+  .bt-rec:active,.rec-tudo button:active,.abas button:active,.alterna button:active,.sumario-linha a:active{transform:scale(.97)}
+}
+
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .rail{background:var(--sup);width:280px}
+  .menu-mob{background:color-mix(in srgb,var(--chao) 85%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:var(--pet);border-bottom:.5px solid var(--linha);font:600 15px var(--fonte);min-height:48px}
+  .topo-pg{padding:20px 16px 4px}.miolo{padding:14px 16px 56px}
+  .bloco{padding:16px}
+}
+.rail-sub>summary.atual,.rail-sub>summary.atual:hover{background:var(--rail-2)!important;color:var(--rail-ink)!important;font-weight:600}
+.rail-sub>summary.atual svg{color:var(--pet)!important;opacity:1}
+
+
+.conteudo>header:not(.topo-pg){background:transparent;color:var(--tinta);padding:34px 40px 10px}
+.conteudo>header:not(.topo-pg) h1{font:700 clamp(24px,2.6vw,30px)/1.15 var(--fonte-d);letter-spacing:-.02em;margin:0 0 8px;color:var(--tinta)}
+.conteudo>header:not(.topo-pg) p{color:var(--mudo);opacity:1;font-size:14.5px}
+.conteudo>header:not(.topo-pg) p b{color:var(--tinta)}
+.conteudo>header:not(.topo-pg) a{color:var(--pet)!important}
+.conteudo .topo{background:transparent;color:var(--tinta);padding:4px 40px 10px;gap:6px}
+.conteudo .topo span{color:var(--mudo);opacity:1}
+.conteudo .topo a{border:0;background:var(--fill-2);color:var(--tinta);border-radius:999px;padding:7px 13px;font:600 13px/1 var(--fonte);transition:background-color .18s var(--ease)}
+.conteudo .topo a:hover{background:var(--fill)}
+.conteudo .topo a[aria-current=page]{background:var(--sel);color:var(--sel-ink)}
+.conteudo nav.passos{padding:4px 40px 10px;gap:8px;background:transparent;border:0;position:static}
+.conteudo nav.passos a{border:0;background:var(--sup);box-shadow:var(--sombra);border-radius:12px;color:var(--tinta);padding:8px 12px;font:600 13px/1.25 var(--fonte);transition:box-shadow .2s var(--ease)}
+.conteudo nav.passos a:hover{box-shadow:var(--sombra-2)}
+.conteudo nav.passos a small{color:var(--mudo)}
+.conteudo nav.passos a.n b{background:var(--sel);color:var(--sel-ink)}
+.conteudo nav.passos a.x{box-shadow:none;border:1px dashed var(--linha);background:transparent}
+.conteudo nav:not(.passos):not(.rail nav){background:color-mix(in srgb,var(--chao) 86%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:.5px solid var(--linha)}
+.conteudo nav:not(.passos) a{color:var(--pet)}
+.conteudo .passo{border:0;border-radius:var(--r);box-shadow:var(--sombra);background:var(--sup);padding:18px 22px;margin:0 0 14px}
+.conteudo main h2,.conteudo .passo>h2,.conteudo .passo .cab-rec>h2{color:var(--tinta);border-bottom:0;padding-bottom:0;font:650 20px/1.25 var(--fonte-d);letter-spacing:-.015em}
+.conteudo main{padding-top:6px}
+.conteudo .perg{color:var(--mudo)}
+.conteudo .ia,.conteudo .hum{border:0;border-radius:12px}
+.conteudo .ia{background:var(--pet-2)}.conteudo .hum{background:var(--amb-2)}
+.conteudo .card,.conteudo .arq>div,.conteudo .kpi{border:0;background:var(--sup-2);border-radius:12px}
+.conteudo .card.ssma{background:var(--ruim-2)}
+.conteudo .kpi b{color:var(--tinta)}
+.conteudo .arq h3,.conteudo details summary{color:var(--pet)}
+.conteudo table{border-collapse:separate;border-spacing:0;background:var(--sup)}
+.conteudo th,.conteudo td{border:0;border-bottom:.5px solid var(--linha-2)}
+.conteudo th{border-bottom-color:var(--linha);color:var(--mudo);background:var(--sup)}
+.conteudo tr:nth-child(even) td{background:transparent}
+.conteudo .pol{background:var(--sel);color:var(--sel-ink);border-radius:6px}
+.conteudo .tag{border-color:var(--linha)}
+.conteudo main svg:not(.graf){border:0;border-radius:12px;box-shadow:var(--sombra)}
+[data-tema=escuro] .conteudo main svg:not(.graf):not(.tema-ok){background:#f5f5f7}
+[data-tema=escuro] .conteudo .req,[data-tema=escuro] .conteudo .tag{color:#1d1d1f}
+@media (max-width:900px){.conteudo>header:not(.topo-pg),.conteudo .topo,.conteudo nav.passos{padding-left:16px;padding-right:16px}}
+.bt-rec svg,.conteudo main .bt-rec svg{padding:0!important;box-shadow:none!important;border-radius:0!important;background:none!important;width:14px!important;height:14px!important}
+
+.rail .grupo,.rail .rodape,.tema-bt{font-size:12px}
+.hero-num b small{font-size:15px}
+.rail .sub a[aria-current=page]:hover{color:var(--sel-ink)}
+.bloco .kpi,.conteudo .passo .kpi{background:none;border-radius:0;border-left:.5px solid var(--linha);padding:4px 16px}
+.tabela{border:0;border-radius:0;background:transparent}
+.bloco>h2,.bloco>header h2,details.recolhe>summary h2,.cab-rec>h2,.fluxo-cab h2,.conteudo main h2,.conteudo .passo>h2,.conteudo .passo .cab-rec>h2{font-size:22px}
+h3,.cab-rec>h3,.secao>h3{font-size:17px}
+[data-tema=escuro] .foco-r{stroke:#7cc4d4}
+[data-tema=escuro] .legenda i[style*="dashed"]{outline-color:#7cc4d4!important}
+
+
+ul.hoje{margin:4px 0 0;padding-left:16px}ul.hoje li{margin:2px 0}ul.hoje small{color:var(--mudo)}
+td ul.hoje{min-width:240px}
+
+
+.rail .sub a:has(.nome){display:grid;grid-template-columns:96px 1fr;gap:8px;padding-left:20px;align-items:baseline}
+.rail .sub a .nome{font-size:12.5px;line-height:1.3}
+.rail .sub a b{font-weight:600;font-size:13px;white-space:nowrap}
+.norma-lista{display:grid;gap:1px;background:var(--linha-2);border-radius:var(--r);overflow:hidden;box-shadow:var(--sombra);margin:0 0 12px}
+.norma-item{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 18px;background:var(--sup);color:var(--tinta);text-decoration:none}
+.norma-item:hover{background:var(--sup-2)}
+.norma-item b{color:var(--pet);font-weight:600}
+.norma-item span{font-weight:600}
+.norma-item small{display:block;font-weight:400;font-size:13.5px;color:var(--mudo);margin-top:2px}
+.norma-txt{background:var(--sup);border-radius:var(--r);box-shadow:var(--sombra);padding:26px 30px;margin:0 0 22px}
+.norma-txt>header h2{font:600 22px/1.25 var(--fonte-d);margin:0 0 4px}
+.norma-ficha{color:var(--mudo);font-size:14px;margin:0 0 10px}
+.norma-papel{font-size:16.5px;margin:0 0 8px;max-width:68ch}
+.norma-txt .nota{max-width:74ch}
+.norma-txt .norma-ind{background:none!important;box-shadow:none;border-radius:0;margin:18px 0 8px;padding:14px 0;border-top:1px solid var(--linha-2);border-bottom:1px solid var(--linha-2)}
+.norma-ind ol{list-style:none;margin:0;padding:0;columns:3 220px;column-gap:24px}
+.norma-ind li{break-inside:avoid;margin:0}
+.norma-ind a{display:block;padding:4px 0;font-size:13.5px;text-decoration:none}
+.norma-ind a:hover{text-decoration:underline}
+.norma-ind a span{display:inline-block;min-width:44px;color:var(--mudo);margin-right:8px;font-variant-numeric:tabular-nums}
+.norma-txt section{padding:20px 0 4px;scroll-margin-top:16px}
+.norma-txt section h3{font:600 17px/1.35 var(--fonte-d);margin:0 0 6px;max-width:72ch}
+.norma-txt section h3 span{color:var(--pet);margin-right:4px}
+.norma-txt section h3 small{font:400 12.5px/1 var(--fonte);color:var(--mudo);margin-left:10px;white-space:nowrap}
+.norma-txt section p,.norma-txt section li{max-width:72ch;font-size:15.5px;line-height:1.6}
+.norma-txt section p{margin:0 0 8px}
+.norma-txt section ul{margin:0 0 10px;padding-left:20px}
+.norma-txt section li{margin:3px 0}
+.norma-aplica{font:600 20px/1.25 var(--fonte-d);margin:0 0 12px;scroll-margin-top:16px}
+.matriz-os td.alta{background:var(--amb-2)!important;color:var(--tinta);font-weight:600}
+@media (max-width:640px){.norma-item{grid-template-columns:1fr;gap:2px;padding:13px 16px}.norma-txt{padding:20px 18px}}
+.norma-lista+.nota{margin:0 0 18px}
+.faixa{white-space:nowrap}
+@media print{.norma-ind{display:none}}
+
+.rolagem svg.graf.cult-curva{min-width:760px}
+@media(max-width:640px){.rolagem svg.graf.cult-curva{min-width:920px!important}}
+.cult-planta td{border-top:2px solid var(--linha);background:var(--sup-2)}
+.cult-mapa td.cult-cel{text-align:center;font-weight:600;font-variant-numeric:tabular-nums;border:2px solid var(--sup);border-radius:6px;min-width:62px}
+.cult-mapa td.cult-cel{color:#162226!important;vertical-align:middle}.cult-mapa td.cult-cel.claro{color:#fff!important}
+[data-tema=escuro] .pill.amb{color:var(--amb-ink)}
+.cult-mapa th.num{text-align:center}
+.cult-mapa small{color:var(--mudo)}
+
+
+.rail-grupo>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 4px;padding:6px 10px;border-radius:8px;cursor:pointer;font:600 12px/1.2 var(--fonte);color:var(--rail-mute);min-height:28px}
+.rail-grupo>summary::-webkit-details-marker{display:none}
+.rail-grupo>summary:hover{background:var(--rail-2);color:var(--rail-ink)}
+.rail-grupo>summary .chev{transition:transform .2s var(--ease)}
+.rail-grupo[open]>summary .chev{transform:rotate(90deg)}
+.rail-grupo:not([open])>summary.tem-atual{background:var(--rail-2);color:var(--rail-ink)}
+.fluxo-bloco .fluxo{box-shadow:none;border:.5px solid var(--linha)}
+.s5{margin:0 0 22px}
+.s5-outra{margin:0 0 14px;font-size:14px}
+.s5-h{font:650 17px/1.3 var(--fonte-d);margin:0 0 10px}
+.s5-tipos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:8px;margin:0 0 18px}
+.s5-tipo{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-content:start;text-align:left;border:0;border-radius:var(--r-s);background:var(--sup);box-shadow:var(--sombra);padding:11px 13px;color:var(--tinta);font:14px/1.35 var(--fonte);transition:background-color .18s var(--ease)}
+.s5-tipo b{font-weight:600}
+.s5-tipo .n{font-weight:650;font-variant-numeric:tabular-nums;color:var(--pet)}
+.s5-tipo small{grid-column:1/-1;color:var(--mudo);font-size:12.5px;line-height:1.35}
+.s5-tipo:hover{background:var(--pet-2)}
+.s5-tipo[aria-pressed=true]{background:var(--sel);color:var(--sel-ink)}
+.s5-tipo[aria-pressed=true] .n,.s5-tipo[aria-pressed=true] small{color:inherit}
+.s5-tipo:disabled{opacity:.5;cursor:default;background:var(--sup)}
+.s5-barra{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px 12px;align-items:end;background:var(--sup);border-radius:var(--r);box-shadow:var(--sombra);padding:14px 16px}
+.s5-f{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:12.5px;color:var(--mudo)}
+.s5-f select,.s5-f input{width:100%;min-width:0;font:14px var(--fonte);border:0;border-radius:9px;background:var(--fill-2);color:var(--tinta);min-height:36px;padding:6px 10px}
+.s5-f select.on{background:var(--pet-2);font-weight:600}
+.s5-f select:disabled{opacity:.5}
+.s5-f select option{background:var(--sup);color:var(--tinta)}
+.s5-f select:focus-visible,.s5-f input:focus-visible,.s5-item>summary:focus-visible,.s5-tipo:focus-visible{outline:2px solid var(--pet);outline-offset:2px}
+.s5-chk{display:flex;align-items:center;gap:8px;font-size:14px;min-height:36px;color:var(--tinta);cursor:pointer}
+.s5-acoes{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 10px}
+.s5-cont{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.s5-bts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.s5-visao{display:inline-flex;background:var(--fill-2);border-radius:9px;padding:2px}
+.s5-visao button{border:0;background:none;color:var(--tinta);font:500 13px/1 var(--fonte);padding:8px 12px;border-radius:7px}
+.s5-visao button[aria-pressed=true]{background:var(--sup);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+[data-tema=escuro] .s5-visao button[aria-pressed=true]{background:#636366;color:#fff}
+.s5-lista{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.s5-item{background:var(--sup);border-radius:var(--r-s);box-shadow:var(--sombra)}
+.s5-item>summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:13px 16px;cursor:pointer;border-radius:var(--r-s)}
+.s5-item>summary::-webkit-details-marker{display:none}
+.s5-item>summary:hover{background:var(--sup-2)}
+.s5-cab{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;margin-bottom:6px}
+.s5-ferr{font-size:12.5px;color:var(--mudo)}
+.s5-oque{display:block;font-weight:600;font-size:15.5px;line-height:1.35;text-wrap:pretty;overflow-wrap:anywhere}
+.s5-onde{display:block;color:var(--mudo);font-size:13.5px;margin-top:3px;overflow-wrap:anywhere}
+.s5-lado{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:13px;color:var(--mudo);white-space:nowrap;font-variant-numeric:tabular-nums}
+.s5-lado b{color:var(--tinta);font-weight:600}
+.s5-w{margin:0;padding:14px 16px 4px;border-top:.5px solid var(--linha-2);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px 26px}
+.s5-w dt{font-size:12.5px;font-weight:600;color:var(--pet);margin:0 0 2px}
+.s5-w dd{margin:0;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
+.s5-id{margin:0;padding:4px 16px 12px;font-size:12px;color:var(--mudo)}
+.s5-vazio{background:var(--sup);border-radius:var(--r-s);padding:22px 16px;margin:0;color:var(--mudo)}
+.s5-mais{margin:14px auto 0;display:flex}.s5-mais[hidden]{display:none}
+.s5-tab{min-width:1500px}.s5-tab td{vertical-align:top;font-size:13.5px;line-height:1.45;min-width:120px}
+.s5-tab td:nth-child(3),.s5-tab td:nth-child(4),.s5-tab td:nth-child(8){min-width:230px}
+@media (max-width:640px){.s5-item>summary{grid-template-columns:minmax(0,1fr)}.s5-lado{flex-direction:row;gap:12px;align-items:baseline}.s5-tipos{grid-template-columns:1fr 1fr}.s5-tipo small{display:none}}
+
+
+.rail .rail-grupo>summary{font:500 14px/1.3 var(--fonte);min-height:32px;padding:7px 10px}
+.rail .rail-grupo nav a,.rail .rail-sub>summary,.rail .rail-sub>summary.atual,.rail .rail-grupo nav a[aria-current=page]{font:600 12px/1.3 var(--fonte)}
+.rail .rail-grupo .sub a,.rail .rail-grupo .sub a[aria-current=page]{font:500 12px/1.3 var(--fonte)}
+.rail .rail-grupo .sub a b{font-weight:600}
+</style></head><body><button class='menu-mob' aria-expanded='false' type='button'><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><path d='M4 7h16M4 12h16M4 17h16'/></svg> Menu</button><div class='app'><aside class="rail" aria-label="Menu da ferramenta"><div class="marca"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#f0a81c"/><rect x="7" y="16" width="5" height="11" rx="1" fill="#b8c0c3"/><rect x="14.5" y="11" width="5" height="16" rx="1" fill="#fff4d6"/><rect x="22" y="7" width="5" height="20" rx="1" fill="#e2722b"/></svg><div><b>RCM-IA</b><small>confiabilidade · envase</small></div></div><details class='rail-grupo' data-grupo='Ferramenta'><summary class='tem-atual'><span>Ferramenta</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><nav><a href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/></svg><span>Painel</span></a><details class='rail-sub'><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M10 20V4M15 20v-7M20 20v-11"/></svg><span>Análise estruturada</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><div class='sub'><a href="estruturada.html">Visão da planta (6 linhas)</a><a href="linha-a.html">Linha A · Latas</a><a href="linha-b.html">Linha B · Latas</a><a href="linha-c.html">Linha C · Latas</a><a href="linha-d.html">Linha D · Vidro</a><a href="linha-e.html">Linha E · PET</a><a href="linha-f.html">Linha F · PET</a></div></details><a href="cultura.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M15 5.5a3 3 0 0 1 0 5M17 14.5c2 .7 3.5 2.3 3.5 4.5"/></svg><span>Nível de cultura</span></a><a href="pf-ssma.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c4 0 4-12 8-12s4 8 8 8"/><path d="M4 4v16h16"/></svg><span>Padrões de falha, P-F e SSMA</span></a><a href="fta.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v5M12 8l-6 5M12 8l6 5M6 13v4M18 13v4"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><rect x="9" y="2" width="6" height="4" rx="1"/></svg><span>FTA por falha e blindagem</span></a><a href="gestao-ativos.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6M15 6h3v3"/></svg><span>Gestão de ativos</span></a><a href="os.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>OS · Ordens de serviço</span></a><details class='rail-sub'><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg><span>RCM: 7 passos</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><div class='sub'><a href="analise-01.html">Enchedora 01 · Linha B</a><a href="analise-02.html">Paletizadora 01 · Linha E</a><a href="analise-03.html">Rotuladora 02 · Linha F</a><a href="analise-04.html">Rotuladora 01 · Linha A</a><a href="analise-05.html">Inspetora 01 · Linha D</a></div></details><a href="estatistica.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c4 0 4-12 8-12s4 8 8 8"/><path d="M4 4v16h16"/></svg><span>Estatística da planta</span></a><a href="sugestao-5w2h.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h2M4 12h2M4 18h2M10 6h10M10 12h10M10 18h6"/></svg><span>Sugestão - 5W2H</span></a></nav></details><details class='rail-grupo' data-grupo='Estratégia vigente'><summary><span>Estratégia vigente</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><nav><a href="planos.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>Planos SAP</span></a><a href="ajustes-sap.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6M15 6h3v3"/></svg><span>Recomendação × plano SAP</span></a><a href="cobertura.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="3" y="17" width="6" height="4" rx="1"/><rect x="15" y="17" width="6" height="4" rx="1"/><path d="M12 7v5M6 17v-5h12v5"/></svg><span>Cobertura, ABC e causa da falha</span></a><a href="rca.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M9.5 9.5a1.6 1.6 0 1 1 2.2 1.5c-.5.2-.7.6-.7 1v.3M11 14.5v.01"/></svg><span>RCA: 5 porquês e RCM vivo</span></a><a href="rca-acoes.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M9.5 9.5a1.6 1.6 0 1 1 2.2 1.5c-.5.2-.7.6-.7 1v.3M11 14.5v.01"/></svg><span>RCA: ações mais fortes</span></a><a href="checklist.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"/><path d="M5 4h14v16H5z"/><path d="M9 2v4M15 2v4"/></svg><span>Checklist autônomo</span></a><a href="recomendacoes.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h2M4 12h2M4 18h2M10 6h10M10 12h10M10 18h6"/></svg><span>Sugestão - 5W2H</span></a></nav></details><details class='rail-grupo' data-grupo='Base normativa'><summary><span>Base normativa</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><nav><details class='rail-sub'><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5"/><circle cx="10" cy="14" r="2.5"/><path d="M12 16l2 2"/></svg><span>Normas</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><div class='sub'><a href="normas.html">Todas as normas</a><a href="ja1011.html"><b>SAE JA1011</b> <span class='nome'>Critérios para processos de RCM</span></a><a href="ja1012.html"><b>SAE JA1012</b> <span class='nome'>Guia para o padrão de RCM</span></a><a href="iec60812.html"><b>IEC 60812</b> <span class='nome'>FMEA e FMECA</span></a><a href="iso14224.html" aria-current="page"><b>ISO 14224</b> <span class='nome'>Dados de confiabilidade e manutenção</span></a><a href="iso55000.html"><b>NBR ISO 55000</b> <span class='nome'>Gestão de ativos</span></a><a href="iec60300.html"><b>IEC 60300-3-11</b> <span class='nome'>Aplicação do RCM</span></a><a href="nbr5462.html"><b>NBR 5462</b> <span class='nome'>Confiabilidade: terminologia</span></a></div></details></nav></details><details class='rail-grupo' data-grupo='Observações'><summary><span>Observações</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><nav><a href="modelo.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c4 0 4-12 8-12s4 8 8 8"/><path d="M4 4v16h16"/></svg><span>Modelo matemático</span></a><a href="revisao.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"/><path d="M5 4h14v16H5z"/><path d="M9 2v4M15 2v4"/></svg><span>Revisão e assinatura</span></a></nav></details><div class="rodape">Dados fictícios de paradas, ordens SAP, planos SAP, Checklist autônomo e 5 porquês · latas, vidro e PET · versão TCC, sem dados de empresa.<br>RCM-IA · Versão TCC</div></aside><script>(function(){var g=[].slice.call(document.querySelectorAll('.rail-grupo')),k='rcmia-menu-ida',v=null;try{v=sessionStorage.getItem(k);sessionStorage.removeItem(k)}catch(e){}if(v)v.split('|').forEach(function(n){g.forEach(function(d){if(d.dataset.grupo===n)d.open=true})});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||a.target==='_blank'||!/^[a-z0-9-]+[.]html/.test(a.getAttribute('href')))return;try{sessionStorage.setItem(k,g.filter(function(d){return d.open}).map(function(d){return d.dataset.grupo}).join('|'))}catch(e){}})})()</script><div class='conteudo'><header class="topo-pg"><h1>ISO 14224</h1><p>Coleta e troca de dados de confiabilidade e manutenção, explicada e aplicada às bases da planta.</p><div class="rec-tudo" hidden><button type="button" data-rec="0">Recolher tudo</button><button type="button" data-rec="1">Expandir tudo</button></div></header><main class='miolo'><article class="norma-txt" id="texto"><header><h2>Coleta e troca de dados de confiabilidade e manutenção</h2><p class="norma-ficha"><b>ISO 14224</b> · edição 3, 2016 (BS EN ISO 14224:2016) · 283 p., em inglês, escaneada</p><p class="norma-papel">Diz que dado coletar, com que código e com que qualidade.</p><p class="nota">Explicação em português escrita a partir da leitura da norma. Não é tradução nem transcrição: a redação oficial tem direitos reservados. Cada seção traz a página para conferir no original. É da indústria de petróleo, petroquímica e gás natural: aqui o uso é por analogia.</p></header><nav class="norma-ind" aria-label="Seções da norma"><ol><li><a href="#s-introducao"><span>Introdução</span>Por que padronizar o dado</a></li><li><a href="#s-1"><span>§1</span>Escopo</a></li><li><a href="#s-3"><span>§3</span>Termos principais</a></li><li><a href="#s-5"><span>§5</span>Aplicação e troca de dados</a></li><li><a href="#s-6"><span>§6</span>Benefícios</a></li><li><a href="#s-7-1-1"><span>§7.1.1</span>O que é dado de qualidade</a></li><li><a href="#s-7-1-2"><span>§7.1.2</span>Medidas de planejamento</a></li><li><a href="#s-7-1-3"><span>§7.1.3</span>Verificação</a></li><li><a href="#s-7-1-4"><span>§7.1.4</span>Problemas comuns</a></li><li><a href="#s-7-2"><span>§7.2</span>Processo de coleta</a></li><li><a href="#s-8-1"><span>§8.1</span>Fronteira do equipamento</a></li><li><a href="#s-8-2"><span>§8.2</span>Taxonomia em nove níveis</a></li><li><a href="#s-8-3-1"><span>§8.3.1</span>Tempo de observação e de operação</a></li><li><a href="#s-8-3-2"><span>§8.3.2</span>Período de coleta</a></li><li><a href="#s-8-3-3"><span>§8.3.3</span>Tempos de manutenção</a></li><li><a href="#s-9-1-a-9-3"><span>§9.1 a 9.3</span>Categorias, formato e banco de dados</a></li><li><a href="#s-9-4"><span>§9.4</span>Dados do equipamento</a></li><li><a href="#s-9-5"><span>§9.5</span>Dados da falha</a></li><li><a href="#s-9-6-1-e-9-6-2"><span>§9.6.1 e 9.6.2</span>Dados e categorias de manutenção</a></li><li><a href="#s-9-6-3"><span>§9.6.3</span>Registrar corretiva e preventiva</a></li><li><a href="#s-anexo-a"><span>Anexo A</span>Classes de equipamento</a></li><li><a href="#s-b-1"><span>B.1</span>O que conta como falha</a></li><li><a href="#s-b-2-2"><span>B.2.2</span>Códigos de mecanismo</a></li><li><a href="#s-b-2-3"><span>B.2.3</span>Códigos de causa</a></li><li><a href="#s-b-2-4"><span>B.2.4</span>Códigos de detecção</a></li><li><a href="#s-b-2-5"><span>B.2.5</span>Códigos de atividade</a></li><li><a href="#s-b-2-6"><span>B.2.6</span>Códigos de modo de falha</a></li><li><a href="#s-c-1"><span>C.1</span>Regras de interpretação</a></li><li><a href="#s-c-2"><span>C.2</span>Disponibilidade</a></li><li><a href="#s-c-3"><span>C.3</span>Taxa de falha e intervalo de confiança</a></li><li><a href="#s-c-4-e-c-5"><span>C.4 e C.5</span>Mantenabilidade e tempos médios</a></li><li><a href="#s-c-6"><span>C.6</span>Teste de falhas ocultas em segurança</a></li><li><a href="#s-c-7"><span>C.7</span>Erro humano</a></li><li><a href="#s-anexo-d"><span>Anexo D</span>Que dado cada análise pede</a></li><li><a href="#s-anexo-e"><span>Anexo E</span>Indicadores e comparação</a></li><li><a href="#s-anexo-f"><span>Anexo F</span>Falhas críticas de segurança</a></li></ol></nav><section id="s-introducao"><h3><span>Introdução</span> Por que padronizar o dado<small>p. vi</small></h3><p>Análise de confiabilidade boa depende de dado bom, e juntar dado leva anos. A coleta é um investimento que precisa de objetivo. Com uma linguagem comum, plantas, donos e fabricantes trocam experiência e enxergam a causa das falhas.</p></section><section id="s-1"><h3><span>§1</span> Escopo<small>p. 1 (PDF 9)</small></h3><p>Base para coletar dados de confiabilidade e manutenção em formato padronizado, em petróleo, petroquímica e gás natural. Define o mínimo a coletar em três grupos: equipamento, falha e manutenção. Não cobre custo, ensaio de laboratório nem métodos de análise, embora traga fórmulas básicas nos anexos.</p><p>Uma linha de envase está fora do escopo setorial. O uso aqui é por analogia: a taxonomia, os códigos e as regras de qualidade servem a qualquer equipamento.</p></section><section id="s-3"><h3><span>§3</span> Termos principais<small>p. 2 (PDF 10)</small></h3><ul><li><b>Falha crítica:</b> para a função na hora. Degradada: compromete sem parar. Incipiente: imperfeição que pode evoluir se nada for feito.</li><li><b>Item mantenível:</b> conjunto de peças que se repara ou restaura como um todo.</li><li><b>Tempo de parada:</b> do início da falha até voltar ao serviço, com as esperas. Tempo ativo de reparo: só o trabalho.</li><li><b>Modo de falha:</b> como a falha se mostra. Mecanismo: o processo que levou a ela. Causa: as circunstâncias de projeto, fabricação, uso ou gestão.</li></ul></section><section id="s-5"><h3><span>§5</span> Aplicação e troca de dados<small>p. 20 (PDF 28)</small></h3><p>Vale para a vida operacional do equipamento. Dado sensível pode ficar em branco ou ser anonimizado por código. Custo fica fora da norma e vem de outras fontes. Quem precisar pode criar taxonomia para classes de equipamento que a norma não traz, seguindo os mesmos princípios.</p></section><section id="s-6"><h3><span>§6</span> Benefícios<small>p. 23 (PDF 31)</small></h3><p>Ajustar o momento de revisões e inspeções, melhorar procedimentos, calcular custo do ciclo de vida, reduzir falhas graves, comparar desempenho e levar experiência real ao fabricante. A coleta custa, então se concentra onde a falha pesa em segurança, produção, ambiente ou reparo.</p></section><section id="s-7-1-1"><h3><span>§7.1.1</span> O que é dado de qualidade<small>p. 25 (PDF 33)</small></h3><p>Completo em relação ao especificado, aderente às definições e formatos, digitado e transferido sem erro, com população e tempo suficientes para dar confiança estatística, e relevante para quem usa.</p></section><section id="s-7-1-2"><h3><span>§7.1.2</span> Medidas de planejamento<small>p. 25 (PDF 33)</small></h3><p>Antes de coletar: definir o objetivo, investigar as fontes, definir taxonomia, fronteiras, população e período, e usar definição única de falha e de manutenção. As checagens mínimas incluem origem rastreável, falha dentro da fronteira e do período, coerência entre modo e impacto, formato correto e validação por quem opera e mantém.</p><p>A completude tem três níveis: alta, obrigatória, perto de 100%; média, muito desejável, acima de 85%; baixa, desejável, acima de 50%.</p></section><section id="s-7-1-3"><h3><span>§7.1.3</span> Verificação<small>p. 26 (PDF 34)</small></h3><p>Conferir consistência, distribuição razoável, códigos e interpretação, cedo e com registro. Cada registro tem identificação única. Quem verifica não é quem coletou.</p></section><section id="s-7-1-4"><h3><span>§7.1.4</span> Problemas comuns<small>p. 27 (PDF 35)</small></h3><p>Dado espalhado em vários sistemas, interpretação diferente entre pessoas, campos livres demais ou de menos, digitação repetitiva sem retorno para quem digita. A saída combina código com texto livre curto, treinamento e devolução dos resultados a quem coletou.</p></section><section id="s-7-2"><h3><span>§7.2</span> Processo de coleta<small>p. 27 (PDF 35)</small></h3><p>O sistema de manutenção é a fonte principal e precisa permitir o registro no padrão da norma. O caminho usual é extrair, interpretar, traduzir para o formato e carregar. Um piloto antes da coleta principal mostra o que a fonte consegue dar. Os desvios encontrados têm tratamento e voltam como melhoria do sistema.</p></section><section id="s-8-1"><h3><span>§8.1</span> Fronteira do equipamento<small>p. 29 (PDF 37)</small></h3><p>Para cada classe, define-se o que está dentro e o que está fora, por desenho ou por texto. Sem isso, os números não são comparáveis. Fronteiras de classes diferentes não se sobrepõem, para não contar a mesma falha duas vezes.</p></section><section id="s-8-2"><h3><span>§8.2</span> Taxonomia em nove níveis<small>p. 30 (PDF 38)</small></h3><p>Níveis 1 a 5 dizem onde o equipamento está: indústria, categoria de negócio, instalação, planta ou unidade, seção ou sistema. Níveis 6 a 9 dividem o equipamento: unidade, subunidade, componente ou item mantenível, e peça (opcional).</p><p>O modo de falha se liga à unidade (nível 6). O mecanismo, ao nível mais baixo possível. Para RCM e análise de causa, o nível de componente é necessário.</p></section><section id="s-8-3-1"><h3><span>§8.3.1</span> Tempo de observação e de operação<small>p. 32 (PDF 40)</small></h3><p>O período de vigilância é o intervalo de calendário observado. O tempo de operação é menor, por causa de manutenção, reserva e uso intermitente. Parado e pronto para partir conta como em serviço; o que precisa de preparo, não. A taxa verdadeira usa o tempo de operação.</p></section><section id="s-8-3-2"><h3><span>§8.3.2</span> Período de coleta<small>p. 33 (PDF 41)</small></h3><p>Equilibra taxa de falha esperada, população e acesso ao dado. Vale coletar equipamento sem falha: zero falha em um período também estima a taxa. Falhas de início de vida ficam separadas do regime estável.</p></section><section id="s-8-3-3"><h3><span>§8.3.3</span> Tempos de manutenção<small>p. 34 (PDF 42)</small></h3><p>Recomenda coletar dois: o tempo de parada e o tempo ativo de reparo. A diferença entre eles é espera, preparo, logística.</p></section><section id="s-9-1-a-9-3"><h3><span>§9.1 a 9.3</span> Categorias, formato e banco de dados<small>p. 35 (PDF 43)</small></h3><p>Cada registro é um conjunto de atributos, de preferência codificados, com texto livre de apoio. A lista de códigos não deve ser curta a ponto de não dizer nada, nem longa a ponto de ninguém usar. As falhas e as preventivas se ligam ao equipamento, e cada corretiva se liga à sua falha.</p></section><section id="s-9-4"><h3><span>§9.4</span> Dados do equipamento<small>p. 38 (PDF 46)</small></h3><p>Mínimo: categoria do negócio, instalação, planta, sistema, classe e tipo do equipamento, etiqueta de localização, fabricante, modo de operação, início do serviço atual e tempo de vigilância. Recomendados: modelo, dados de projeto, data da primeira partida e tempo de operação. A etiqueta diz a posição; o número de série diz qual unidade está ali.</p></section><section id="s-9-5"><h3><span>§9.5</span> Dados da falha<small>p. 40 (PDF 48)</small></h3><p>Mínimo: número do registro, equipamento, data, modo de falha, impacto na função (crítica, degradada ou incipiente) e condição de operação na hora. Recomendados: impacto em segurança e produção, mecanismo, causa, subunidade, item mantenível e método de detecção.</p><p>Análise de causa raiz é exigida nas falhas de alta consequência, de reparo caro ou longo e nas que se repetem muito além do normal para a classe.</p></section><section id="s-9-6-1-e-9-6-2"><h3><span>§9.6.1 e 9.6.2</span> Dados e categorias de manutenção<small>p. 42 (PDF 50)</small></h3><p>Corretiva depois da falha; preventiva antes, por condição ou predeterminada. Mínimo por registro: identificação, equipamento, falha ligada (se corretiva), data, categoria, tempo ativo e tempo de parada. Recomendados: prioridade, intervalo, atividade, item mantido, homem-hora por disciplina e motivos de atraso.</p></section><section id="s-9-6-3"><h3><span>§9.6.3</span> Registrar corretiva e preventiva<small>p. 43 (PDF 51)</small></h3><p>A corretiva é obrigatória. Registrar a preventiva executada dá a história completa, os recursos e o equilíbrio entre preventiva e corretiva. Comparar o planejado com o executado mostra o atraso, e atraso crescente é sinal de perda de controle. Falha achada numa preventiva é registrada como falha, com a preventiva como método de detecção.</p></section><section id="s-anexo-a"><h3><span>Anexo A</span> Classes de equipamento<small>p. 46 (PDF 54)</small></h3><p>Exemplos de fronteira, subdivisão e dados específicos para dezenas de classes da indústria de petróleo. Não há classe para enchedora, fechadora ou paletizadora. A norma permite criar classes novas com as mesmas regras.</p></section><section id="s-b-1"><h3><span>B.1</span> O que conta como falha<small>p. 176 (PDF 184)</small></h3><p>Para confiabilidade contam as falhas do próprio equipamento que pedem reparo. Para disponibilidade contam também as paradas por causa externa ou erro de operação sem dano. Regra direta para separar falha própria de falta e acúmulo.</p></section><section id="s-b-2-2"><h3><span>B.2.2</span> Códigos de mecanismo<small>p. 178 (PDF 186)</small></h3><p>Seis famílias: 1 mecânica, 2 material, 3 instrumentação, 4 elétrica, 5 influência externa e 6 diversos. O subcódigo é preferível ao geral, e os códigos “outro” e “desconhecido” devem ser evitados. Erro humano não é mecanismo, é causa.</p></section><section id="s-b-2-3"><h3><span>B.2.3</span> Códigos de causa<small>p. 180 (PDF 188)</small></h3><p>Cinco famílias: 1 projeto, 2 fabricação ou instalação, 3 operação ou manutenção, 4 gestão e 5 diversos. Em causa comum, registra-se uma falha por item afetado e a causa detalhada em um só deles. Em falha em cascata, conta-se só a primeira.</p></section><section id="s-b-2-4"><h3><span>B.2.4</span> Códigos de detecção<small>p. 182 (PDF 190)</small></h3><p>Onze códigos em quatro grupos: atividade programada (manutenção periódica, teste, inspeção, monitoramento periódico, teste de pressão), monitoramento contínuo (condição, interferência na produção), ocorrência casual (observação, durante a corretiva, na demanda) e outros. É o dado que mostra se o plano acha a falha antes da produção.</p></section><section id="s-b-2-5"><h3><span>B.2.5</span> Códigos de atividade<small>p. 183 (PDF 191)</small></h3><p>Doze códigos: substituir, reparar, modificar, ajustar, recondicionar, verificar, serviço, teste, inspeção, revisão geral, combinação e outros. Reparar, substituir, revisar e modificar têm prioridade sobre ajustar quando há mais de um.</p></section><section id="s-b-2-6"><h3><span>B.2.6</span> Códigos de modo de falha<small>p. 185 (PDF 193)</small></h3><p>Três tipos: função não obtida, função perdida ou fora do limite, e indicação de falha sem impacto imediato. As tabelas B.6 a B.14 trazem os modos por categoria, e a B.15 reúne todos os códigos de três letras.</p></section><section id="s-c-1"><h3><span>C.1</span> Regras de interpretação<small>p. 205 (PDF 213)</small></h3><p>Trata de redundância, falha na demanda, dependência, causa comum e desarmes. Recomenda Pareto para achar os piores equipamentos, análise de causa raiz para eles e Weibull quando há cinco ou mais falhas do mesmo modo. Forma abaixo de 1 indica mortalidade infantil, em geral por instalação, montagem ou partida; entre 1 e 4, desgaste inicial; acima de 4, desgaste de fim de vida.</p></section><section id="s-c-2"><h3><span>C.2</span> Disponibilidade<small>p. 210 (PDF 218)</small></h3><p>Operacional: Ao = MUT ÷ (MUT + MDT), com todas as paradas do campo. Intrínseca: Ai = MTTF ÷ (MTTF + MTTRes), só com a restauração. A primeira interessa à manutenção; a segunda, à engenharia.</p></section><section id="s-c-3"><h3><span>C.3</span> Taxa de falha e intervalo de confiança<small>p. 213 (PDF 221)</small></h3><p>A taxa é o número de falhas dividido pelo tempo em serviço, com intervalo de confiança pela distribuição qui-quadrado. Supõe taxa constante; se ela não for, usa-se Weibull para componente ou lei de potência para sistema reparável. Com amostras heterogêneas, há um estimador próprio. Com zero falha, ainda se estima a taxa.</p></section><section id="s-c-4-e-c-5"><h3><span>C.4 e C.5</span> Mantenabilidade e tempos médios<small>p. 220 (PDF 228)</small></h3><p>Separa o que é do projeto (intrínseco) do que é da organização (extrínseco), como logística e equipe. Define os tempos médios: parada, entre falhas, até a falha, reparo e disponível.</p></section><section id="s-c-6"><h3><span>C.6</span> Teste de falhas ocultas em segurança<small>p. 225 (PDF 233)</small></h3><p>Liga o intervalo de teste à indisponibilidade desejada da proteção e ao custo do teste.</p></section><section id="s-c-7"><h3><span>C.7</span> Erro humano<small>p. 228 (PDF 236)</small></h3><p>Erro humano pode estar por trás de quase qualquer falha de equipamento. O termo “erro” sempre vem qualificado: de operação, de manutenção, de projeto, de documentação, de gestão.</p></section><section id="s-anexo-d"><h3><span>Anexo D</span> Que dado cada análise pede<small>p. 229 (PDF 237)</small></h3><p>Relaciona os usos (RCM, FMECA, análise de vida, causa raiz, custo do ciclo de vida, árvore de falhas, Markov) aos dados necessários. Cita as normas SAE JA1011 e JA1012 para RCM e a IEC 60812 para FMECA.</p></section><section id="s-anexo-e"><h3><span>Anexo E</span> Indicadores e comparação<small>p. 238 (PDF 246)</small></h3><p>O indicador serve para gerir a melhoria, com meta; a comparação externa serve para achar a distância. Nenhum indicador basta sozinho. A Tabela E.3 traz 34 exemplos: tempo médio entre falhas, tempo de reparo, piores equipamentos, disponibilidade, razão de homem-hora preventiva e corretiva, preventivas atrasadas, cumprimento da programação, retrabalho e outros.</p></section><section id="s-anexo-f"><h3><span>Anexo F</span> Falhas críticas de segurança<small>p. 251 (PDF 259)</small></h3><p>Definições de falha perigosa e segura, detectada e não detectada, para equipamento de segurança, em ligação com a IEC 61508 e a ISO/TR 12489.</p></section></article><h2 class="norma-aplica" id="aplica">Como a ferramenta aplica</h2><section class="bloco" id="dados"><header><h2>Qualidade do dado da planta</h2><p class="sub">Campos mínimos da norma e quanto está preenchido hoje.</p></header><div class="kpis"><div class="kpi "><b>3.333</b><span>falhas próprias de 10 min ou mais</span></div><div class="kpi alerta"><b>37,9%</b><span>com modo de falha codificável</span></div><div class="kpi "><b>72,6%</b><span>com mecanismo codificável</span></div><div class="kpi alerta"><b>6 de 18</b><span>campos mínimos abaixo da meta</span></div><div class="kpi "><b>9</b><span>máquinas para investigar</span></div></div><p class="leitura"><b>Leitura.</b> O apontamento responde bem a “quando”, “onde” e “quanto tempo”. Não responde a “como falhou”, “por quê” e “quem percebeu”. É isso que limita a previsão por modo e a escolha da tarefa.</p><table data-lista="Completude dos dados"><thead><tr><th data-filtro>Base</th><th>Campo</th><th data-filtro>Mínimo da norma</th><th data-filtro>Prioridade</th><th class="num">Meta %</th><th class="num">Preenchido %</th><th data-filtro>Situação</th><th>Observação</th></tr></thead><tbody><tr><td>Equipamento (Tabela 5)</td><td><b>Classe do equipamento</b></td><td>Sim</td><td>Alta</td><td class="num" data-v="95.0">95</td><td class="num" data-v="100.0">100,0</td><td><span class="pill bom">Na meta</span></td><td>Lida do nome do equipamento no apontamento de paradas e no SAP; classe própria do envase, fora do Anexo A.</td></tr><tr><td>Equipamento (Tabela 5)</td><td><b>Identificação e local (tag)</b></td><td>Sim</td><td>Alta</td><td class="num" data-v="95.0">95</td><td class="num" data-v="100.0">100,0</td><td><span class="pill bom">Na meta</span></td><td>Todas as paradas da base fictícia têm equipamento de 3º nível.</td></tr><tr><td>Equipamento (Tabela 5)</td><td><b>Fabricante</b></td><td>Sim</td><td>Média</td><td class="num" data-v="85.0">85</td><td class="num" data-v="0.0">0,0</td><td><span class="pill ruim">Abaixo</span></td><td>Não está em nenhuma base recebida.</td></tr><tr><td>Equipamento (Tabela 5)</td><td><b>Estado normal de operação</b></td><td>Sim</td><td>Alta</td><td class="num" data-v="95.0">95</td><td class="num" data-v="100.0">100,0</td><td><span class="pill bom">Na meta</span></td><td>Relógio produtivo por linha (apontamento de paradas).</td></tr><tr><td>Equipamento (Tabela 5)</td><td><b>Início do serviço atual</b></td><td>Sim</td><td>Média</td><td class="num" data-v="85.0">85</td><td class="num" data-v="0.0">0,0</td><td><span class="pill ruim">Abaixo</span></td><td>Sem data de instalação nem de partida.</td></tr><tr><td>Equipamento (Tabela 5)</td><td><b>Tempo de observação</b></td><td>Sim</td><td>Alta</td><td class="num" data-v="95.0">95</td><td class="num" data-v="100.0">100,0</td><td><span class="pill bom">Na meta</span></td><td>06/01/2025 a 04/01/2026 para todas as linhas.</td></tr><tr><td>Equipamento (Tabela 5)</td><td><b>Tempo de operação</b></td><td>Não</td><td>Alta</td><td class="num" data-v="95.0">95</td><td class="num" data-v="100.0">100,0</td><td><span class="pill bom">Na meta</span></td><td>Calculado por linha, não por equipamento.</td></tr><tr><td>Falha (Tabela 6)</td><td><b>Identificação do registro</b></td><td>Sim</td><td>Alta</td><td class="num" data-v="95.0">95</td><td class="num" data-v="100.0">100,0</td><td><span class="pill bom">Na meta</span></td><td>Número único do apontamento.</td></tr><tr><td>Falha (Tabela 6)</td><td><b>Data da falha</b></td><td>Sim</td><td>Alta</td><td class="num" data-v="95.0">95</td><td class="num" data-v="100.0">100,0</td><td><span class="pill bom">Na meta</span></td><td>Data e hora.</td></tr><tr><td>Falha (Tabela 6)</td><td><b>Modo de falha codificável</b></td><td>Sim</td><td>Alta</td><td class="num" data-v="95.0">95</td><td class="num" data-v="37.92">37,9</td><td><span class="pill ruim">Abaixo</span></td><td>O campo do apontamento mistura modo, mecanismo e alarme.</td></tr><tr><td>Falha (Tabela 6)</td><td><b>Impacto na função do equipamento</b></td><td>Sim</td><td>Alta</td><td class="num" data-v="95.0">95</td><td class="num" data-v="100.0">100,0</td><td><span class="pill bom">Na meta</span></td><td>Toda parada da base é crítica: a máquina parou. Falha degradada e incipiente não são registradas.</td></tr><tr><td>Falha (Tabela 6)</td><td><b>Mecanismo codificável</b></td><td>Não</td><td>Média</td><td class="num" data-v="85.0">85</td><td class="num" data-v="72.58">72,6</td><td><span class="pill ruim">Abaixo</span></td><td>Dado que a norma recomenda, não exige.</td></tr><tr><td>Falha (Tabela 6)</td><td><b>Causa</b></td><td>Não</td><td>Média</td><td class="num" data-v="85.0">85</td><td class="num" data-v="0.4">0,4</td><td><span class="pill ruim">Abaixo</span></td><td>Só vem no 5 porquês; o apontamento quase nunca diz.</td></tr><tr><td>Falha (Tabela 6)</td><td><b>Subunidade (subconjunto)</b></td><td>Não</td><td>Média</td><td class="num" data-v="85.0">85</td><td class="num" data-v="79.21">79,2</td><td><span class="pill ruim">Abaixo</span></td><td></td></tr><tr><td>Falha (Tabela 6)</td><td><b>Item mantenível (componente)</b></td><td>Não</td><td>Média</td><td class="num" data-v="85.0">85</td><td class="num" data-v="79.21">79,2</td><td><span class="pill ruim">Abaixo</span></td><td></td></tr><tr><td>Falha (Tabela 6)</td><td><b>Método de detecção</b></td><td>Não</td><td>Média</td><td class="num" data-v="85.0">85</td><td class="num" data-v="0.0">0,0</td><td><span class="pill ruim">Abaixo</span></td><td>Não registrado. Pela origem do dado, tudo é interferência na produção (código 7).</td></tr><tr><td>Falha (Tabela 6)</td><td><b>Condição de operação na falha</b></td><td>Sim</td><td>Média</td><td class="num" data-v="85.0">85</td><td class="num" data-v="0.0">0,0</td><td><span class="pill ruim">Abaixo</span></td><td>Partida, regime ou troca de produto não é registrado.</td></tr><tr><td>Manutenção (Tabela 8)</td><td><b>Identificação da ordem</b></td><td>Sim</td><td>Alta</td><td class="num" data-v="95.0">95</td><td class="num" data-v="100.0">100,0</td><td><span class="pill bom">Na meta</span></td><td>Ordem e operação do SAP.</td></tr><tr><td>Manutenção (Tabela 8)</td><td><b>Equipamento e local</b></td><td>Sim</td><td>Alta</td><td class="num" data-v="95.0">95</td><td class="num" data-v="98.6">98,6</td><td><span class="pill bom">Na meta</span></td><td>3º nível do local de instalação.</td></tr><tr><td>Manutenção (Tabela 8)</td><td><b>Ligação com o registro da falha</b></td><td>Sim</td><td>Alta</td><td class="num" data-v="95.0">95</td><td class="num" data-v="0.0">0,0</td><td><span class="pill ruim">Abaixo</span></td><td>A ordem não guarda o número do apontamento de parada. Sem isso, o reparo não se liga à falha.</td></tr><tr><td>Manutenção (Tabela 8)</td><td><b>Data da manutenção</b></td><td>Sim</td><td>Alta</td><td class="num" data-v="95.0">95</td><td class="num" data-v="99.2">99,2</td><td><span class="pill bom">Na meta</span></td><td>Ordens realizadas.</td></tr><tr><td>Manutenção (Tabela 8)</td><td><b>Categoria (corretiva ou preventiva)</b></td><td>Sim</td><td>Alta</td><td class="num" data-v="95.0">95</td><td class="num" data-v="100.0">100,0</td><td><span class="pill bom">Na meta</span></td><td></td></tr><tr><td>Manutenção (Tabela 8)</td><td><b>Homem-hora por disciplina</b></td><td>Não</td><td>Média</td><td class="num" data-v="85.0">85</td><td class="num" data-v="98.4">98,4</td><td><span class="pill bom">Na meta</span></td><td>87,9% das confirmações repetem o tempo programado.</td></tr><tr><td>Manutenção (Tabela 8)</td><td><b>Tempo ativo de manutenção</b></td><td>Sim</td><td>Média</td><td class="num" data-v="85.0">85</td><td class="num" data-v="0.0">0,0</td><td><span class="pill ruim">Abaixo</span></td><td>O tempo confirmado soma as pessoas; não é a duração do reparo.</td></tr><tr><td>Manutenção (Tabela 8)</td><td><b>Tempo de parada</b></td><td>Sim</td><td>Alta</td><td class="num" data-v="95.0">95</td><td class="num" data-v="100.0">100,0</td><td><span class="pill bom">Na meta</span></td><td>Vem do apontamento de paradas, para paradas a partir de 10 minutos.</td></tr><tr><td>Manutenção (Tabela 8)</td><td><b>Atrasos e problemas</b></td><td>Não</td><td>Baixa</td><td class="num" data-v="50.0">50</td><td class="num" data-v="0.0">0,0</td><td><span class="pill ruim">Abaixo</span></td><td>Falta de peça, de gente ou de liberação não é registrada.</td></tr></tbody></table><h3>Cinco campos que mais ajudariam</h3><ol class="passos-lista"><li><b>Modo de falha</b> separado do mecanismo, com lista curta por classe.</li><li><b>Número da parada na ordem</b>, para ligar o reparo à falha.</li><li><b>Como foi percebida</b>: operador, inspeção ou parada.</li><li><b>Início do serviço</b> do componente na troca, para calcular a vida real.</li><li><b>Duração do reparo</b>, sem somar as pessoas.</li></ol><h3>Verificações</h3><ul class="lista-simples"><li>Registros com data fora do período: <b>0</b></li><li>Paradas próprias com mesma máquina, hora e duração: <b>0</b></li><li>Paradas próprias com menos de 10 min: <b>0</b></li><li>Paradas próprias com mais de 8 h: <b>1</b></li><li>Paradas sem equipamento de 3º nível: <b>0</b></li><li>Sintomas sem código definido: <b>0</b></li></ul></section><section class="bloco" id="taxas"><header><h2>Taxa de falha por classe</h2><p class="sub">Anexo C.3.2, com intervalo de confiança.</p></header><p>O intervalo comum supõe máquinas iguais. Como elas não são, a <b>faixa entre máquinas</b> diz onde pode cair a próxima da mesma classe, e costuma ser bem mais larga. O modelo de previsão usa esse mesmo princípio: puxa a máquina com pouco histórico para a média da classe.</p><table data-lista="Taxa por classe"><thead><tr><th data-filtro>Classe</th><th class="num">Máquinas</th><th class="num">Falhas</th><th class="num">Por 1.000 h</th><th data-semord>IC 90%</th><th class="num">Média entre máquinas</th><th class="num">Desvio</th><th data-semord>Faixa entre máquinas</th><th class="num">MTBF h</th><th class="num">Restaurar min</th><th class="num">Sem falha</th></tr></thead><tbody><tr><td><b>Rotuladora</b></td><td class="num" data-v="7">7</td><td class="num" data-v="781">781</td><td class="num" data-v="18.6574">18,66</td><td><span class="faixa">17,57 a 19,79</span></td><td class="num" data-v="18.6574">18,66</td><td class="num" data-v="16.9755">16,98</td><td><span class="faixa">1,49 a 51,94</span></td><td class="num" data-v="53.598">54</td><td class="num" data-v="26.9129">27</td><td class="num" data-v="0">0</td></tr><tr><td><b>Empacotadora</b></td><td class="num" data-v="5">5</td><td class="num" data-v="586">586</td><td class="num" data-v="19.5987">19,60</td><td><span class="faixa">18,30 a 20,99</span></td><td class="num" data-v="19.5987">19,60</td><td class="num" data-v="20.3122">20,31</td><td><span class="faixa">0,83 a 60,08</span></td><td class="num" data-v="51.0239">51</td><td class="num" data-v="32.1109">32</td><td class="num" data-v="0">0</td></tr><tr><td><b>Enchedora</b></td><td class="num" data-v="6">6</td><td class="num" data-v="428">428</td><td class="num" data-v="11.9287">11,93</td><td><span class="faixa">11,00 a 12,93</span></td><td class="num" data-v="11.9287">11,93</td><td class="num" data-v="6.7718">6,77</td><td><span class="faixa">3,38 a 24,80</span></td><td class="num" data-v="83.8318">84</td><td class="num" data-v="35.3738">35</td><td class="num" data-v="0">0</td></tr><tr><td><b>Paletizadora</b></td><td class="num" data-v="6">6</td><td class="num" data-v="407">407</td><td class="num" data-v="11.3434">11,34</td><td><span class="faixa">10,43 a 12,31</span></td><td class="num" data-v="11.3434">11,34</td><td class="num" data-v="10.2793">10,28</td><td><span class="faixa">0,92 a 31,58</span></td><td class="num" data-v="88.1572">88</td><td class="num" data-v="41.6192">42</td><td class="num" data-v="0">0</td></tr><tr><td><b>Inspetora</b></td><td class="num" data-v="6">6</td><td class="num" data-v="312">312</td><td class="num" data-v="8.6957">8,70</td><td><span class="faixa">7,91 a 9,54</span></td><td class="num" data-v="8.6957">8,70</td><td class="num" data-v="9.9955">10,00</td><td><span class="faixa">0,20 a 28,81</span></td><td class="num" data-v="115.0">115</td><td class="num" data-v="24.2083">24</td><td class="num" data-v="0">0</td></tr><tr><td><b>Transportador</b></td><td class="num" data-v="14">14</td><td class="num" data-v="233">233</td><td class="num" data-v="2.7831">2,78</td><td><span class="faixa">2,49 a 3,10</span></td><td class="num" data-v="2.7831">2,78</td><td class="num" data-v="0.9103">0,91</td><td><span class="faixa">1,48 a 4,43</span></td><td class="num" data-v="359.3133">359</td><td class="num" data-v="28.1803">28</td><td class="num" data-v="0">0</td></tr><tr><td><b>Fechadora</b></td><td class="num" data-v="6">6</td><td class="num" data-v="209">209</td><td class="num" data-v="5.825">5,82</td><td><span class="faixa">5,17 a 6,53</span></td><td class="num" data-v="5.825">5,82</td><td class="num" data-v="2.5915">2,59</td><td><span class="faixa">2,33 a 10,64</span></td><td class="num" data-v="171.6746">172</td><td class="num" data-v="42.1962">42</td><td class="num" data-v="0">0</td></tr><tr><td><b>Codificador</b></td><td class="num" data-v="6">6</td><td class="num" data-v="101">101</td><td class="num" data-v="2.8149">2,81</td><td><span class="faixa">2,37 a 3,32</span></td><td class="num" data-v="2.8149">2,81</td><td class="num" data-v="1.146">1,15</td><td><span class="faixa">1,24 a 4,93</span></td><td class="num" data-v="355.2475">355</td><td class="num" data-v="20.9307">21</td><td class="num" data-v="0">0</td></tr><tr><td><b>Despaletizadora</b></td><td class="num" data-v="4">4</td><td class="num" data-v="90">90</td><td class="num" data-v="3.7625">3,76</td><td><span class="faixa">3,13 a 4,48</span></td><td class="num" data-v="3.7625">3,76</td><td class="num" data-v="1.0966">1,10</td><td><span class="faixa">2,17 a 5,73</span></td><td class="num" data-v="265.7778">266</td><td class="num" data-v="26.8">27</td><td class="num" data-v="0">0</td></tr><tr><td><b>Pasteurizador</b></td><td class="num" data-v="4">4</td><td class="num" data-v="78">78</td><td class="num" data-v="3.2609">3,26</td><td><span class="faixa">2,68 a 3,93</span></td><td class="num" data-v="3.2609">3,26</td><td class="num" data-v="0.7289">0,73</td><td><span class="faixa">2,17 a 4,54</span></td><td class="num" data-v="306.6667">307</td><td class="num" data-v="46">46</td><td class="num" data-v="0">0</td></tr><tr><td><b>Misturador</b></td><td class="num" data-v="3">3</td><td class="num" data-v="66">66</td><td class="num" data-v="3.6789">3,68</td><td><span class="faixa">2,97 a 4,52</span></td><td class="num" data-v="3.6789">3,68</td><td class="num" data-v="1.0172">1,02</td><td><span class="faixa">2,19 a 5,50</span></td><td class="num" data-v="271.8182">272</td><td class="num" data-v="39.3636">39</td><td class="num" data-v="0">0</td></tr><tr><td><b>Lavadora</b></td><td class="num" data-v="1">1</td><td class="num" data-v="42">42</td><td class="num" data-v="7.0234">7,02</td><td><span class="faixa">5,35 a 9,09</span></td><td class="num" data-v="7.0234">7,02</td><td class="num" data-v="0.0">0,00</td><td><span class="faixa">5,35 a 9,09</span></td><td class="num" data-v="142.381">142</td><td class="num" data-v="82.6905">83</td><td class="num" data-v="0">0</td></tr></tbody></table><p class="nota">Horas produtivas da linha. Não comparar com bancos de dados de petróleo: as classes e o contexto são outros.</p></section><section class="bloco" id="piores"><header><h2>Máquinas fora do padrão da classe</h2><p class="sub">Taxa bem acima da classe pede investigação (Tabela 6, nota d).</p></header><table data-lista="Piores atores"><thead><tr><th data-filtro>Linha</th><th>Máquina</th><th data-filtro>Classe</th><th class="num">Falhas</th><th class="num">Por 1.000 h</th><th data-semord>IC 90%</th><th class="num">Vezes a classe</th><th class="num">Horas paradas</th><th data-filtro>Situação</th></tr></thead><tbody><tr><td><b>Linha C</b></td><td>Empacotadora 01</td><td>Empacotadora</td><td class="num" data-v="331">331</td><td class="num" data-v="55.3512">55,35</td><td><span class="faixa">50,45 a 60,63</span></td><td class="num" data-v="2.8242">2,82</td><td class="num" data-v="173.35">173,3</td><td><span class="pill ruim">Investigar</span></td></tr><tr><td><b>Linha E</b></td><td>Paletizadora 01</td><td>Paletizadora</td><td class="num" data-v="191">191</td><td class="num" data-v="31.9398">31,94</td><td><span class="faixa">28,24 a 36,00</span></td><td class="num" data-v="2.8157">2,82</td><td class="num" data-v="136.9">136,9</td><td><span class="pill ruim">Investigar</span></td></tr><tr><td><b>Linha F</b></td><td>Rotuladora 02</td><td>Rotuladora</td><td class="num" data-v="265">265</td><td class="num" data-v="44.3144">44,31</td><td><span class="faixa">39,93 a 49,06</span></td><td class="num" data-v="2.3752">2,38</td><td class="num" data-v="131.6667">131,7</td><td><span class="pill ruim">Investigar</span></td></tr><tr><td><b>Linha A</b></td><td>Rotuladora 01</td><td>Rotuladora</td><td class="num" data-v="252">252</td><td class="num" data-v="42.1405">42,14</td><td><span class="faixa">37,89 a 46,83</span></td><td class="num" data-v="2.2586">2,26</td><td class="num" data-v="102.15">102,2</td><td><span class="pill ruim">Investigar</span></td></tr><tr><td><b>Linha B</b></td><td>Enchedora 01</td><td>Enchedora</td><td class="num" data-v="152">152</td><td class="num" data-v="25.4181">25,42</td><td><span class="faixa">22,09 a 29,08</span></td><td class="num" data-v="2.1308">2,13</td><td class="num" data-v="87.6167">87,6</td><td><span class="pill ruim">Investigar</span></td></tr><tr><td><b>Linha D</b></td><td>Inspetora 01</td><td>Inspetora</td><td class="num" data-v="172">172</td><td class="num" data-v="28.7625">28,76</td><td><span class="faixa">25,28 a 32,65</span></td><td class="num" data-v="3.3077">3,31</td><td class="num" data-v="77.3667">77,4</td><td><span class="pill ruim">Investigar</span></td></tr><tr><td><b>Linha B</b></td><td>Fechadora 01</td><td>Fechadora</td><td class="num" data-v="61">61</td><td class="num" data-v="10.2007">10,20</td><td><span class="faixa">8,15 a 12,63</span></td><td class="num" data-v="1.7512">1,75</td><td class="num" data-v="47.25">47,2</td><td><span class="pill ruim">Investigar</span></td></tr><tr><td><b>Linha E</b></td><td>Transportador 01</td><td>Transportador</td><td class="num" data-v="28">28</td><td class="num" data-v="4.6823">4,68</td><td><span class="faixa">3,33 a 6,41</span></td><td class="num" data-v="1.6824">1,68</td><td class="num" data-v="12.9167">12,9</td><td><span class="pill ruim">Investigar</span></td></tr><tr><td><b>Linha A</b></td><td>Codificador 01</td><td>Codificador</td><td class="num" data-v="26">26</td><td class="num" data-v="4.3478">4,35</td><td><span class="faixa">3,05 a 6,03</span></td><td class="num" data-v="1.5446">1,54</td><td class="num" data-v="9.7333">9,7</td><td><span class="pill ruim">Investigar</span></td></tr><tr><td><b>Linha D</b></td><td>Lavadora 01</td><td>Lavadora</td><td class="num" data-v="42">42</td><td class="num" data-v="7.0234">7,02</td><td><span class="faixa">5,35 a 9,09</span></td><td class="num" data-v="1.0">1,00</td><td class="num" data-v="57.8833">57,9</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha A</b></td><td>Empacotadora 01</td><td>Empacotadora</td><td class="num" data-v="91">91</td><td class="num" data-v="15.2174">15,22</td><td><span class="faixa">12,70 a 18,10</span></td><td class="num" data-v="0.7765">0,78</td><td class="num" data-v="44.35">44,4</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha F</b></td><td>Paletizadora 01</td><td>Paletizadora</td><td class="num" data-v="59">59</td><td class="num" data-v="9.8662">9,87</td><td><span class="faixa">7,84 a 12,27</span></td><td class="num" data-v="0.8698">0,87</td><td class="num" data-v="41.45">41,5</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha F</b></td><td>Enchedora 01</td><td>Enchedora</td><td class="num" data-v="70">70</td><td class="num" data-v="11.7057">11,71</td><td><span class="faixa">9,50 a 14,27</span></td><td class="num" data-v="0.9813">0,98</td><td class="num" data-v="40.7">40,7</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha E</b></td><td>Empacotadora 01</td><td>Empacotadora</td><td class="num" data-v="78">78</td><td class="num" data-v="13.0435">13,04</td><td><span class="faixa">10,71 a 15,74</span></td><td class="num" data-v="0.6655">0,67</td><td class="num" data-v="37.65">37,6</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha E</b></td><td>Fechadora 01</td><td>Fechadora</td><td class="num" data-v="43">43</td><td class="num" data-v="7.1906">7,19</td><td><span class="faixa">5,49 a 9,29</span></td><td class="num" data-v="1.2344">1,23</td><td class="num" data-v="35.2667">35,3</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha F</b></td><td>Rotuladora 01</td><td>Rotuladora</td><td class="num" data-v="77">77</td><td class="num" data-v="12.8763">12,88</td><td><span class="faixa">10,57 a 15,55</span></td><td class="num" data-v="0.6901">0,69</td><td class="num" data-v="33.45">33,5</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha A</b></td><td>Enchedora 01</td><td>Enchedora</td><td class="num" data-v="60">60</td><td class="num" data-v="10.0334">10,03</td><td><span class="faixa">8,02 a 12,44</span></td><td class="num" data-v="0.8411">0,84</td><td class="num" data-v="33.0333">33,0</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha A</b></td><td>Paletizadora 01</td><td>Paletizadora</td><td class="num" data-v="45">45</td><td class="num" data-v="7.5251">7,53</td><td><span class="faixa">5,76 a 9,65</span></td><td class="num" data-v="0.6634">0,66</td><td class="num" data-v="32.8667">32,9</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha D</b></td><td>Enchedora 01</td><td>Enchedora</td><td class="num" data-v="51">51</td><td class="num" data-v="8.5284">8,53</td><td><span class="faixa">6,67 a 10,76</span></td><td class="num" data-v="0.715">0,71</td><td class="num" data-v="32.0833">32,1</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha B</b></td><td>Empacotadora 01</td><td>Empacotadora</td><td class="num" data-v="37">37</td><td class="num" data-v="6.1873">6,19</td><td><span class="faixa">4,61 a 8,14</span></td><td class="num" data-v="0.3157">0,32</td><td class="num" data-v="32.0">32,0</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha C</b></td><td>Enchedora 01</td><td>Enchedora</td><td class="num" data-v="50">50</td><td class="num" data-v="8.3612">8,36</td><td><span class="faixa">6,52 a 10,60</span></td><td class="num" data-v="0.7009">0,70</td><td class="num" data-v="30.4333">30,4</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha E</b></td><td>Enchedora 01</td><td>Enchedora</td><td class="num" data-v="45">45</td><td class="num" data-v="7.5251">7,53</td><td><span class="faixa">5,76 a 9,65</span></td><td class="num" data-v="0.6308">0,63</td><td class="num" data-v="28.4667">28,5</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha B</b></td><td>Paletizadora 01</td><td>Paletizadora</td><td class="num" data-v="48">48</td><td class="num" data-v="8.0268">8,03</td><td><span class="faixa">6,23 a 10,20</span></td><td class="num" data-v="0.7076">0,71</td><td class="num" data-v="27.9167">27,9</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha C</b></td><td>Paletizadora 01</td><td>Paletizadora</td><td class="num" data-v="41">41</td><td class="num" data-v="6.8562">6,86</td><td><span class="faixa">5,19 a 8,90</span></td><td class="num" data-v="0.6044">0,60</td><td class="num" data-v="27.85">27,9</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha E</b></td><td>Rotuladora 01</td><td>Rotuladora</td><td class="num" data-v="58">58</td><td class="num" data-v="9.699">9,70</td><td><span class="faixa">7,69 a 12,07</span></td><td class="num" data-v="0.5198">0,52</td><td class="num" data-v="27.5">27,5</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha F</b></td><td>Empacotadora 01</td><td>Empacotadora</td><td class="num" data-v="49">49</td><td class="num" data-v="8.194">8,19</td><td><span class="faixa">6,37 a 10,39</span></td><td class="num" data-v="0.4181">0,42</td><td class="num" data-v="26.2667">26,3</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha A</b></td><td>Fechadora 01</td><td>Fechadora</td><td class="num" data-v="37">37</td><td class="num" data-v="6.1873">6,19</td><td><span class="faixa">4,61 a 8,14</span></td><td class="num" data-v="1.0622">1,06</td><td class="num" data-v="25.0333">25,0</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha D</b></td><td>Rotuladora 01</td><td>Rotuladora</td><td class="num" data-v="56">56</td><td class="num" data-v="9.3645">9,36</td><td><span class="faixa">7,40 a 11,70</span></td><td class="num" data-v="0.5019">0,50</td><td class="num" data-v="24.1667">24,2</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha B</b></td><td>Pasteurizador 01</td><td>Pasteurizador</td><td class="num" data-v="23">23</td><td class="num" data-v="3.8462">3,85</td><td><span class="faixa">2,63 a 5,45</span></td><td class="num" data-v="1.1795">1,18</td><td class="num" data-v="21.3">21,3</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha C</b></td><td>Rotuladora 01</td><td>Rotuladora</td><td class="num" data-v="45">45</td><td class="num" data-v="7.5251">7,53</td><td><span class="faixa">5,76 a 9,65</span></td><td class="num" data-v="0.4033">0,40</td><td class="num" data-v="20.85">20,9</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha F</b></td><td>Misturador 01</td><td>Misturador</td><td class="num" data-v="25">25</td><td class="num" data-v="4.1806">4,18</td><td><span class="faixa">2,91 a 5,84</span></td><td class="num" data-v="1.1364">1,14</td><td class="num" data-v="17.1667">17,2</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha A</b></td><td>Pasteurizador 01</td><td>Pasteurizador</td><td class="num" data-v="23">23</td><td class="num" data-v="3.8462">3,85</td><td><span class="faixa">2,63 a 5,45</span></td><td class="num" data-v="1.1795">1,18</td><td class="num" data-v="17.0833">17,1</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha E</b></td><td>Misturador 01</td><td>Misturador</td><td class="num" data-v="26">26</td><td class="num" data-v="4.3478">4,35</td><td><span class="faixa">3,05 a 6,03</span></td><td class="num" data-v="1.1818">1,18</td><td class="num" data-v="16.2667">16,3</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha B</b></td><td>Despaletizadora 01</td><td>Despaletizadora</td><td class="num" data-v="32">32</td><td class="num" data-v="5.3512">5,35</td><td><span class="faixa">3,90 a 7,20</span></td><td class="num" data-v="1.4222">1,42</td><td class="num" data-v="15.8">15,8</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha D</b></td><td>Paletizadora 01</td><td>Paletizadora</td><td class="num" data-v="23">23</td><td class="num" data-v="3.8462">3,85</td><td><span class="faixa">2,63 a 5,45</span></td><td class="num" data-v="0.3391">0,34</td><td class="num" data-v="15.3333">15,3</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha D</b></td><td>Fechadora 01</td><td>Fechadora</td><td class="num" data-v="23">23</td><td class="num" data-v="3.8462">3,85</td><td><span class="faixa">2,63 a 5,45</span></td><td class="num" data-v="0.6603">0,66</td><td class="num" data-v="14.8167">14,8</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha B</b></td><td>Inspetora 01</td><td>Inspetora</td><td class="num" data-v="48">48</td><td class="num" data-v="8.0268">8,03</td><td><span class="faixa">6,23 a 10,20</span></td><td class="num" data-v="0.9231">0,92</td><td class="num" data-v="14.5167">14,5</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha F</b></td><td>Fechadora 01</td><td>Fechadora</td><td class="num" data-v="22">22</td><td class="num" data-v="3.6789">3,68</td><td><span class="faixa">2,49 a 5,24</span></td><td class="num" data-v="0.6316">0,63</td><td class="num" data-v="12.5667">12,6</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha C</b></td><td>Fechadora 01</td><td>Fechadora</td><td class="num" data-v="23">23</td><td class="num" data-v="3.8462">3,85</td><td><span class="faixa">2,63 a 5,45</span></td><td class="num" data-v="0.6603">0,66</td><td class="num" data-v="12.05">12,1</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha C</b></td><td>Pasteurizador 01</td><td>Pasteurizador</td><td class="num" data-v="18">18</td><td class="num" data-v="3.01">3,01</td><td><span class="faixa">1,95 a 4,47</span></td><td class="num" data-v="0.9231">0,92</td><td class="num" data-v="11.8667">11,9</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha B</b></td><td>Transportador 01</td><td>Transportador</td><td class="num" data-v="17">17</td><td class="num" data-v="2.8428">2,84</td><td><span class="faixa">1,81 a 4,26</span></td><td class="num" data-v="1.0215">1,02</td><td class="num" data-v="11.7167">11,7</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha E</b></td><td>Transportador 02</td><td>Transportador</td><td class="num" data-v="22">22</td><td class="num" data-v="3.6789">3,68</td><td><span class="faixa">2,49 a 5,24</span></td><td class="num" data-v="1.3219">1,32</td><td class="num" data-v="11.2833">11,3</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha A</b></td><td>Inspetora 01</td><td>Inspetora</td><td class="num" data-v="28">28</td><td class="num" data-v="4.6823">4,68</td><td><span class="faixa">3,33 a 6,41</span></td><td class="num" data-v="0.5385">0,54</td><td class="num" data-v="10.7">10,7</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha B</b></td><td>Rotuladora 01</td><td>Rotuladora</td><td class="num" data-v="28">28</td><td class="num" data-v="4.6823">4,68</td><td><span class="faixa">3,33 a 6,41</span></td><td class="num" data-v="0.251">0,25</td><td class="num" data-v="10.5333">10,5</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha B</b></td><td>Misturador 01</td><td>Misturador</td><td class="num" data-v="15">15</td><td class="num" data-v="2.5084">2,51</td><td><span class="faixa">1,55 a 3,86</span></td><td class="num" data-v="0.6818">0,68</td><td class="num" data-v="9.8667">9,9</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha F</b></td><td>Transportador 01</td><td>Transportador</td><td class="num" data-v="21">21</td><td class="num" data-v="3.5117">3,51</td><td><span class="faixa">2,34 a 5,05</span></td><td class="num" data-v="1.2618">1,26</td><td class="num" data-v="9.8333">9,8</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha F</b></td><td>Inspetora 01</td><td>Inspetora</td><td class="num" data-v="22">22</td><td class="num" data-v="3.6789">3,68</td><td><span class="faixa">2,49 a 5,24</span></td><td class="num" data-v="0.4231">0,42</td><td class="num" data-v="9.6833">9,7</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha C</b></td><td>Despaletizadora 01</td><td>Despaletizadora</td><td class="num" data-v="21">21</td><td class="num" data-v="3.5117">3,51</td><td><span class="faixa">2,34 a 5,05</span></td><td class="num" data-v="0.9333">0,93</td><td class="num" data-v="9.6167">9,6</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha D</b></td><td>Pasteurizador 01</td><td>Pasteurizador</td><td class="num" data-v="14">14</td><td class="num" data-v="2.3411">2,34</td><td><span class="faixa">1,42 a 3,66</span></td><td class="num" data-v="0.7179">0,72</td><td class="num" data-v="9.55">9,6</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha C</b></td><td>Inspetora 01</td><td>Inspetora</td><td class="num" data-v="26">26</td><td class="num" data-v="4.3478">4,35</td><td><span class="faixa">3,05 a 6,03</span></td><td class="num" data-v="0.5">0,50</td><td class="num" data-v="9.2167">9,2</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha D</b></td><td>Transportador 02</td><td>Transportador</td><td class="num" data-v="16">16</td><td class="num" data-v="2.6756">2,68</td><td><span class="faixa">1,67 a 4,07</span></td><td class="num" data-v="0.9614">0,96</td><td class="num" data-v="8.4167">8,4</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha F</b></td><td>Transportador 03</td><td>Transportador</td><td class="num" data-v="16">16</td><td class="num" data-v="2.6756">2,68</td><td><span class="faixa">1,67 a 4,07</span></td><td class="num" data-v="0.9614">0,96</td><td class="num" data-v="8.3">8,3</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha B</b></td><td>Codificador 01</td><td>Codificador</td><td class="num" data-v="21">21</td><td class="num" data-v="3.5117">3,51</td><td><span class="faixa">2,34 a 5,05</span></td><td class="num" data-v="1.2475">1,25</td><td class="num" data-v="8.2">8,2</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha B</b></td><td>Transportador 02</td><td>Transportador</td><td class="num" data-v="20">20</td><td class="num" data-v="3.3445">3,34</td><td><span class="faixa">2,22 a 4,86</span></td><td class="num" data-v="1.2017">1,20</td><td class="num" data-v="8.0167">8,0</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha A</b></td><td>Transportador 01</td><td>Transportador</td><td class="num" data-v="17">17</td><td class="num" data-v="2.8428">2,84</td><td><span class="faixa">1,81 a 4,26</span></td><td class="num" data-v="1.0215">1,02</td><td class="num" data-v="8.0">8,0</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha A</b></td><td>Despaletizadora 01</td><td>Despaletizadora</td><td class="num" data-v="20">20</td><td class="num" data-v="3.3445">3,34</td><td><span class="faixa">2,22 a 4,86</span></td><td class="num" data-v="0.8889">0,89</td><td class="num" data-v="7.9833">8,0</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha D</b></td><td>Transportador 01</td><td>Transportador</td><td class="num" data-v="20">20</td><td class="num" data-v="3.3445">3,34</td><td><span class="faixa">2,22 a 4,86</span></td><td class="num" data-v="1.2017">1,20</td><td class="num" data-v="7.9667">8,0</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha F</b></td><td>Transportador 02</td><td>Transportador</td><td class="num" data-v="16">16</td><td class="num" data-v="2.6756">2,68</td><td><span class="faixa">1,67 a 4,07</span></td><td class="num" data-v="0.9614">0,96</td><td class="num" data-v="7.4667">7,5</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha D</b></td><td>Despaletizadora 01</td><td>Despaletizadora</td><td class="num" data-v="17">17</td><td class="num" data-v="2.8428">2,84</td><td><span class="faixa">1,81 a 4,26</span></td><td class="num" data-v="0.7556">0,76</td><td class="num" data-v="6.8">6,8</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha D</b></td><td>Codificador 01</td><td>Codificador</td><td class="num" data-v="19">19</td><td class="num" data-v="3.1773">3,18</td><td><span class="faixa">2,08 a 4,67</span></td><td class="num" data-v="1.1287">1,13</td><td class="num" data-v="6.1333">6,1</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha E</b></td><td>Codificador 01</td><td>Codificador</td><td class="num" data-v="15">15</td><td class="num" data-v="2.5084">2,51</td><td><span class="faixa">1,55 a 3,86</span></td><td class="num" data-v="0.8911">0,89</td><td class="num" data-v="5.0833">5,1</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha A</b></td><td>Transportador 02</td><td>Transportador</td><td class="num" data-v="12">12</td><td class="num" data-v="2.0067">2,01</td><td><span class="faixa">1,15 a 3,24</span></td><td class="num" data-v="0.721">0,72</td><td class="num" data-v="4.9667">5,0</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha E</b></td><td>Inspetora 01</td><td>Inspetora</td><td class="num" data-v="16">16</td><td class="num" data-v="2.6756">2,68</td><td><span class="faixa">1,67 a 4,07</span></td><td class="num" data-v="0.3077">0,31</td><td class="num" data-v="4.4">4,4</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha F</b></td><td>Codificador 01</td><td>Codificador</td><td class="num" data-v="14">14</td><td class="num" data-v="2.3411">2,34</td><td><span class="faixa">1,42 a 3,66</span></td><td class="num" data-v="0.8317">0,83</td><td class="num" data-v="4.35">4,3</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha C</b></td><td>Transportador 01</td><td>Transportador</td><td class="num" data-v="10">10</td><td class="num" data-v="1.6722">1,67</td><td><span class="faixa">0,91 a 2,84</span></td><td class="num" data-v="0.6009">0,60</td><td class="num" data-v="3.95">4,0</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha A</b></td><td>Transportador 03</td><td>Transportador</td><td class="num" data-v="8">8</td><td class="num" data-v="1.3378">1,34</td><td><span class="faixa">0,67 a 2,41</span></td><td class="num" data-v="0.4807">0,48</td><td class="num" data-v="3.4833">3,5</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha C</b></td><td>Transportador 02</td><td>Transportador</td><td class="num" data-v="10">10</td><td class="num" data-v="1.6722">1,67</td><td><span class="faixa">0,91 a 2,84</span></td><td class="num" data-v="0.6009">0,60</td><td class="num" data-v="3.1167">3,1</td><td><span class="pill ">Dentro da classe</span></td></tr><tr><td><b>Linha C</b></td><td>Codificador 01</td><td>Codificador</td><td class="num" data-v="6">6</td><td class="num" data-v="1.0033">1,00</td><td><span class="faixa">0,44 a 1,98</span></td><td class="num" data-v="0.3564">0,36</td><td class="num" data-v="1.7333">1,7</td><td><span class="pill ">Dentro da classe</span></td></tr></tbody></table></section><section class="bloco" id="codigos"><header><h2>Sintomas da planta nos códigos da norma</h2><p class="sub">Anexo B.</p></header><p>A tradução do sintoma da planta para os códigos da norma é proposta do autor. Metade do vocabulário descreve o <b>mecanismo</b> (desgaste, folga) e não o <b>modo</b> (como a falha aparece). Nesses casos o modo fica vazio, sem palpite.</p><div class="rolagem"><svg class="graf" viewBox="0 0 720 242" role="img" aria-label="barras"><text x="0" y="19">1.3 Folga ou desalinhamento</text><rect x="274" y="7" width="302.4" height="16" rx="3" fill="#0e3a46"></rect><text class="val" x="582" y="19">276 h · 442 falhas</text><text x="0" y="45">2.4 Desgaste</text><rect x="274" y="33" width="269.1" height="16" rx="3" fill="#0e3a46"></rect><text class="val" x="549" y="45">245 h · 405 falhas</text><text x="0" y="71">2.5 Ruptura</text><rect x="274" y="59" width="214.4" height="16" rx="3" fill="#0e3a46"></rect><text class="val" x="494" y="71">196 h · 350 falhas</text><text x="0" y="97">1.6 Agarramento</text><rect x="274" y="85" width="178.3" height="16" rx="3" fill="#0e3a46"></rect><text class="val" x="458" y="97">163 h · 308 falhas</text><text x="0" y="123">5.1 Bloqueio ou obstrução</text><rect x="274" y="111" width="137.2" height="16" rx="3" fill="#0e3a46"></rect><text class="val" x="417" y="123">125 h · 240 falhas</text><text x="0" y="149">3.4 Fora de ajuste</text><rect x="274" y="137" width="115.1" height="16" rx="3" fill="#0e3a46"></rect><text class="val" x="395" y="149">105 h · 228 falhas</text><text x="0" y="175">2.7 Superaquecimento</text><rect x="274" y="163" width="88.8" height="16" rx="3" fill="#0e3a46"></rect><text class="val" x="369" y="175">81 h · 173 falhas</text><text x="0" y="201">3.3 Sinal ou indicação errada</text><rect x="274" y="189" width="81.8" height="16" rx="3" fill="#0e3a46"></rect><text class="val" x="362" y="201">75 h · 156 falhas</text><text x="0" y="227">1.1 Vazamento</text><rect x="274" y="215" width="69.6" height="16" rx="3" fill="#0e3a46"></rect><text class="val" x="350" y="227">63 h · 117 falhas</text></svg></div><table data-lista="Sintomas codificados"><thead><tr><th>Sintoma no apontamento</th><th class="num">Falhas</th><th class="num">Horas</th><th data-filtro>Modo</th><th data-filtro>Mecanismo</th><th>Causa</th></tr></thead><tbody><tr><td><b>Não informado</b></td><td class="num" data-v="693">693</td><td class="num" data-v="378.85">378,9</td><td>não dá para saber</td><td>não dá para saber</td><td>-</td></tr><tr><td><b>Desgaste</b></td><td class="num" data-v="405">405</td><td class="num" data-v="245.4833">245,5</td><td>não dá para saber</td><td>2.4 · Desgaste</td><td>-</td></tr><tr><td><b>Ruptura</b></td><td class="num" data-v="350">350</td><td class="num" data-v="195.6167">195,6</td><td>BRD · Quebra / avaria</td><td>2.5 · Ruptura</td><td>-</td></tr><tr><td><b>Travamento</b></td><td class="num" data-v="308">308</td><td class="num" data-v="162.6833">162,7</td><td>não dá para saber</td><td>1.6 · Agarramento</td><td>-</td></tr><tr><td><b>Folga excessiva</b></td><td class="num" data-v="232">232</td><td class="num" data-v="144.7333">144,7</td><td>não dá para saber</td><td>1.3 · Folga ou desalinhamento</td><td>-</td></tr><tr><td><b>Parâmetro fora da faixa</b></td><td class="num" data-v="228">228</td><td class="num" data-v="104.9833">105,0</td><td>PDE · Desvio de parâmetro</td><td>3.4 · Fora de ajuste</td><td>-</td></tr><tr><td><b>Sobrecarga</b></td><td class="num" data-v="221">221</td><td class="num" data-v="109.6167">109,6</td><td>não dá para saber</td><td>não dá para saber</td><td>-</td></tr><tr><td><b>Desalinhamento</b></td><td class="num" data-v="210">210</td><td class="num" data-v="131.1167">131,1</td><td>não dá para saber</td><td>1.3 · Folga ou desalinhamento</td><td>-</td></tr><tr><td><b>Superaquecimento</b></td><td class="num" data-v="173">173</td><td class="num" data-v="81.0333">81,0</td><td>OHE · Sobreaquecimento do equipamento</td><td>2.7 · Superaquecimento</td><td>-</td></tr><tr><td><b>Leitura incorreta</b></td><td class="num" data-v="156">156</td><td class="num" data-v="74.5833">74,6</td><td>AIR · Leitura anormal de instrumento</td><td>3.3 · Sinal ou indicação errada</td><td>-</td></tr><tr><td><b>Enrosco de recipiente</b></td><td class="num" data-v="150">150</td><td class="num" data-v="83.6167">83,6</td><td>PLU · Entupido / obstruído</td><td>5.1 · Bloqueio ou obstrução</td><td>-</td></tr><tr><td><b>Vazamento</b></td><td class="num" data-v="117">117</td><td class="num" data-v="63.4667">63,5</td><td>ELP · Vazamento externo de processo</td><td>1.1 · Vazamento</td><td>-</td></tr><tr><td><b>Acúmulo de sujeira</b></td><td class="num" data-v="90">90</td><td class="num" data-v="41.5167">41,5</td><td>PLU · Entupido / obstruído</td><td>5.1 · Bloqueio ou obstrução</td><td>-</td></tr></tbody></table><p class="nota">Detecção, lista da norma: 1 manutenção periódica; 2 teste funcional; 3 inspeção; 4 monitoramento periódico de condição; 5 teste de pressão; 6 monitoramento contínuo de condição; 7 interferência na produção; 8 observação casual; 9 durante manutenção corretiva; 10 sob demanda; 11 outro.</p></section><section class="bloco" id="repetidas"><header><h2>Falhas que se repetem</h2><p class="sub">Mesmo modo na mesma máquina em até 7 dias, três vezes ou mais.</p></header><table data-lista="Falhas repetidas"><thead><tr><th data-filtro>Linha</th><th>Máquina</th><th>Componente</th><th data-filtro>Sintoma</th><th class="num">Falhas</th><th class="num">Repetições em 7 dias</th><th class="num">Horas</th></tr></thead><tbody><tr><td><b>Linha A</b></td><td>Rotuladora 01</td><td>Correia de saída</td><td>Desgaste</td><td class="num" data-v="53">53</td><td class="num" data-v="38">38</td><td class="num" data-v="25.5167">25,5</td></tr><tr><td><b>Linha E</b></td><td>Paletizadora 01</td><td>Inversor de frequência</td><td>Ruptura</td><td class="num" data-v="50">50</td><td class="num" data-v="32">32</td><td class="num" data-v="30.5167">30,5</td></tr><tr><td><b>Linha D</b></td><td>Inspetora 01</td><td>Câmera de fundo</td><td>Sobrecarga</td><td class="num" data-v="38">38</td><td class="num" data-v="24">24</td><td class="num" data-v="16.3">16,3</td></tr><tr><td><b>Linha B</b></td><td>Enchedora 01</td><td>Correia sincronizada</td><td>Desalinhamento</td><td class="num" data-v="27">27</td><td class="num" data-v="14">14</td><td class="num" data-v="18.6667">18,7</td></tr><tr><td><b>Linha F</b></td><td>Rotuladora 02</td><td>Mola de avanço</td><td>Folga excessiva</td><td class="num" data-v="31">31</td><td class="num" data-v="14">14</td><td class="num" data-v="17.3167">17,3</td></tr><tr><td><b>Linha F</b></td><td>Rotuladora 02</td><td>Prato giratório</td><td>Folga excessiva</td><td class="num" data-v="22">22</td><td class="num" data-v="11">11</td><td class="num" data-v="15.2833">15,3</td></tr><tr><td><b>Linha C</b></td><td>Empacotadora 01</td><td>Correia sincronizada</td><td>Enrosco de recipiente</td><td class="num" data-v="24">24</td><td class="num" data-v="10">10</td><td class="num" data-v="11.35">11,3</td></tr><tr><td><b>Linha C</b></td><td>Empacotadora 01</td><td>Esteira de saída</td><td>Leitura incorreta</td><td class="num" data-v="14">14</td><td class="num" data-v="8">8</td><td class="num" data-v="5.0">5,0</td></tr><tr><td><b>Linha F</b></td><td>Paletizadora 01</td><td>Barreira óptica</td><td>Leitura incorreta</td><td class="num" data-v="17">17</td><td class="num" data-v="7">7</td><td class="num" data-v="9.45">9,4</td></tr><tr><td><b>Linha B</b></td><td>Enchedora 01</td><td>Chave de porta</td><td>Superaquecimento</td><td class="num" data-v="13">13</td><td class="num" data-v="7">7</td><td class="num" data-v="8.6">8,6</td></tr><tr><td><b>Linha F</b></td><td>Transportador 01</td><td>Inversor de frequência</td><td>Folga excessiva</td><td class="num" data-v="16">16</td><td class="num" data-v="7">7</td><td class="num" data-v="7.8333">7,8</td></tr><tr><td><b>Linha F</b></td><td>Rotuladora 02</td><td>Estrela de saída</td><td>Desgaste</td><td class="num" data-v="16">16</td><td class="num" data-v="7">7</td><td class="num" data-v="7.65">7,7</td></tr><tr><td><b>Linha A</b></td><td>Rotuladora 01</td><td>Escova de alisamento</td><td>Travamento</td><td class="num" data-v="15">15</td><td class="num" data-v="7">7</td><td class="num" data-v="5.1833">5,2</td></tr><tr><td><b>Linha D</b></td><td>Lavadora 01</td><td>Cesto</td><td>Desgaste</td><td class="num" data-v="19">19</td><td class="num" data-v="6">6</td><td class="num" data-v="34.45">34,4</td></tr><tr><td><b>Linha C</b></td><td>Empacotadora 01</td><td>Termopar</td><td>Parâmetro fora da faixa</td><td class="num" data-v="15">15</td><td class="num" data-v="6">6</td><td class="num" data-v="7.4333">7,4</td></tr><tr><td><b>Linha C</b></td><td>Empacotadora 01</td><td>Chave de porta</td><td>Parâmetro fora da faixa</td><td class="num" data-v="14">14</td><td class="num" data-v="6">6</td><td class="num" data-v="6.75">6,8</td></tr><tr><td><b>Linha D</b></td><td>Inspetora 01</td><td>Barreira óptica</td><td>Sobrecarga</td><td class="num" data-v="9">9</td><td class="num" data-v="6">6</td><td class="num" data-v="5.8333">5,8</td></tr><tr><td><b>Linha A</b></td><td>Fechadora 01</td><td>Inversor de frequência</td><td>Sobrecarga</td><td class="num" data-v="13">13</td><td class="num" data-v="5">5</td><td class="num" data-v="8.8">8,8</td></tr><tr><td><b>Linha F</b></td><td>Empacotadora 01</td><td>Ventilador de recirculação</td><td>Superaquecimento</td><td class="num" data-v="17">17</td><td class="num" data-v="5">5</td><td class="num" data-v="7.2">7,2</td></tr><tr><td><b>Linha D</b></td><td>Enchedora 01</td><td>Visor</td><td>Acúmulo de sujeira</td><td class="num" data-v="12">12</td><td class="num" data-v="5">5</td><td class="num" data-v="6.5167">6,5</td></tr><tr><td><b>Linha C</b></td><td>Empacotadora 01</td><td>Chave de porta</td><td>Superaquecimento</td><td class="num" data-v="14">14</td><td class="num" data-v="5">5</td><td class="num" data-v="6.0667">6,1</td></tr><tr><td><b>Linha B</b></td><td>Codificador 01</td><td>Sensor de disparo</td><td>Leitura incorreta</td><td class="num" data-v="13">13</td><td class="num" data-v="5">5</td><td class="num" data-v="5.9167">5,9</td></tr><tr><td><b>Linha F</b></td><td>Rotuladora 02</td><td>Came de orientação</td><td>Folga excessiva</td><td class="num" data-v="9">9</td><td class="num" data-v="5">5</td><td class="num" data-v="5.0333">5,0</td></tr><tr><td><b>Linha C</b></td><td>Enchedora 01</td><td>Cartão de entradas</td><td>Sobrecarga</td><td class="num" data-v="10">10</td><td class="num" data-v="5">5</td><td class="num" data-v="4.0667">4,1</td></tr><tr><td><b>Linha B</b></td><td>Inspetora 01</td><td>Pistão de rejeito</td><td>Vazamento</td><td class="num" data-v="10">10</td><td class="num" data-v="5">5</td><td class="num" data-v="3.2667">3,3</td></tr><tr><td><b>Linha D</b></td><td>Inspetora 01</td><td>Contator principal</td><td>Superaquecimento</td><td class="num" data-v="11">11</td><td class="num" data-v="4">4</td><td class="num" data-v="6.65">6,7</td></tr><tr><td><b>Linha C</b></td><td>Empacotadora 01</td><td>Cilindro compacto</td><td>Desgaste</td><td class="num" data-v="11">11</td><td class="num" data-v="4">4</td><td class="num" data-v="6.4833">6,5</td></tr><tr><td><b>Linha C</b></td><td>Empacotadora 01</td><td>Barra de envolvimento</td><td>Desgaste</td><td class="num" data-v="11">11</td><td class="num" data-v="4">4</td><td class="num" data-v="4.1667">4,2</td></tr><tr><td><b>Linha A</b></td><td>Rotuladora 01</td><td>Contator principal</td><td>Sobrecarga</td><td class="num" data-v="9">9</td><td class="num" data-v="4">4</td><td class="num" data-v="4.0833">4,1</td></tr><tr><td><b>Linha F</b></td><td>Rotuladora 02</td><td>Eixo central</td><td>Enrosco de recipiente</td><td class="num" data-v="8">8</td><td class="num" data-v="4">4</td><td class="num" data-v="3.3">3,3</td></tr><tr><td><b>Linha A</b></td><td>Rotuladora 01</td><td>Botão de emergência</td><td>Ruptura</td><td class="num" data-v="7">7</td><td class="num" data-v="4">4</td><td class="num" data-v="3.2">3,2</td></tr><tr><td><b>Linha D</b></td><td>Inspetora 01</td><td>Sensor de disparo</td><td>Sobrecarga</td><td class="num" data-v="7">7</td><td class="num" data-v="4">4</td><td class="num" data-v="3.0167">3,0</td></tr><tr><td><b>Linha F</b></td><td>Rotuladora 02</td><td>Sensor de presença</td><td>Sobrecarga</td><td class="num" data-v="8">8</td><td class="num" data-v="4">4</td><td class="num" data-v="2.9167">2,9</td></tr><tr><td><b>Linha E</b></td><td>Empacotadora 01</td><td>Chave de porta</td><td>Superaquecimento</td><td class="num" data-v="5">5</td><td class="num" data-v="4">4</td><td class="num" data-v="2.35">2,4</td></tr><tr><td><b>Linha C</b></td><td>Rotuladora 01</td><td>Redutor</td><td>Desgaste</td><td class="num" data-v="5">5</td><td class="num" data-v="4">4</td><td class="num" data-v="1.8167">1,8</td></tr><tr><td><b>Linha A</b></td><td>Rotuladora 01</td><td>Válvula solenoide</td><td>Parâmetro fora da faixa</td><td class="num" data-v="6">6</td><td class="num" data-v="4">4</td><td class="num" data-v="1.65">1,6</td></tr><tr><td><b>Linha B</b></td><td>Paletizadora 01</td><td>Contator principal</td><td>Ruptura</td><td class="num" data-v="14">14</td><td class="num" data-v="3">3</td><td class="num" data-v="7.4333">7,4</td></tr><tr><td><b>Linha D</b></td><td>Inspetora 01</td><td>Polia tensora</td><td>Folga excessiva</td><td class="num" data-v="8">8</td><td class="num" data-v="3">3</td><td class="num" data-v="6.2333">6,2</td></tr><tr><td><b>Linha D</b></td><td>Paletizadora 01</td><td>Ventosa</td><td>Vazamento</td><td class="num" data-v="11">11</td><td class="num" data-v="3">3</td><td class="num" data-v="5.75">5,8</td></tr><tr><td><b>Linha F</b></td><td>Rotuladora 02</td><td>Mancal de apoio</td><td>Ruptura</td><td class="num" data-v="9">9</td><td class="num" data-v="3">3</td><td class="num" data-v="5.0">5,0</td></tr><tr><td><b>Linha A</b></td><td>Codificador 01</td><td>Módulo laser</td><td>Ruptura</td><td class="num" data-v="11">11</td><td class="num" data-v="3">3</td><td class="num" data-v="4.9833">5,0</td></tr><tr><td><b>Linha A</b></td><td>Rotuladora 01</td><td>Contator principal</td><td>Ruptura</td><td class="num" data-v="9">9</td><td class="num" data-v="3">3</td><td class="num" data-v="4.6333">4,6</td></tr><tr><td><b>Linha E</b></td><td>Paletizadora 01</td><td>Guia linear</td><td>Desgaste</td><td class="num" data-v="8">8</td><td class="num" data-v="3">3</td><td class="num" data-v="4.5167">4,5</td></tr><tr><td><b>Linha F</b></td><td>Enchedora 01</td><td>Chave de porta</td><td>Superaquecimento</td><td class="num" data-v="5">5</td><td class="num" data-v="3">3</td><td class="num" data-v="4.2667">4,3</td></tr><tr><td><b>Linha D</b></td><td>Inspetora 01</td><td>Válvula rápida</td><td>Travamento</td><td class="num" data-v="8">8</td><td class="num" data-v="3">3</td><td class="num" data-v="4.1833">4,2</td></tr><tr><td><b>Linha D</b></td><td>Enchedora 01</td><td>Correia sincronizada</td><td>Desalinhamento</td><td class="num" data-v="8">8</td><td class="num" data-v="3">3</td><td class="num" data-v="4.1">4,1</td></tr><tr><td><b>Linha A</b></td><td>Empacotadora 01</td><td>Esteira de transferência</td><td>Travamento</td><td class="num" data-v="8">8</td><td class="num" data-v="3">3</td><td class="num" data-v="3.7833">3,8</td></tr><tr><td><b>Linha D</b></td><td>Rotuladora 01</td><td>Motor principal</td><td>Travamento</td><td class="num" data-v="8">8</td><td class="num" data-v="3">3</td><td class="num" data-v="3.6833">3,7</td></tr><tr><td><b>Linha E</b></td><td>Empacotadora 01</td><td>Fotocélula de fila</td><td>Travamento</td><td class="num" data-v="4">4</td><td class="num" data-v="3">3</td><td class="num" data-v="3.5333">3,5</td></tr><tr><td><b>Linha E</b></td><td>Empacotadora 01</td><td>Barreira óptica</td><td>Parâmetro fora da faixa</td><td class="num" data-v="10">10</td><td class="num" data-v="3">3</td><td class="num" data-v="2.9167">2,9</td></tr><tr><td><b>Linha B</b></td><td>Fechadora 01</td><td>Correia sincronizada</td><td>Travamento</td><td class="num" data-v="5">5</td><td class="num" data-v="3">3</td><td class="num" data-v="2.7667">2,8</td></tr><tr><td><b>Linha F</b></td><td>Rotuladora 01</td><td>Guia curva</td><td>Travamento</td><td class="num" data-v="4">4</td><td class="num" data-v="3">3</td><td class="num" data-v="2.4833">2,5</td></tr><tr><td><b>Linha B</b></td><td>Enchedora 01</td><td>Cartão de entradas</td><td>Superaquecimento</td><td class="num" data-v="6">6</td><td class="num" data-v="3">3</td><td class="num" data-v="2.2167">2,2</td></tr><tr><td><b>Linha C</b></td><td>Empacotadora 01</td><td>Lâmina rotativa</td><td>Enrosco de recipiente</td><td class="num" data-v="4">4</td><td class="num" data-v="3">3</td><td class="num" data-v="1.95">2,0</td></tr><tr><td><b>Linha C</b></td><td>Despaletizadora 01</td><td>Ventosa</td><td>Travamento</td><td class="num" data-v="5">5</td><td class="num" data-v="3">3</td><td class="num" data-v="1.8167">1,8</td></tr><tr><td><b>Linha A</b></td><td>Rotuladora 01</td><td>Mola de avanço</td><td>Ruptura</td><td class="num" data-v="6">6</td><td class="num" data-v="3">3</td><td class="num" data-v="1.8">1,8</td></tr><tr><td><b>Linha B</b></td><td>Inspetora 01</td><td>Válvula rápida</td><td>Parâmetro fora da faixa</td><td class="num" data-v="6">6</td><td class="num" data-v="3">3</td><td class="num" data-v="1.8">1,8</td></tr><tr><td><b>Linha A</b></td><td>Rotuladora 01</td><td>Botão de emergência</td><td>Superaquecimento</td><td class="num" data-v="5">5</td><td class="num" data-v="3">3</td><td class="num" data-v="1.2167">1,2</td></tr><tr><td><b>Linha A</b></td><td>Rotuladora 01</td><td>Rolo de cola</td><td>Travamento</td><td class="num" data-v="4">4</td><td class="num" data-v="3">3</td><td class="num" data-v="0.85">0,8</td></tr><tr><td><b>Linha E</b></td><td>Paletizadora 01</td><td>Freio do elevador</td><td>Desgaste</td><td class="num" data-v="6">6</td><td class="num" data-v="2">2</td><td class="num" data-v="11.0167">11,0</td></tr><tr><td><b>Linha B</b></td><td>Empacotadora 01</td><td>Chave de porta</td><td>Leitura incorreta</td><td class="num" data-v="7">7</td><td class="num" data-v="2">2</td><td class="num" data-v="8.6">8,6</td></tr><tr><td><b>Linha F</b></td><td>Enchedora 01</td><td>Inversor de frequência</td><td>Sobrecarga</td><td class="num" data-v="11">11</td><td class="num" data-v="2">2</td><td class="num" data-v="6.85">6,8</td></tr><tr><td><b>Linha D</b></td><td>Lavadora 01</td><td>Corrente principal</td><td>Desalinhamento</td><td class="num" data-v="3">3</td><td class="num" data-v="2">2</td><td class="num" data-v="6.25">6,2</td></tr><tr><td><b>Linha A</b></td><td>Rotuladora 01</td><td>Escova de alisamento</td><td>Folga excessiva</td><td class="num" data-v="9">9</td><td class="num" data-v="2">2</td><td class="num" data-v="5.9333">5,9</td></tr><tr><td><b>Linha C</b></td><td>Paletizadora 01</td><td>Freio do elevador</td><td>Desgaste</td><td class="num" data-v="3">3</td><td class="num" data-v="2">2</td><td class="num" data-v="5.8">5,8</td></tr><tr><td><b>Linha A</b></td><td>Transportador 01</td><td>Perfil de desgaste</td><td>Folga excessiva</td><td class="num" data-v="11">11</td><td class="num" data-v="2">2</td><td class="num" data-v="5.7333">5,7</td></tr><tr><td><b>Linha C</b></td><td>Enchedora 01</td><td>Visor</td><td>Desgaste</td><td class="num" data-v="5">5</td><td class="num" data-v="2">2</td><td class="num" data-v="4.85">4,8</td></tr><tr><td><b>Linha C</b></td><td>Empacotadora 01</td><td>Corrente de arraste</td><td>Desalinhamento</td><td class="num" data-v="3">3</td><td class="num" data-v="2">2</td><td class="num" data-v="4.6">4,6</td></tr><tr><td><b>Linha D</b></td><td>Lavadora 01</td><td>Inversor de frequência</td><td>Sobrecarga</td><td class="num" data-v="4">4</td><td class="num" data-v="2">2</td><td class="num" data-v="3.75">3,8</td></tr><tr><td><b>Linha B</b></td><td>Despaletizadora 01</td><td>Ventosa</td><td>Desgaste</td><td class="num" data-v="6">6</td><td class="num" data-v="2">2</td><td class="num" data-v="3.6">3,6</td></tr><tr><td><b>Linha F</b></td><td>Rotuladora 01</td><td>Redutor</td><td>Folga excessiva</td><td class="num" data-v="6">6</td><td class="num" data-v="2">2</td><td class="num" data-v="3.55">3,5</td></tr><tr><td><b>Linha D</b></td><td>Pasteurizador 01</td><td>Bomba de zona</td><td>Desgaste</td><td class="num" data-v="7">7</td><td class="num" data-v="2">2</td><td class="num" data-v="3.4833">3,5</td></tr><tr><td><b>Linha F</b></td><td>Enchedora 01</td><td>Rolete da came</td><td>Folga excessiva</td><td class="num" data-v="6">6</td><td class="num" data-v="2">2</td><td class="num" data-v="3.4833">3,5</td></tr><tr><td><b>Linha B</b></td><td>Fechadora 01</td><td>Motor principal</td><td>Enrosco de recipiente</td><td class="num" data-v="5">5</td><td class="num" data-v="2">2</td><td class="num" data-v="3.45">3,5</td></tr><tr><td><b>Linha F</b></td><td>Paletizadora 01</td><td>Batente pneumático</td><td>Desgaste</td><td class="num" data-v="3">3</td><td class="num" data-v="2">2</td><td class="num" data-v="3.3167">3,3</td></tr><tr><td><b>Linha A</b></td><td>Pasteurizador 01</td><td>Contator principal</td><td>Ruptura</td><td class="num" data-v="3">3</td><td class="num" data-v="2">2</td><td class="num" data-v="3.1833">3,2</td></tr><tr><td><b>Linha C</b></td><td>Empacotadora 01</td><td>Sensor de contagem</td><td>Ruptura</td><td class="num" data-v="4">4</td><td class="num" data-v="2">2</td><td class="num" data-v="3.1667">3,2</td></tr><tr><td><b>Linha F</b></td><td>Rotuladora 02</td><td>Eixo do cilindro</td><td>Folga excessiva</td><td class="num" data-v="6">6</td><td class="num" data-v="2">2</td><td class="num" data-v="3.15">3,1</td></tr><tr><td><b>Linha A</b></td><td>Fechadora 01</td><td>Filtro de óleo</td><td>Acúmulo de sujeira</td><td class="num" data-v="5">5</td><td class="num" data-v="2">2</td><td class="num" data-v="3.1167">3,1</td></tr><tr><td><b>Linha A</b></td><td>Fechadora 01</td><td>Mandril</td><td>Desgaste</td><td class="num" data-v="3">3</td><td class="num" data-v="2">2</td><td class="num" data-v="3.0667">3,1</td></tr><tr><td><b>Linha A</b></td><td>Despaletizadora 01</td><td>Corrente de elevação</td><td>Ruptura</td><td class="num" data-v="7">7</td><td class="num" data-v="2">2</td><td class="num" data-v="2.9667">3,0</td></tr><tr><td><b>Linha D</b></td><td>Enchedora 01</td><td>Guia do cilindro</td><td>Enrosco de recipiente</td><td class="num" data-v="3">3</td><td class="num" data-v="2">2</td><td class="num" data-v="2.9">2,9</td></tr><tr><td><b>Linha C</b></td><td>Paletizadora 01</td><td>Cartão de entradas</td><td>Sobrecarga</td><td class="num" data-v="5">5</td><td class="num" data-v="2">2</td><td class="num" data-v="2.8167">2,8</td></tr><tr><td><b>Linha D</b></td><td>Rotuladora 01</td><td>Escova de alisamento</td><td>Travamento</td><td class="num" data-v="5">5</td><td class="num" data-v="2">2</td><td class="num" data-v="2.6833">2,7</td></tr><tr><td><b>Linha B</b></td><td>Enchedora 01</td><td>Estrela de saída</td><td>Desgaste</td><td class="num" data-v="4">4</td><td class="num" data-v="2">2</td><td class="num" data-v="2.6667">2,7</td></tr><tr><td><b>Linha C</b></td><td>Empacotadora 01</td><td>Freio da bobina</td><td>Desalinhamento</td><td class="num" data-v="5">5</td><td class="num" data-v="2">2</td><td class="num" data-v="2.6333">2,6</td></tr><tr><td><b>Linha C</b></td><td>Rotuladora 01</td><td>Came de orientação</td><td>Enrosco de recipiente</td><td class="num" data-v="5">5</td><td class="num" data-v="2">2</td><td class="num" data-v="2.4667">2,5</td></tr><tr><td><b>Linha B</b></td><td>Enchedora 01</td><td>Mancal de apoio</td><td>Travamento</td><td class="num" data-v="4">4</td><td class="num" data-v="2">2</td><td class="num" data-v="2.4167">2,4</td></tr><tr><td><b>Linha F</b></td><td>Rotuladora 02</td><td>Unidade de preparação de ar</td><td>Travamento</td><td class="num" data-v="5">5</td><td class="num" data-v="2">2</td><td class="num" data-v="2.3833">2,4</td></tr><tr><td><b>Linha E</b></td><td>Enchedora 01</td><td>Anel de vedação</td><td>Travamento</td><td class="num" data-v="4">4</td><td class="num" data-v="2">2</td><td class="num" data-v="2.3">2,3</td></tr><tr><td><b>Linha A</b></td><td>Rotuladora 01</td><td>Inversor de frequência</td><td>Parâmetro fora da faixa</td><td class="num" data-v="7">7</td><td class="num" data-v="2">2</td><td class="num" data-v="2.2833">2,3</td></tr><tr><td><b>Linha B</b></td><td>Enchedora 01</td><td>Rosca de entrada</td><td>Enrosco de recipiente</td><td class="num" data-v="3">3</td><td class="num" data-v="2">2</td><td class="num" data-v="2.25">2,2</td></tr><tr><td><b>Linha C</b></td><td>Empacotadora 01</td><td>Fonte de alimentação</td><td>Sobrecarga</td><td class="num" data-v="5">5</td><td class="num" data-v="2">2</td><td class="num" data-v="2.2333">2,2</td></tr><tr><td><b>Linha D</b></td><td>Inspetora 01</td><td>Rolamento da polia</td><td>Travamento</td><td class="num" data-v="6">6</td><td class="num" data-v="2">2</td><td class="num" data-v="2.1333">2,1</td></tr><tr><td><b>Linha C</b></td><td>Empacotadora 01</td><td>Cartão de entradas</td><td>Ruptura</td><td class="num" data-v="4">4</td><td class="num" data-v="2">2</td><td class="num" data-v="1.9667">2,0</td></tr><tr><td><b>Linha F</b></td><td>Rotuladora 02</td><td>Escova de alisamento</td><td>Desgaste</td><td class="num" data-v="5">5</td><td class="num" data-v="2">2</td><td class="num" data-v="1.95">1,9</td></tr><tr><td><b>Linha F</b></td><td>Enchedora 01</td><td>Estrela de entrada</td><td>Travamento</td><td class="num" data-v="3">3</td><td class="num" data-v="2">2</td><td class="num" data-v="1.85">1,9</td></tr><tr><td><b>Linha D</b></td><td>Inspetora 01</td><td>Câmera de parede</td><td>Ruptura</td><td class="num" data-v="3">3</td><td class="num" data-v="2">2</td><td class="num" data-v="1.7667">1,8</td></tr><tr><td><b>Linha C</b></td><td>Enchedora 01</td><td>Guia do cilindro</td><td>Enrosco de recipiente</td><td class="num" data-v="3">3</td><td class="num" data-v="2">2</td><td class="num" data-v="1.7">1,7</td></tr><tr><td><b>Linha E</b></td><td>Transportador 01</td><td>Perfil de desgaste</td><td>Desgaste</td><td class="num" data-v="4">4</td><td class="num" data-v="2">2</td><td class="num" data-v="1.7">1,7</td></tr><tr><td><b>Linha E</b></td><td>Empacotadora 01</td><td>Fotocélula de fila</td><td>Desgaste</td><td class="num" data-v="4">4</td><td class="num" data-v="2">2</td><td class="num" data-v="1.6667">1,7</td></tr><tr><td><b>Linha B</b></td><td>Enchedora 01</td><td>Botão de emergência</td><td>Sobrecarga</td><td class="num" data-v="3">3</td><td class="num" data-v="2">2</td><td class="num" data-v="1.65">1,6</td></tr><tr><td><b>Linha D</b></td><td>Inspetora 01</td><td>Monitor</td><td>Sobrecarga</td><td class="num" data-v="4">4</td><td class="num" data-v="2">2</td><td class="num" data-v="1.6167">1,6</td></tr><tr><td><b>Linha D</b></td><td>Transportador 01</td><td>Inversor de frequência</td><td>Folga excessiva</td><td class="num" data-v="5">5</td><td class="num" data-v="2">2</td><td class="num" data-v="1.5833">1,6</td></tr><tr><td><b>Linha A</b></td><td>Empacotadora 01</td><td>Sensor de contagem</td><td>Desalinhamento</td><td class="num" data-v="4">4</td><td class="num" data-v="2">2</td><td class="num" data-v="1.55">1,6</td></tr><tr><td><b>Linha B</b></td><td>Fechadora 01</td><td>Cartão de entradas</td><td>Parâmetro fora da faixa</td><td class="num" data-v="3">3</td><td class="num" data-v="2">2</td><td class="num" data-v="1.5333">1,5</td></tr><tr><td><b>Linha D</b></td><td>Rotuladora 01</td><td>Unidade de preparação de ar</td><td>Vazamento</td><td class="num" data-v="4">4</td><td class="num" data-v="2">2</td><td class="num" data-v="1.4333">1,4</td></tr><tr><td><b>Linha D</b></td><td>Rotuladora 01</td><td>Barreira óptica</td><td>Leitura incorreta</td><td class="num" data-v="4">4</td><td class="num" data-v="2">2</td><td class="num" data-v="1.4333">1,4</td></tr><tr><td><b>Linha E</b></td><td>Transportador 01</td><td>Engrenagem motriz</td><td>Folga excessiva</td><td class="num" data-v="5">5</td><td class="num" data-v="2">2</td><td class="num" data-v="1.3667">1,4</td></tr><tr><td><b>Linha A</b></td><td>Rotuladora 01</td><td>Eixo do cilindro</td><td>Desalinhamento</td><td class="num" data-v="3">3</td><td class="num" data-v="2">2</td><td class="num" data-v="1.35">1,4</td></tr><tr><td><b>Linha D</b></td><td>Inspetora 01</td><td>Pistão de rejeito</td><td>Vazamento</td><td class="num" data-v="5">5</td><td class="num" data-v="2">2</td><td class="num" data-v="1.3">1,3</td></tr><tr><td><b>Linha C</b></td><td>Empacotadora 01</td><td>Inversor de frequência</td><td>Ruptura</td><td class="num" data-v="4">4</td><td class="num" data-v="2">2</td><td class="num" data-v="1.2833">1,3</td></tr><tr><td><b>Linha C</b></td><td>Empacotadora 01</td><td>Fotocélula de marca</td><td>Desalinhamento</td><td class="num" data-v="3">3</td><td class="num" data-v="2">2</td><td class="num" data-v="1.2667">1,3</td></tr><tr><td><b>Linha E</b></td><td>Inspetora 01</td><td>Cartão de rede</td><td>Parâmetro fora da faixa</td><td class="num" data-v="5">5</td><td class="num" data-v="2">2</td><td class="num" data-v="1.2333">1,2</td></tr><tr><td><b>Linha D</b></td><td>Enchedora 01</td><td>Bomba de produto</td><td>Travamento</td><td class="num" data-v="3">3</td><td class="num" data-v="2">2</td><td class="num" data-v="1.2167">1,2</td></tr><tr><td><b>Linha A</b></td><td>Rotuladora 01</td><td>Bomba de cola</td><td>Travamento</td><td class="num" data-v="3">3</td><td class="num" data-v="2">2</td><td class="num" data-v="1.1667">1,2</td></tr><tr><td><b>Linha A</b></td><td>Rotuladora 01</td><td>Iluminador</td><td>Leitura incorreta</td><td class="num" data-v="5">5</td><td class="num" data-v="2">2</td><td class="num" data-v="1.15">1,1</td></tr><tr><td><b>Linha A</b></td><td>Rotuladora 01</td><td>Guia curva</td><td>Travamento</td><td class="num" data-v="4">4</td><td class="num" data-v="2">2</td><td class="num" data-v="1.15">1,1</td></tr><tr><td><b>Linha D</b></td><td>Inspetora 01</td><td>Cartão de entradas</td><td>Superaquecimento</td><td class="num" data-v="5">5</td><td class="num" data-v="2">2</td><td class="num" data-v="1.0333">1,0</td></tr><tr><td><b>Linha A</b></td><td>Empacotadora 01</td><td>Fonte de alimentação</td><td>Leitura incorreta</td><td class="num" data-v="4">4</td><td class="num" data-v="2">2</td><td class="num" data-v="0.9833">1,0</td></tr><tr><td><b>Linha E</b></td><td>Empacotadora 01</td><td>Divisor de pistas</td><td>Desgaste</td><td class="num" data-v="3">3</td><td class="num" data-v="2">2</td><td class="num" data-v="0.9667">1,0</td></tr><tr><td><b>Linha D</b></td><td>Rotuladora 01</td><td>Válvula solenoide</td><td>Acúmulo de sujeira</td><td class="num" data-v="3">3</td><td class="num" data-v="2">2</td><td class="num" data-v="0.85">0,8</td></tr></tbody></table></section><section class="bloco" id="indicadores"><header><h2>Indicadores</h2><p class="sub">Anexo E.</p></header><div class="rolagem"><table><thead><tr><th>Indicador</th><th class="num">Valor</th><th>Unidade</th><th>Observação</th></tr></thead><tbody><tr><td><b>Tempo médio entre falhas das linhas</b></td><td class="num" data-v="10.77">10,8</td><td>h produtivas</td><td>Falha própria a partir de 10 min, seis linhas.</td></tr><tr><td><b>Taxa de falha das linhas</b></td><td class="num" data-v="92.89">92,9</td><td>por 1.000 h</td><td></td></tr><tr><td><b>Tempo médio até restaurar</b></td><td class="num" data-v="32.71">32,7</td><td>min</td><td>Tempo de parada, com espera e partida.</td></tr><tr><td><b>Disponibilidade técnica</b></td><td class="num" data-v="94.94">94,94</td><td>%</td><td>Só falha própria a partir de 10 min.</td></tr><tr><td><b>Falhas repetidas em 7 dias</b></td><td class="num" data-v="43.46">43,5</td><td>% das repetições</td><td>Mesmo modo, mesma máquina.</td></tr><tr><td><b>Homem-hora de preventiva</b></td><td class="num" data-v="88.77">88,8</td><td>% do total</td><td>Horas confirmadas na confirmação do SAP.</td></tr><tr><td><b>Homem-hora de corretiva emergencial</b></td><td class="num" data-v="1.68">1,7</td><td>% do total</td><td></td></tr><tr><td><b>Preventivas vencidas não executadas</b></td><td class="num" data-v="24.19">24,2</td><td>% das vencidas</td><td></td></tr><tr><td><b>Preventivas concluídas até a data</b></td><td class="num" data-v="25.86">25,9</td><td>% das vencidas</td><td>Data original do plano.</td></tr><tr><td><b>Prazo da corretiva, da entrada ao fim</b></td><td class="num" data-v="1.0">1,0</td><td>dias (mediana)</td><td>90% terminam em até 14 dias.</td></tr><tr><td><b>Carteira de corretivas abertas</b></td><td class="num" data-v="402">402</td><td>ordens</td><td>951 homem-hora programadas em 05/01.</td></tr></tbody></table></div></section><section class="bloco" id="adequacao"><header><h2>O que a norma pede e o que a ferramenta faz</h2></header><div class="kpis"><div class="kpi "><b>13</b><span>pontos avaliados</span></div><div class="kpi "><b>6</b><span>atendidos</span></div><div class="kpi "><b>5</b><span>atendidos em parte</span></div><div class="kpi alerta"><b>2</b><span>sem dado nas bases</span></div><div class="kpi "><b>0</b><span>dependem da organização</span></div></div><table data-lista="Adequação ISO 14224"><thead><tr><th data-semord>Seção</th><th>O que a norma pede</th><th>O que a ferramenta faz</th><th data-filtro>Situação</th><th>O que falta</th></tr></thead><tbody><tr><td>§7.1</td><td>Dado completo, correto e verificado antes de usar</td><td>Completude medida campo a campo contra a meta e seis verificações automáticas</td><td><span class="pill bom">Atende</span></td><td></td></tr><tr><td>§8.1</td><td>Fronteira de cada classe de equipamento</td><td>Máquina no 3º nível do SAP; a classe sai do nome</td><td><span class="pill amb">Parcial</span></td><td>Desenhar a fronteira das classes de envase</td></tr><tr><td>§8.2</td><td>Taxonomia em níveis</td><td>Linha, máquina, subconjunto e componente (níveis 5 a 8)</td><td><span class="pill bom">Atende</span></td><td></td></tr><tr><td>§8.3.1</td><td>Separar tempo de observação e tempo de operação</td><td>Calendário e relógio produtivo por linha</td><td><span class="pill amb">Parcial</span></td><td>Tempo de operação por máquina</td></tr><tr><td>§9.4</td><td>Dados mínimos do equipamento</td><td>Classe, local e tempo de observação</td><td><span class="pill ruim">Lacuna</span></td><td>Fabricante e data de início do serviço</td></tr><tr><td>§9.5</td><td>Dados mínimos da falha</td><td>Data, máquina, componente e sintoma traduzido para os códigos da norma</td><td><span class="pill amb">Parcial</span></td><td>Modo, detecção e condição de operação no apontamento</td></tr><tr><td>§9.6</td><td>Dados mínimos da manutenção</td><td>Ordem, data, categoria e homem-hora</td><td><span class="pill ruim">Lacuna</span></td><td>Número da parada na ordem e duração do reparo</td></tr><tr><td>B.1</td><td>Falha própria separada de parada externa</td><td>Só a falha própria entra na taxa</td><td><span class="pill bom">Atende</span></td><td></td></tr><tr><td>B.2</td><td>Códigos de modo, mecanismo, causa, detecção e atividade</td><td>Tabelas conferidas com o texto e sintomas da planta traduzidos</td><td><span class="pill amb">Parcial</span></td><td>Aprovar a tradução e usar os códigos na origem</td></tr><tr><td>C.3.2</td><td>Taxa de falha com intervalo de confiança</td><td>Taxa por classe com 90% de confiança e estimador para máquinas diferentes entre si</td><td><span class="pill bom">Atende</span></td><td></td></tr><tr><td>C.3.2.4</td><td>Zero falha não é taxa zero</td><td>Usa metade de uma falha no período observado</td><td><span class="pill bom">Atende</span></td><td></td></tr><tr><td>Anexo E</td><td>Indicadores com definição clara</td><td>Onze indicadores calculados das bases</td><td><span class="pill bom">Atende</span></td><td></td></tr><tr><td>Tabela 6, nota d</td><td>Investigar equipamento com taxa muito acima da classe</td><td>Lista dos piores atores por classe</td><td><span class="pill amb">Parcial</span></td><td>Abrir a investigação de cada um</td></tr></tbody></table><p class="nota">Autoavaliação da ferramenta. Não vale como certificado nem como índice de conformidade da empresa.</p></section></main></div></div><script>/* RCM-IA v0.8 · recolher/expandir em todas as caixas, submenu no trilho, cascata clicável, alternância de painéis · listas com busca, filtros por coluna, ordenação e menu (CSV, colunas, limpar); abas; menu móvel */
+(function () {
+  "use strict";
+  const ICO = {
+    busca: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    menu: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+    csv: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>',
+    limpar: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    copiar: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>'
+  };
+  const txt = (el) => (el.dataset.v !== undefined ? el.dataset.v : el.textContent).trim();
+  const num = (s) => {
+    const t = s.replace(/[^\d,.\-−]/g, "").replace("−", "-");
+    if (!/\d/.test(t)) return NaN;
+    return parseFloat(t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : t);
+  };
+
+  function lista(tab) {
+    const nome = tab.dataset.lista || "lista";
+    if (!tab.tHead && tab.rows.length) { const th = tab.createTHead(); th.append(tab.rows[0]); }
+    const head = tab.tHead ? tab.tHead.rows[0] : null;
+    const corpo = tab.tBodies[0];
+    if (!head || !corpo) return;
+    const ths = Array.from(head.cells);
+    const linhas = Array.from(corpo.rows);
+    const wrap = document.createElement("div");
+    wrap.className = "lista";
+    const barra = document.createElement("div");
+    barra.className = "barra-lista";
+    const cx = document.createElement("div");
+    cx.className = "tabela";
+    tab.parentNode.insertBefore(wrap, tab);
+    wrap.append(barra, cx);
+    cx.append(tab);
+
+    const busca = document.createElement("label");
+    busca.className = "busca";
+    busca.innerHTML = ICO.busca + '<input type="search" placeholder="Buscar nesta lista" aria-label="Buscar em ' + nome + '">';
+    barra.append(busca);
+    const filtros = [];
+    ths.forEach((th, i) => {
+      if (th.dataset.filtro === undefined) return;
+      const vals = Array.from(new Set(linhas.map((r) => r.cells[i] && txt(r.cells[i])))).filter(Boolean).sort((a, b) => a.localeCompare(b, "pt"));
+      if (vals.length < 2) return;
+      const s = document.createElement("select");
+      s.setAttribute("aria-label", "Filtrar por " + th.textContent.trim());
+      s.innerHTML = '<option value="">' + th.textContent.trim() + ": todos</option>" + vals.map((v) => '<option>' + v.replace(/</g, "&lt;") + "</option>").join("");
+      s.dataset.col = i;
+      if (th.dataset.filtro) s.value = th.dataset.filtro;
+      barra.append(s);
+      filtros.push(s);
+    });
+    const cont = document.createElement("span");
+    cont.className = "cont";
+    cont.setAttribute("aria-live", "polite");
+    barra.append(cont);
+    const menu = document.createElement("details");
+    menu.className = "menu-lista";
+    menu.innerHTML = "<summary>" + ICO.menu + "Menu da lista</summary><div class='painel'>" +
+      "<button type='button' data-a='csv'>" + ICO.csv + "Exportar CSV (linhas visíveis)</button>" +
+      "<button type='button' data-a='copiar'>" + ICO.copiar + "Copiar para planilha</button>" +
+      "<button type='button' data-a='limpar'>" + ICO.limpar + "Limpar busca e filtros</button><hr>" +
+      "<div style='font:600 12px Barlow;color:#55636a;padding:2px 10px'>Colunas visíveis</div><div class='cols'>" +
+      ths.map((th, i) => "<label><input type='checkbox' checked data-c='" + i + "'>" + th.textContent.trim() + "</label>").join("") + "</div></div>";
+    barra.append(menu);
+    const vazio = document.createElement("div");
+    vazio.className = "vazio";
+    vazio.textContent = "Nenhuma linha com esse filtro. Limpe a busca ou os filtros.";
+    vazio.hidden = true;
+    cx.append(vazio);
+
+    const inp = busca.querySelector("input");
+    function aplicar() {
+      const q = inp.value.trim().toLowerCase();
+      let n = 0;
+      linhas.forEach((r) => {
+        let ok = !q || r.textContent.toLowerCase().includes(q);
+        filtros.forEach((s) => { if (ok && s.value) ok = r.cells[+s.dataset.col] && txt(r.cells[+s.dataset.col]) === s.value; });
+        r.hidden = !ok;
+        if (ok) n++;
+      });
+      cont.textContent = n + " de " + linhas.length + " linhas";
+      vazio.hidden = n > 0;
+    }
+    inp.addEventListener("input", aplicar);
+    filtros.forEach((s) => s.addEventListener("change", aplicar));
+    ths.forEach((th, i) => {
+      if (th.dataset.semord !== undefined) return;
+      th.dataset.ord = "";
+      th.tabIndex = 0;
+      const ordenar = () => {
+        const asc = th.getAttribute("aria-sort") !== "ascending";
+        ths.forEach((t) => t.removeAttribute("aria-sort"));
+        th.setAttribute("aria-sort", asc ? "ascending" : "descending");
+        const numerico = linhas.filter((r) => r.cells[i] && !isNaN(num(txt(r.cells[i])))).length > linhas.length * 0.6;
+        linhas.sort((a, b) => {
+          const x = a.cells[i] ? txt(a.cells[i]) : "", y = b.cells[i] ? txt(b.cells[i]) : "";
+          const d = numerico ? (num(x) || 0) - (num(y) || 0) : x.localeCompare(y, "pt");
+          return asc ? d : -d;
+        });
+        linhas.forEach((r) => corpo.append(r));
+      };
+      th.addEventListener("click", ordenar);
+      th.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ordenar(); } });
+    });
+    const visiveis = () => linhas.filter((r) => !r.hidden);
+    const colsOn = () => ths.map((th, i) => i).filter((i) => !ths[i].hidden);
+    const linhaTxt = (r, sep) => colsOn().map((i) => '"' + (r.cells[i] ? txt(r.cells[i]) : "").replace(/"/g, '""') + '"').join(sep);
+    menu.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.a === "csv") {
+        const csv = [colsOn().map((i) => '"' + ths[i].textContent.trim() + '"').join(";")].concat(visiveis().map((r) => linhaTxt(r, ";"))).join("\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
+        a.download = nome.replace(/[^\w\-]+/g, "_") + ".csv";
+        a.click();
+      } else if (b.dataset.a === "copiar") {
+        const t = [colsOn().map((i) => ths[i].textContent.trim()).join("\t")].concat(visiveis().map((r) => colsOn().map((i) => r.cells[i] ? txt(r.cells[i]) : "").join("\t"))).join("\n");
+        navigator.clipboard && navigator.clipboard.writeText(t).then(() => { b.lastChild.textContent = "Copiado"; setTimeout(() => (b.lastChild.textContent = "Copiar para planilha"), 1500); });
+      } else if (b.dataset.a === "limpar") {
+        inp.value = ""; filtros.forEach((s) => (s.value = "")); aplicar();
+      }
+    });
+    menu.addEventListener("change", (e) => {
+      const c = e.target.dataset.c;
+      if (c === undefined) return;
+      const on = e.target.checked;
+      ths[c].hidden = !on;
+      linhas.forEach((r) => { if (r.cells[c]) r.cells[c].hidden = !on; });
+    });
+    document.addEventListener("click", (e) => { if (!menu.contains(e.target)) menu.open = false; });
+    aplicar();
+  }
+
+  function abas(grupo) {
+    const bts = Array.from(grupo.querySelectorAll("[role=tab]"));
+    const chave = "aba-" + (grupo.id || "x") + "-" + location.pathname.split("/").pop();
+    const ativar = (b, foco) => {
+      bts.forEach((x) => { const on = x === b; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+      if (foco) b.focus();
+      try { localStorage.setItem(chave, b.id); } catch (_) {}
+      window.dispatchEvent(new Event("resize"));
+    };
+    bts.forEach((b, i) => {
+      b.addEventListener("click", () => ativar(b));
+      b.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") ativar(bts[(i + 1) % bts.length], true);
+        if (e.key === "ArrowLeft") ativar(bts[(i - 1 + bts.length) % bts.length], true);
+      });
+    });
+    let ini = bts[0];
+    try { const s = localStorage.getItem(chave); if (s && document.getElementById(s)) ini = document.getElementById(s); } catch (_) {}
+    if (location.hash) { const alvo = document.querySelector(location.hash); const p = alvo && alvo.closest("[role=tabpanel]"); if (p) ini = bts.find((b) => b.getAttribute("aria-controls") === p.id) || ini; }
+    ativar(ini);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("[role=tablist]").forEach(abas);
+    document.querySelectorAll("table[data-lista]").forEach(lista);
+    const bt = document.querySelector(".menu-mob"), rail = document.querySelector(".rail");
+    if (bt && rail) {
+      bt.addEventListener("click", () => { const a = rail.classList.toggle("aberto"); bt.setAttribute("aria-expanded", a); });
+      rail.addEventListener("click", (e) => { if (e.target.closest("a")) rail.classList.remove("aberto"); });
+    }
+    document.querySelectorAll("select[data-mostra]").forEach((s) => {
+      const alvo = document.querySelectorAll(s.dataset.mostra);
+      const f = () => alvo.forEach((el) => (el.hidden = el.dataset.chave !== s.value));
+      s.addEventListener("change", f); f();
+    });
+    document.querySelectorAll("a[data-abre]").forEach((a) => a.addEventListener("click", (ev) => {
+      const s = document.getElementById("sel-fta");
+      if (!s) return;
+      ev.preventDefault(); s.value = a.dataset.abre; s.dispatchEvent(new Event("change"));
+      document.getElementById("fta-detalhe").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }));
+  });
+
+  /* ---------- recolher e expandir: toda caixa (.bloco, .secao e seções h2 das páginas envelopadas) */
+  const PG = location.pathname.split("/").pop() || "index.html";
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let nRec = 0;
+  function recolhivel(box, cab) {
+    if (box.dataset.rec) return;
+    box.dataset.rec = "1";
+    const i = nRec++;
+    let head = cab;
+    if (cab.parentElement && cab.parentElement.tagName === "HEADER" && cab.parentElement.parentElement === box) head = cab.parentElement;
+    if (head === cab) {
+      const w = document.createElement("div");
+      w.className = "cab-rec";
+      box.insertBefore(w, cab);
+      w.append(cab);
+      head = w;
+    } else head.classList.add("cab-rec");
+    const corpo = document.createElement("div");
+    corpo.className = "rec-corpo";
+    corpo.id = "rc-" + i;
+    let n = head.nextSibling;
+    while (n) { const nx = n.nextSibling; corpo.append(n); n = nx; }
+    box.append(corpo);
+    const bt = document.createElement("button");
+    bt.type = "button";
+    bt.className = "bt-rec";
+    bt.setAttribute("aria-controls", corpo.id);
+    const nome = cab.textContent.trim().slice(0, 80);
+    const chave = "rec:" + PG + ":" + nome;
+    const por = (aberto, salvar) => {
+      bt.setAttribute("aria-expanded", aberto);
+      bt.innerHTML = '<svg style="width:14px;height:14px;max-width:14px;border:0;background:none;flex:none" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>' +
+        (aberto ? "Recolher" : "Expandir") + '<span class="sr"> ' + nome.replace(/</g, "&lt;") + "</span>";
+      corpo.hidden = !aberto;
+      box.classList.toggle("recolhida", !aberto);
+      if (salvar) { try { localStorage.setItem(chave, aberto ? "1" : "0"); } catch (_) {} }
+      if (aberto) window.dispatchEvent(new Event("resize"));
+    };
+    bt.addEventListener("click", (ev) => { ev.stopPropagation(); por(bt.getAttribute("aria-expanded") !== "true", true); });
+    box._rec = por;
+    head.append(bt);
+    // layout inline: título por extenso à esquerda, botão pequeno à direita (resiste a CSS externo e a cache)
+    head.style.cssText += ";display:flex;flex-wrap:" + (head.tagName === "HEADER" ? "wrap" : "nowrap") + ";align-items:center;justify-content:space-between;gap:12px;cursor:pointer";
+    cab.style.cssText += ";flex:1 1 auto;min-width:0;margin-top:0;word-break:normal;overflow-wrap:normal";
+    bt.style.cssText += ";flex:0 0 auto;width:auto;max-width:max-content;white-space:nowrap;margin-left:auto";
+    head.addEventListener("click", (ev) => { if (ev.target.closest("a,button,input,select,label")) return; por(bt.getAttribute("aria-expanded") !== "true", true); });
+    // sempre abre recolhida; só abre se o link apontar para dentro dela
+    let ini = !!(location.hash && (box.id === location.hash.slice(1) || box.querySelector(location.hash)));
+    por(ini, false);
+  }
+  function envelopadas() {
+    document.querySelectorAll(".conteudo main:not(.miolo)").forEach((m) => {
+      const hs = Array.from(m.children).filter((x) => x.tagName === "H2");
+      hs.forEach((h) => {
+        const sec = document.createElement("section");
+        sec.className = "bloco env";
+        m.insertBefore(sec, h);
+        let n = h;
+        while (n && !(n !== h && n.tagName === "H2")) { const nx = n.nextElementSibling; sec.append(n); n = nx; }
+      });
+    });
+  }
+  function caixas() {
+    envelopadas();
+    document.querySelectorAll(".bloco, section.passo").forEach((b) => {
+      if (b.querySelector(":scope > details.recolhe")) return;
+      const cab = b.querySelector(":scope > header > h2, :scope > h2, :scope > header > h3, :scope > h3");
+      if (cab) recolhivel(b, cab);
+    });
+    document.querySelectorAll(".secao").forEach((b) => { const cab = b.querySelector(":scope > h3"); if (cab) recolhivel(b, cab); });
+    const ct = document.querySelector(".rec-tudo");
+    if (ct && nRec > 1) {
+      ct.hidden = false;
+      ct.querySelectorAll("button").forEach((x) => (x.style.cssText += ";width:auto;display:inline-flex;flex:0 0 auto"));
+      ct.addEventListener("click", (e) => {
+        const b = e.target.closest("button"); if (!b) return;
+        const ab = b.dataset.rec === "1";
+        document.querySelectorAll(".bloco, .secao, section.passo").forEach((x) => x._rec && x._rec(ab, true));
+      });
+    }
+  }
+
+  /* ---------- cascata clicável: linha → máquina → subconjunto → componente → sintoma */
+  function cascata(el) {
+    const D = JSON.parse(document.getElementById(el.dataset.src).textContent);
+    const niveis = D.niveis || ["Máquina", "Subconjunto", "Componente", "Sintoma (modo de falha)"];
+    const N = niveis.length, sel = new Array(N - 1).fill(0);
+    const un = D.unid || "h";
+    const f1 = (x) => (un === "h" ? x.toFixed(1).replace(".", ",") + " h" : x.toLocaleString("pt-BR") + " " + un);
+    const extra = (x) => (x.iq != null ? '<span class="vl">IQ ' + x.iq + (x.re != null ? " · reinc. " + x.re + "%" : "") + "</span>" : "");
+    function desenha() {
+      let nos = D.filhos, html = "";
+      for (let k = 0; k < N; k++) {
+        const tot = nos.reduce((a, b) => a + b.h, 0) || 1, mx = Math.max(...nos.map((x) => x.h), 0.01);
+        html += '<div class="col"><h4>' + niveis[k] + "</h4>" + nos.slice(0, 8).map((x, i) =>
+          '<button type="button" data-k="' + k + '" data-i="' + i + '" aria-pressed="' + (k < N - 1 && i === sel[k]) + '"' + (k === N - 1 ? " disabled" : "") + ">" +
+          '<span class="nm">' + x.nome.replace(/</g, "&lt;") + "</span>" +
+          '<span class="br"><i style="width:' + (100 * x.h / mx).toFixed(0) + '%"></i></span>' +
+          '<span class="vl">' + f1(x.h) + " · " + Math.round(100 * x.h / tot) + "%</span>" + extra(x) + "</button>").join("") +
+          (nos.length > 8 ? '<p class="nota">+ ' + (nos.length - 8) + " itens menores</p>" : "") + "</div>";
+        if (k < N - 1) { const pr = nos[Math.min(sel[k], nos.length - 1)]; nos = (pr && pr.filhos) || []; if (!nos.length) break; }
+      }
+      el.innerHTML = html;
+    }
+    el.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-k]"); if (!b || b.disabled) return;
+      const k = +b.dataset.k; sel[k] = +b.dataset.i; for (let j = k + 1; j < N - 1; j++) sel[j] = 0; desenha();
+      const nb = el.querySelector('button[data-k="' + k + '"][data-i="' + sel[k] + '"]'); if (nb) nb.focus();
+    });
+    desenha();
+  }
+
+  /* ---------- alternância de painéis por botões (ex.: máquina na estatística da linha) */
+  function alterna(g) {
+    const bts = Array.from(g.querySelectorAll("button[data-alvo]"));
+    const pn = document.querySelectorAll(g.dataset.alterna);
+    const ir = (b) => { bts.forEach((x) => x.setAttribute("aria-pressed", x === b)); pn.forEach((p) => (p.hidden = p.dataset.chave !== b.dataset.alvo)); window.dispatchEvent(new Event("resize")); };
+    bts.forEach((b) => b.addEventListener("click", () => ir(b)));
+    if (bts[0]) ir(bts[0]);
+  }
+
+  // link interno (#id) abre a caixa recolhida que contém o alvo
+  function abreAlvo() {
+    if (!location.hash) return;
+    let el; try { el = document.querySelector(location.hash); } catch (_) { return; }
+    for (let b = el; b; b = b.parentElement) if (b._rec && b.classList.contains("recolhida")) b._rec(true, false);
+    if (el) setTimeout(() => el.scrollIntoView({ block: "start" }), 30);
+  }
+  window.addEventListener("hashchange", abreAlvo);
+  document.addEventListener("click", (ev) => { const a = ev.target.closest('a[href^="#"]'); if (a && a.getAttribute("href").length > 1) setTimeout(abreAlvo, 0); });
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".drill[data-src]").forEach(cascata);
+    document.querySelectorAll("[data-alterna]").forEach(alterna);
+    caixas();
+    abreAlvo();
+  });
+
+  // v0.9.3 · botão Tema: alterna claro/escuro e lembra a escolha
+  (function tema() {
+    const K = "rcmia-tema", R = document.documentElement;
+    let s = null; try { s = localStorage.getItem(K); } catch (_) {}
+    // v1.0: sem escolha salva, segue a aparência do sistema (como as apps da Apple)
+    const mq = matchMedia("(prefers-color-scheme: dark)");
+    const aplica = (esc) => { if (esc) R.dataset.tema = "escuro"; else delete R.dataset.tema; };
+    if (s === "escuro" || s === "claro") aplica(s === "escuro"); else aplica(mq.matches);
+    try { mq.addEventListener("change", (e) => { let x = null; try { x = localStorage.getItem(K); } catch (_) {} if (!x) aplica(e.matches); }); } catch (_) {}
+    function botao() {
+      const rail = document.querySelector(".rail"); if (!rail || rail.querySelector(".tema-bt")) return;
+      const b = document.createElement("button"); b.type = "button"; b.className = "tema-bt";
+      b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span>Tema</span>';
+      const sinc = () => { const e = R.dataset.tema === "escuro"; b.setAttribute("aria-pressed", e); b.title = e ? "Mudar para o tema claro" : "Mudar para o tema escuro"; b.setAttribute("aria-label", b.title); };
+      b.addEventListener("click", () => {
+        if (R.dataset.tema === "escuro") delete R.dataset.tema; else R.dataset.tema = "escuro";
+        try { localStorage.setItem(K, R.dataset.tema === "escuro" ? "escuro" : "claro"); } catch (_) {}
+        sinc();
+      });
+      sinc();
+      const marca = rail.querySelector(".marca"); marca ? marca.after(b) : rail.prepend(b);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", botao); else botao();
+  })();
+
+  // v1.0 · entrada coreografada (título → números → caixas, 70 ms entre elas) e números que contam até o valor
+  (function entrada() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const R = document.documentElement;
+    function vai() {
+      // só o Painel tem entrada coreografada (é o momento de leitura); nas telas de trabalho nada espera
+      if (!document.querySelector(".hero")) return;
+      let i = 0;
+      document.querySelectorAll(".topo-pg>*, .miolo>*").forEach((el) => el.style.setProperty("--i", Math.min(i++, 6)));
+      document.querySelectorAll(".hero-num>div, .etapa").forEach((el, k) => el.style.setProperty("--i", 2 + k));
+      R.classList.add("anima");
+      setTimeout(() => R.classList.remove("anima"), 2600); // solta as transformações depois da entrada
+      document.querySelectorAll("[data-conta]").forEach((el) => {
+        const fim = parseFloat(el.dataset.conta), dec = +(el.dataset.dec || 0), t0 = performance.now(), dur = 1100;
+        if (!isFinite(fim)) return;
+        const fmt = (x) => x.toLocaleString("pt-BR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+        const final = el.textContent;
+        const passo = (t) => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4); el.textContent = fmt(fim * e); if (p < 1) requestAnimationFrame(passo); else el.textContent = final; };
+        requestAnimationFrame(passo);
+      });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", vai); else vai();
+  })();
+
+  // v1.5 · menu lateral longo: rola o próprio menu até a página aberta
+  (function menuNaPagina() {
+    const rail = document.querySelector(".rail"), at = rail && rail.querySelector("[aria-current=page]");
+    if (!at || rail.scrollHeight <= rail.clientHeight) return;
+    const d = at.getBoundingClientRect().bottom - rail.getBoundingClientRect().bottom;
+    if (d > -60) rail.scrollTop += d + rail.clientHeight / 3;
+  })();
+})();
+</script></body></html>

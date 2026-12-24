@@ -1,0 +1,1120 @@
+<!DOCTYPE html><html lang='pt-BR'><head><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>RCM-IA · Paletizadora 01 · Linha E (E-01)</title><script>try{var t=localStorage.getItem('rcmia-tema');if(t==='escuro'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.tema='escuro'}catch(e){}</script><style>
+:root{--pe:#0e3a46;--am:#f0a81c;--fu:#f6f4ef;--li:#d9d4c7;--tx:#1d2326;--ok:#2f7d4f;--ru:#b3261e}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif;color:var(--tx);background:var(--fu)}
+header{background:var(--pe);color:#fff;padding:28px 40px}header h1{margin:0 0 6px;font-size:26px}header p{margin:2px 0;opacity:.9}
+.aviso{background:#fff4d6;border:1px solid #ecd08a;border-radius:8px;padding:10px 16px;margin:16px 40px}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--li);padding:8px 40px;display:flex;flex-wrap:wrap;gap:14px;z-index:2}
+nav a{color:var(--pe);text-decoration:none;font-weight:600;font-size:14px}main{padding:8px 40px 60px;max-width:1400px}
+h2{color:var(--pe);border-bottom:3px solid var(--am);padding-bottom:4px;margin-top:40px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+.kpi{background:#fff;border:1px solid var(--li);border-radius:8px;padding:12px 14px}.kpi b{display:block;font-size:26px;color:var(--pe)}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13.5px;margin:10px 0}th,td{border:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f2;color:var(--pe)}tr:nth-child(even) td{background:#fbfaf7}
+.req{display:inline-block;border-radius:4px;padding:0 5px;margin:1px;font-size:12.5px;white-space:nowrap}
+.req.ok{background:#dcefe3}.req.sec{background:#e3ecf5}.req.tra{background:#eef3d6}.req.pal{background:#fde7c4}
+.card{background:#fff;border:1px solid var(--li);border-radius:8px;padding:12px 16px;margin:14px 0}
+.card.ssma{border-color:var(--ru);background:#fff7f6}.pol{display:inline-block;background:var(--pe);color:#fff;border-radius:4px;padding:1px 8px;font-weight:700}
+.tag{display:inline-block;border:1px solid var(--li);border-radius:12px;padding:0 8px;font-size:12px;margin-left:6px}
+.tag.auto{background:#dcefe3}.tag.grupo{background:#fde7c4}.tag.dflt{background:#f9d7d3}
+.sim{color:var(--ok);font-weight:700}.nao{color:var(--ru);font-weight:700}
+svg{width:100%;max-width:560px;background:#fff;border:1px solid var(--li)}svg .ax{stroke:#888}svg .c1{fill:none;stroke:var(--am);stroke-width:3}
+svg .c2{stroke:#555;stroke-dasharray:5 4;stroke-width:2}svg .pt{fill:var(--pe)}svg text{font-size:12px;fill:#333}
+figure{margin:10px 0}figcaption{font-size:12px;color:#555}.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+details summary{cursor:pointer;color:var(--pe);font-weight:600}
+
+.topo{background:#0b2f39;color:#fff;padding:10px 40px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.topo span{font-size:13px;opacity:.85;margin-right:6px}
+.topo a{color:#fff;text-decoration:none;border:1px solid #5f8792;border-radius:18px;padding:6px 12px;font-size:13.5px;font-weight:600}
+.topo a[aria-current=page]{background:var(--am);border-color:var(--am);color:#1d2326}
+nav.passos{display:flex;flex-wrap:wrap;gap:6px;padding:10px 40px}
+nav.passos a{display:flex;flex-direction:column;align-items:flex-start;min-width:118px;padding:6px 10px;border:1px solid var(--li);border-radius:8px;background:#fff;font-weight:600;font-size:13px;color:var(--pe);text-decoration:none;line-height:1.25}
+nav.passos a small{font-weight:400;color:#5b6468;font-size:12.5px}
+nav.passos a.n b{display:inline-block;background:var(--pe);color:#fff;border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px;font-size:12px;margin-right:4px}
+nav.passos a.x{border-style:dashed}
+.passo{scroll-margin-top:130px;background:#fff;border:1px solid var(--li);border-radius:10px;padding:16px 20px;margin:22px 0}
+.passo>h2{margin-top:0}.perg{font-size:16px;color:#333;margin:0 0 10px}
+.dupla{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px;margin:10px 0 14px}
+.ia,.hum{border-radius:8px;padding:10px 14px;font-size:14px}.ia{background:#e8f0f2;border:1px solid #c5d8dd}.hum{background:#fdf3dc;border:1px solid #ecd08a}
+.ia b,.hum b{display:block;margin-bottom:2px}
+.arq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:10px 0}
+.arq>div{background:#fff;border:1px solid var(--li);border-radius:8px;padding:10px 12px;font-size:13.5px}
+.arq h3{margin:0 0 6px;font-size:14px;color:var(--pe)}.ok2{color:#2f7d4f;font-weight:600}.fal{color:#b3261e;font-weight:600}
+.scroll{overflow-x:auto}
+@media(max-width:700px){.topo,nav.passos{padding-left:16px;padding-right:16px}}
+</style><style>
+:root{
+  --rail:#0e3a46;--rail-2:#13495a;--rail-ink:#e6eff1;--rail-mute:#a9c3c9;
+  --chao:#edf1f2;--sup:#fff;--tinta:#162226;--mudo:#55636a;--linha:#d3dcdf;--linha-2:#e5ebed;
+  --amb:#f0a81c;--amb-2:#fdf1d6;--pet:#0e3a46;--pet-2:#e4eef0;
+  --w52:#b8c0c3;--w12:#efcf72;--w4:#e2722b;
+  --ruim:#b3261e;--ruim-2:#fbe9e7;--bom:#25683f;--bom-2:#e4f2ea;--neutro:#4f5e64;
+  --r:10px;--sombra:0 1px 2px rgba(20,26,28,.05),0 6px 18px -10px rgba(20,26,28,.16);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font:15px/1.55 var(--fonte);color:var(--tinta);background:var(--chao);font-variant-numeric:tabular-nums}
+::selection{background:var(--amb);color:#1d2326}
+a{color:var(--pet);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--amb);outline-offset:2px;border-radius:4px}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.rail{background:var(--rail);color:var(--rail-ink);position:sticky;top:0;height:100vh;overflow-y:auto;padding:18px 14px 24px;display:flex;flex-direction:column;gap:18px;scrollbar-color:var(--rail-2) transparent}
+.marca{display:flex;gap:10px;align-items:center;padding:2px 6px 10px;border-bottom:1px solid var(--rail-2)}
+.marca svg{flex:none}
+.marca b{display:block;font:700 17px/1.1 var(--fonte-d);letter-spacing:.02em}
+.marca small{color:var(--rail-mute);font-size:12px}
+.rail .grupo{margin:0 0 6px 8px;font:600 12.5px/1 var(--fonte);letter-spacing:.08em;text-transform:uppercase;color:var(--rail-mute)}
+.rail nav{display:flex;flex-direction:column;flex-wrap:nowrap;gap:2px;position:static;background:none;border:0;padding:0;z-index:auto}
+.rail svg,.menu-mob svg,.atalho svg{width:auto;max-width:none;background:none;border:0}
+.rail a{display:flex;align-items:center;gap:10px;color:var(--rail-ink);text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:500;font-size:14.5px;transition:background .2s var(--ease)}
+.rail a svg{flex:none;opacity:.85}
+.rail a:hover{background:var(--rail-2)}
+.rail a[aria-current=page]{background:var(--amb);color:#1d2326;font-weight:600}
+.rail a[aria-current=page] svg{opacity:1}
+.rail .sub a{padding:5px 10px 5px 38px;font-size:13.5px;color:var(--rail-mute)}
+.rail .sub a:hover{color:var(--rail-ink)}
+.rail .rodape{margin-top:auto;font-size:12px;color:var(--rail-mute);padding:0 8px}
+.menu-mob{display:none}
+.conteudo{min-width:0}
+.topo-pg{padding:26px 36px 18px;background:var(--sup);border-bottom:1px solid var(--linha)}
+.topo-pg h1{margin:0;font:700 clamp(24px,2.4vw,32px)/1.15 var(--fonte-d);letter-spacing:-.005em;text-wrap:balance}
+.topo-pg p{margin:6px 0 0;color:var(--mudo);max-width:90ch}
+.miolo{padding:22px 36px 64px;max-width:1500px}
+.bloco{background:var(--sup);border:1px solid var(--linha);border-radius:var(--r);padding:18px 20px;margin:0 0 20px;box-shadow:var(--sombra)}
+.bloco>h2,.bloco>header h2{margin:0 0 4px;font:700 21px/1.2 var(--fonte-d)}
+.bloco>p.sub,.bloco header p{margin:0 0 14px;color:var(--mudo)}
+h3{font:600 16.5px/1.3 var(--fonte);margin:18px 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:4px 0 6px}
+.kpi{border:1px solid var(--linha);border-radius:8px;padding:12px 14px;background:var(--sup)}
+.kpi b{display:block;font:700 26px/1.1 var(--fonte-d);color:var(--pet)}
+.kpi span{color:var(--mudo);font-size:13.5px}
+.kpi.alerta b{color:var(--ruim)}.kpi.ok b{color:var(--bom)}
+.legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mudo);margin:6px 0 10px}
+.legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.c52{background:var(--w52)}.c12{background:var(--w12)}.c4{background:var(--w4)}
+.tend{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:13px;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.tend.piorando{background:var(--ruim-2);color:var(--ruim)}.tend.melhorando{background:var(--bom-2);color:var(--bom)}.tend.estável{background:#eef1f2;color:var(--neutro)}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:600;background:var(--pet-2);color:var(--pet)}
+.pill.amb{background:var(--amb-2);color:#7a5200}.pill.ruim{background:var(--ruim-2);color:var(--ruim)}.pill.bom{background:var(--bom-2);color:var(--bom)}
+.grade2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
+.grade3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.cartao{border:1px solid var(--linha);border-radius:8px;padding:12px 14px;background:var(--sup)}
+.cartao h3{margin:0 0 6px;font:600 15px/1.3 var(--fonte)}
+.foco-box{outline:2px dashed var(--pet);outline-offset:3px;border-radius:6px}
+svg.graf{width:100%;height:auto;display:block}
+svg.graf text{font:12px var(--fonte);fill:#38464c}
+svg.graf .val{font:600 12px var(--fonte);fill:#38464c}
+.nota{font-size:13px;color:var(--mudo);margin:8px 0 0}
+.aviso{border:1px solid #ecd08a;background:var(--amb-2);border-radius:8px;padding:10px 14px;font-size:14px;margin:0 0 16px}
+
+.abas{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--linha);margin:0 0 16px}
+.abas button{font:600 14.5px var(--fonte);background:none;border:0;border-bottom:3px solid transparent;padding:9px 14px;color:var(--mudo);cursor:pointer;min-height:44px}
+.abas button[aria-selected=true]{color:var(--pet);border-bottom-color:var(--amb)}
+.abas button:hover{color:var(--tinta)}
+[role=tabpanel][hidden]{display:none}
+
+.lista{margin:6px 0 4px}
+.barra-lista{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.barra-lista .busca{position:relative;flex:1 1 220px;max-width:340px}
+.barra-lista .busca svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--mudo)}
+.barra-lista input,.barra-lista select{font:14px var(--fonte);border:1px solid var(--linha);border-radius:8px;background:var(--sup);color:var(--tinta);min-height:38px;padding:6px 10px}
+.barra-lista input{width:100%;padding-left:32px}
+.barra-lista select{max-width:220px}
+.barra-lista .cont{font-size:13px;color:var(--mudo);margin-left:auto}
+.menu-lista{position:relative}
+.menu-lista>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--linha);border-radius:8px;padding:6px 10px;min-height:38px;font:600 13.5px var(--fonte);background:var(--sup)}
+.menu-lista>summary::-webkit-details-marker{display:none}
+.menu-lista[open]>summary{border-color:var(--pet)}
+.menu-lista .painel{position:absolute;right:0;top:calc(100% + 6px);z-index:20;background:var(--sup);border:1px solid var(--linha);border-radius:10px;box-shadow:0 12px 30px -12px rgba(20,26,28,.3);padding:8px;min-width:230px;animation:surge .18s var(--ease)}
+.menu-lista .painel button{display:flex;width:100%;gap:8px;align-items:center;font:500 14px var(--fonte);background:none;border:0;padding:8px 10px;border-radius:6px;cursor:pointer;text-align:left;color:var(--tinta)}
+.menu-lista .painel button:hover{background:var(--pet-2)}
+.menu-lista .painel hr{border:0;border-top:1px solid var(--linha-2);margin:6px 0}
+.menu-lista .painel label{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:3px 10px;cursor:pointer}
+.menu-lista .painel .cols{max-height:220px;overflow:auto}
+@keyframes surge{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.tabela{overflow:auto;border:1px solid var(--linha);border-radius:8px;max-height:620px;background:var(--sup)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+th{position:sticky;top:0;z-index:2;background:#eef2f2;color:#24343a;font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--linha);white-space:nowrap}
+th[data-ord]{cursor:pointer;user-select:none}
+th[data-ord]::after{content:"";display:inline-block;width:0;height:0;margin-left:6px;border:4px solid transparent;border-top-color:#9aa6aa;vertical-align:-2px;opacity:.6}
+th[aria-sort=ascending]::after{border-top-color:transparent;border-bottom-color:var(--pet);vertical-align:2px;opacity:1}
+th[aria-sort=descending]::after{border-top-color:var(--pet);opacity:1}
+td{padding:7px 10px;border-bottom:1px solid var(--linha-2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#f6f9f9}
+td.num,th.num{text-align:right}
+tr.foco td{background:#fff8e6}
+.vazio{padding:18px;text-align:center;color:var(--mudo)}
+.trio{display:inline-flex;align-items:flex-end;gap:2px;height:22px;vertical-align:middle;margin-right:6px}
+.trio i{width:7px;border-radius:2px 2px 0 0;display:block}
+
+.fta{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 0 10px;overflow-x:auto}
+.fta .topo-ev{border:2px solid var(--ruim);background:var(--ruim-2);border-radius:10px;padding:10px 16px;max-width:760px;text-align:center;font-weight:600}
+.fta .topo-ev small{display:block;font-weight:500;color:#5c2a25;margin-top:3px}
+.fta .tronco{width:2px;height:22px;background:#8c9aa0}
+.fta .porta{width:46px;height:40px}
+.fta .ramos{display:grid;grid-template-columns:repeat(var(--n),minmax(220px,1fr));gap:14px;width:100%;position:relative;padding-top:18px}
+.fta .ramos::before{content:"";position:absolute;top:0;left:calc(100%/(var(--n)*2));right:calc(100%/(var(--n)*2));height:2px;background:#8c9aa0}
+.fta .ramo{position:relative;display:flex;flex-direction:column;gap:8px}
+.fta .ramo::before{content:"";position:absolute;top:-18px;left:50%;width:2px;height:18px;background:#8c9aa0}
+.fta .causa{border:1.5px solid var(--pet);border-radius:10px;padding:10px 12px;background:var(--sup)}
+.fta .causa .m6{font:600 12.5px var(--fonte);letter-spacing:.06em;text-transform:uppercase;color:var(--pet)}
+.fta .causa b{display:block;margin:2px 0 4px}
+.fta .causa .ev{font-size:13px;color:var(--mudo)}
+.fta .causa.prova{border-color:var(--amb);box-shadow:0 0 0 3px var(--amb-2)}
+.fta .seta{align-self:center;color:#8c9aa0}
+.fta .blind{border:1.5px solid var(--bom);background:var(--bom-2);border-radius:10px;padding:9px 12px;font-size:13.5px}
+.fta .blind b{color:var(--bom)}
+.estrategia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:10px}
+.estrategia .cartao b{color:var(--pet)}
+
+
+.atalhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.atalho{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--linha);border-radius:10px;text-decoration:none;color:var(--tinta);background:var(--sup);transition:border-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+.atalho svg{flex:none;color:var(--pet);margin-top:2px}
+.atalho b{display:block;font-weight:600;margin-bottom:2px}
+.atalho small{color:var(--mudo);font-size:13.5px;line-height:1.4}
+.atalho:hover{border-color:var(--pet);transform:translateY(-1px);box-shadow:var(--sombra)}
+.seletor{display:inline-flex;align-items:center;gap:10px;font-weight:600;margin:0 0 14px;flex-wrap:wrap}
+.seletor select{flex:1 1 280px;min-width:0;font:500 15px var(--fonte);border:1px solid var(--pet);border-radius:8px;min-height:42px;padding:6px 12px;background:var(--sup);color:var(--tinta);max-width:min(100%,640px)}
+.plano{border-top:1px solid var(--linha);padding:16px 0 4px;margin-top:16px}
+.bloco.plano h3{margin-top:0}
+.arvore{overflow-x:auto;padding:4px 0}
+.arvore .no{display:inline-flex;flex-direction:column;gap:2px;border:1.5px solid var(--pet);border-radius:10px;padding:8px 12px;background:var(--sup)}
+.arvore .kpi-no{background:var(--pet);color:#fff;border-color:var(--pet)}
+.arvore .kpi-no span{color:#cfe1e5;font-size:13.5px}
+.arvore ul{list-style:none;margin:0;padding-left:26px;position:relative}
+.arvore>ul{margin-top:10px}
+.arvore li{position:relative;padding:6px 0 6px 18px}
+.arvore li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid #c3cccf}
+.arvore li:last-child::before{bottom:calc(100% - 22px)}
+.arvore li::after{content:"";position:absolute;left:0;top:22px;width:14px;border-top:2px solid #c3cccf}
+.arvore li li{font-size:14px;padding:3px 0 3px 18px}
+.arvore li li::after{top:14px}.arvore li li:last-child::before{bottom:calc(100% - 14px)}
+.fta .inter{border:1.5px solid var(--pet);background:var(--pet-2);border-radius:10px;padding:8px 16px;text-align:center;max-width:560px}
+.fta .inter small{display:block;color:var(--mudo);font-size:12.5px}
+.fta .causa .classe{display:block;font-size:12.5px;font-weight:600;color:#7a5200;margin-bottom:4px}
+.fta .causa .ev,.fta .blind .ev{display:block;font-size:12.5px;color:var(--mudo);margin-top:3px}
+.turno{display:grid;grid-template-columns:90px 1fr 60px;align-items:center;gap:10px;margin:6px 0;font-size:14px}
+.turno i{display:block;height:14px;border-radius:3px;background:var(--pet)}
+.turno b{text-align:right;font-weight:600}
+.estrategia .cartao p{margin:4px 0 0;font-size:14px}
+.fta-painel,.foco-painel{animation:surge .3s var(--ease)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .rail{position:fixed;inset:0 auto 0 0;width:270px;z-index:50;transform:translateX(-100%);transition:transform .25s var(--ease)}
+  .rail.aberto{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+  .menu-mob{display:inline-flex;align-items:center;gap:8px;position:sticky;top:0;z-index:40;width:100%;background:var(--rail);color:#fff;border:0;padding:12px 16px;font:600 15px var(--fonte);min-height:48px}
+  .topo-pg,.miolo{padding-left:16px;padding-right:16px}
+  .abas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.abas button{white-space:nowrap}
+  .rolagem{overflow-x:auto}.rolagem svg.graf{min-width:600px}
+  .seletor{display:flex}.seletor select{width:100%}
+  .fta .ramos{grid-template-columns:1fr}.fta .ramos::before,.fta .ramo::before{display:none}
+}
+@media print{.rail,.menu-mob,.barra-lista{display:none}.app{display:block}.tabela{max-height:none;overflow:visible}}
+.rail .sub a[aria-current=page],.rail a[aria-current=page]:hover{background:var(--amb);color:#1d2326}
+.estrategia .cartao{border:0;background:var(--pet-2)}
+
+.leitura{background:var(--pet-2);border-radius:8px;padding:12px 16px;margin:14px 0;max-width:100ch;line-height:1.6}
+.leitura b{color:var(--pet)}
+.selo{display:inline-block;font:600 12px/1 var(--fonte);background:var(--amb-2);color:#6b4a00;border-radius:999px;padding:3px 8px;margin-left:6px;vertical-align:1px}
+.caso{background:var(--chao);border-radius:8px;padding:14px 16px}
+.caso h3,.caso h4{margin:0 0 6px;font:700 15.5px/1.3 var(--fonte);color:var(--pet)}
+.caso p,.caso ul,.caso ol{margin:6px 0;font-size:14px}
+.caso ul,.caso ol{padding-left:20px}
+.lista-simples{columns:2 320px;padding-left:18px;font-size:14px}
+tr.ruim td{background:var(--ruim-2)}
+tr.destaque td{background:var(--pet-2);font-weight:600}
+.cascata{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:0;margin:6px 0 18px;border-radius:var(--r);overflow:hidden}
+.nivel-c{background:var(--pet);color:#fff;padding:14px 18px;position:relative}
+.nivel-c:nth-child(2){background:#1c5161}.nivel-c:nth-child(3){background:#2c6474}.nivel-c:nth-child(4){background:#3f7685}
+.nivel-c h3{margin:0;font:600 12.5px/1.2 var(--fonte);letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.nivel-c b{display:block;font:700 28px/1.15 var(--fonte-d);margin:4px 0}
+.nivel-c span{font-size:13px;color:#fff}
+.recs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;counter-reset:r}
+.recs li{background:var(--sup);border:1px solid var(--linha);border-radius:var(--r);padding:16px 18px;transition:box-shadow .25s var(--ease),transform .25s var(--ease)}
+.recs li:hover{box-shadow:var(--sombra);transform:translateY(-1px)}
+.recs h3{margin:8px 0 6px;font:700 18.5px/1.3 var(--fonte);color:var(--tinta)}
+.recs p{margin:6px 0;font-size:14.5px}
+.rec-cab{display:flex;gap:8px;align-items:center}
+.prazo{font:600 12px/1 var(--fonte);border-radius:999px;padding:4px 10px}
+.prazo.ruim{background:var(--ruim-2);color:var(--ruim)}.prazo.medio{background:var(--amb-2);color:#6b4a00}.prazo.ok{background:var(--bom-2);color:var(--bom)}
+.tema{font-size:13px;color:var(--mudo)}
+@media (prefers-reduced-motion:reduce){.recs li{transition:none}.recs li:hover{transform:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.secao{border-top:1px solid var(--linha);margin:22px 0 0;padding-top:16px}
+.secao>h3{margin:0 0 4px;font:700 18px/1.25 var(--fonte)}
+.secao>p.sub{margin:0 0 12px;color:var(--mudo)}
+
+details.recolhe>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:8px;margin:-4px -6px 6px;padding:4px 6px}
+details.recolhe>summary::-webkit-details-marker{display:none}
+details.recolhe>summary h2{margin:0;font:700 21px/1.2 var(--fonte-d)}
+details.recolhe>summary:hover{background:var(--chao)}
+.dica-rec{flex:none;font:600 13px/1 var(--fonte);color:var(--pet);border:1px solid var(--linha);border-radius:999px;padding:6px 12px;background:var(--sup)}
+.dica-rec::before{content:"Recolher"}
+details.recolhe:not([open])>summary .dica-rec::before{content:"Expandir"}
+details.recolhe:not([open])>summary{margin-bottom:-4px}
+.pior-painel{border-top:1px solid var(--linha);margin-top:12px;padding-top:10px}
+table.comparar td:first-child{color:var(--mudo)}
+ol.sug{padding-left:20px;margin:6px 0}ol.sug li{margin:6px 0}
+
+.rail-sub>summary{list-style:none;display:flex;align-items:center;gap:10px;color:var(--rail-ink);padding:8px 10px;border-radius:8px;font-weight:500;font-size:14.5px;cursor:pointer;transition:background .2s var(--ease)}
+.rail-sub>summary::-webkit-details-marker{display:none}
+.rail-sub>summary:hover{background:var(--rail-2)}
+.rail-sub>summary svg:first-child{flex:none;opacity:.85}
+.rail-sub>summary .chev{margin-left:auto;transition:transform .2s var(--ease);opacity:.8}
+.rail-sub[open]>summary .chev{transform:rotate(90deg)}
+.rail-sub>summary.atual{color:#fff;font-weight:600;background:var(--rail-2)}
+.rail-sub .sub{display:flex;flex-direction:column;gap:1px;padding:2px 0 6px}
+.rail-sub[open] .sub{animation:surge .2s var(--ease)}
+.rec-tudo{display:flex;gap:8px;margin-top:12px}
+.rec-tudo[hidden]{display:none}
+.rec-tudo button,.bt-rec{font:600 13px/1 var(--fonte);color:var(--pet);border:1px solid var(--linha);border-radius:999px;padding:7px 12px;background:var(--sup);cursor:pointer;min-height:32px;display:inline-flex;align-items:center;gap:6px;transition:border-color .2s var(--ease),background .2s var(--ease)}
+.rec-tudo button:hover,.bt-rec:hover{border-color:var(--pet);background:var(--pet-2)}
+.bt-rec svg{transition:transform .2s var(--ease)}
+.bt-rec[aria-expanded=false] svg{transform:rotate(-90deg)}
+.cab-rec{display:flex;align-items:flex-start;gap:12px;justify-content:space-between}
+.cab-rec>.bt-rec{flex:none;margin-top:2px}
+header.cab-rec{flex-wrap:wrap}
+header.cab-rec>h2{flex:1 1 60%}
+header.cab-rec>p.sub{flex-basis:100%;order:3}
+.cab-rec>h2,.cab-rec>h3{margin-bottom:4px}
+.recolhida{padding-bottom:12px}
+.recolhida .cab-rec>h2,.recolhida .cab-rec>h3{margin-bottom:0}
+.recolhida>header.cab-rec>p.sub{display:none}
+.rec-corpo[hidden]{display:none}
+.bloco.env{background:var(--sup);border:1px solid var(--linha);border-radius:var(--r);padding:16px 20px;margin:18px 0;box-shadow:var(--sombra)}
+.bloco.env>.cab-rec>h2{margin-top:0}
+
+.sumario-linha{position:sticky;top:0;z-index:15;display:flex;gap:6px;flex-wrap:wrap;background:rgba(237,241,242,.94);backdrop-filter:blur(6px);padding:10px 0 10px;margin:-6px 0 14px;border-bottom:1px solid var(--linha)}
+.sumario-linha a{font:600 13.5px/1 var(--fonte);text-decoration:none;color:var(--pet);background:var(--sup);border:1px solid var(--linha);border-radius:999px;padding:8px 12px;transition:border-color .2s var(--ease)}
+.sumario-linha a:hover{border-color:var(--pet)}
+.outras-linhas{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.outras-linhas a{font:600 13px/1 var(--fonte);text-decoration:none;border:1px solid var(--linha);border-radius:8px;padding:7px 10px;color:var(--tinta);background:var(--sup)}
+.outras-linhas a[aria-current=page]{background:var(--pet);color:#fff;border-color:var(--pet)}
+.drill{display:grid;grid-template-columns:repeat(4,minmax(200px,1fr));gap:12px;overflow-x:auto;padding-bottom:4px}
+.drill .col{border:1px solid var(--linha);border-radius:10px;padding:10px;background:var(--sup);min-width:200px}
+.drill h4{margin:0 0 8px;font:700 12.5px/1.2 var(--fonte);letter-spacing:.06em;text-transform:uppercase;color:var(--mudo)}
+.drill button{display:grid;grid-template-columns:1fr;gap:3px;width:100%;text-align:left;font:500 14px var(--fonte);color:var(--tinta);background:none;border:1px solid transparent;border-radius:8px;padding:7px 8px;cursor:pointer;margin-bottom:2px}
+.drill button:hover:not(:disabled){background:var(--pet-2)}
+.drill button[aria-pressed=true]{border-color:var(--amb);background:var(--amb-2);font-weight:600}
+.drill button:disabled{cursor:default;opacity:1}
+.drill .br{display:block;height:8px;background:var(--linha-2);border-radius:4px;overflow:hidden}
+.drill .br i{display:block;height:100%;background:var(--pet);border-radius:4px}
+.drill button[aria-pressed=true] .br i{background:var(--w4)}
+.drill .vl{font-size:12.5px;color:var(--mudo)}
+.alterna{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.alterna button{font:600 14px var(--fonte);border:2px solid var(--pet);background:var(--sup);color:var(--pet);border-radius:999px;padding:8px 14px;min-height:42px;cursor:pointer}
+.alterna button[aria-pressed=true]{background:var(--pet);color:#fff}
+.zonas{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mudo);margin:6px 0}
+.zonas span{display:inline-flex;align-items:center;gap:6px}.zonas i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.quad-leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin:8px 0}
+.quad-leg div{border:1px solid var(--linha);background:var(--chao);border-radius:6px;padding:8px 10px;font-size:13.5px}
+.quad-leg b{display:block}
+
+.como-ler{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:4px 0 16px;counter-reset:passo}
+.como-ler div{background:var(--pet-2);border-radius:10px;padding:12px 14px 12px 46px;position:relative;font-size:14.5px;line-height:1.45}
+.como-ler div::before{counter-increment:passo;content:counter(passo);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--pet);color:#fff;font:700 14px/24px var(--fonte);text-align:center}
+.como-ler b{display:block;color:var(--pet);font-size:15px}
+.fta-legenda{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin:0 0 10px}
+.fta-legenda span{display:inline-flex;align-items:center;gap:8px}
+.fta-legenda i{width:22px;height:14px;border-radius:4px;display:inline-block;border:2px solid}
+.fta .topo-ev{font-size:18px;padding:14px 22px;border-width:2.5px}
+.fta .topo-ev small{font-size:14px}
+.fta .inter{font-size:16.5px;padding:12px 20px;border-width:2px}
+.fta .inter small{font-size:13.5px}
+.fta .porta{width:64px;height:54px}
+.fta .causa{padding:14px 16px;font-size:15px}
+.fta .causa b{font-size:16.5px;line-height:1.3}
+.fta .causa .m6{font-size:13px}
+.fta .causa .classe,.fta .causa .ev,.fta .blind .ev{font-size:13.5px}
+.fta .blind{font-size:15px;padding:12px 14px}
+.fta .tronco{height:26px;width:3px}
+.fta .ramos{grid-template-columns:repeat(var(--n),minmax(250px,1fr))}
+.fta .num-ramo{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pet);color:#fff;font:700 13px var(--fonte);margin-right:6px;vertical-align:1px}
+.fta .causa.prova .num-ramo{background:#9a6a00}
+.ftaq{display:flex;flex-direction:column;align-items:center;gap:0;overflow-x:auto;padding:4px 0}
+.ftaq .topo{border:2.5px solid var(--ruim);background:var(--ruim-2);border-radius:12px;padding:12px 20px;font:600 17px/1.35 var(--fonte);text-align:center}
+.ftaq .topo small{display:block;font:500 14px var(--fonte);color:#5c2a25}
+.ftaq .ramos2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;width:100%;margin-top:10px}
+.ftaq .sub{border:2px solid var(--pet);border-radius:10px;background:var(--sup);padding:10px 12px}
+.ftaq .sub>b{display:block;font-size:16px;color:var(--pet)}
+.ftaq .sub .pp{font-size:13.5px;color:var(--mudo);margin:2px 0 8px}
+.ftaq .bas{border-top:1px dashed var(--linha);padding:6px 0;font-size:14px}
+.ftaq .bas .br{display:block;height:6px;background:var(--linha-2);border-radius:3px;margin-top:4px}
+.ftaq .bas .br i{display:block;height:100%;background:var(--w4);border-radius:3px}
+@media (max-width:900px){.drill{grid-template-columns:repeat(4,240px)}.ftaq .ramos2{grid-template-columns:1fr}.sumario-linha{position:static}}
+.bloco[id]{scroll-margin-top:120px}
+.quad-leg b::before{content:'';display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c,var(--pet));margin-right:7px;vertical-align:0}
+
+.cab-rec{flex-wrap:nowrap}
+.cab-rec>h2,.cab-rec>h3,.cab-rec>h4{flex:1 1 auto;min-width:0;overflow-wrap:normal;word-break:normal}
+.cab-rec>button.bt-rec{flex:0 0 auto;width:auto;max-width:max-content;white-space:nowrap;margin-left:auto}
+header.cab-rec{flex-wrap:wrap}
+header.cab-rec>h2{flex:1 1 0;min-width:min(60%,420px)}
+.cab-rec{align-items:center}.cab-rec>h3,.cab-rec>h2{margin-top:0}
+
+
+.tema-bt{display:inline-flex;align-items:center;gap:5px;margin:-8px 0 0 2px;padding:2px 9px;min-height:24px;border-radius:6px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:var(--rail-ink);font:600 11.5px/1 var(--fonte);cursor:pointer;align-self:flex-start;transition:background .2s var(--ease)}
+.tema-bt:hover{background:rgba(255,255,255,.18)}
+.tema-bt:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.tema-bt svg{width:12px;height:12px;flex:none}
+:root[data-tema=escuro]{color-scheme:dark;
+  --rail:#0a1f26;--rail-2:#12323d;
+  --chao:#0f181b;--sup:#172327;--tinta:#e2e9eb;--mudo:#9db0b6;--linha:#2c3d43;--linha-2:#223237;
+  --amb-2:#3b2f12;--pet:#2a7486;--pet-2:#18343c;
+  --ruim:#ff8b7e;--ruim-2:#3c1f1b;--bom:#6fd19a;--bom-2:#163326;--neutro:#a6b5ba;
+  --sombra:0 1px 2px rgba(0,0,0,.4),0 6px 18px -10px rgba(0,0,0,.6)}
+[data-tema=escuro] th{background:#1e2d32;color:#d5dfe2}
+[data-tema=escuro] tbody tr:hover td{background:#1c2a2f}
+[data-tema=escuro] tr.foco td{background:#33290f}
+[data-tema=escuro] .tend.estável{background:#22333a}
+[data-tema=escuro] svg.graf text,[data-tema=escuro] svg.graf .val{fill:#c9d4d7}
+[data-tema=escuro] .arvore li::before,[data-tema=escuro] .arvore li::after{border-color:#46595f}
+[data-tema=escuro] [style*="background:#fff"],[data-tema=escuro] [style*="background: #fff"],[data-tema=escuro] [style*="background:white"]{background:var(--sup)!important}
+[data-tema=escuro] [style*="color:#162226"],[data-tema=escuro] [style*="color:#1d2a2f"],[data-tema=escuro] [style*="color:#333"],[data-tema=escuro] [style*="color:#555"]{color:var(--tinta)!important}
+[data-tema=escuro] svg text[style*="fill:#162226"],[data-tema=escuro] svg text[style*="fill:#1d2a2f"],[data-tema=escuro] svg text[style*="fill:#38464c"],[data-tema=escuro] svg text[style*="fill:#55636a"],
+[data-tema=escuro] svg text[fill="#162226"],[data-tema=escuro] svg text[fill="#1d2a2f"],[data-tema=escuro] svg text[fill="#38464c"],[data-tema=escuro] svg text[fill="#55636a"],[data-tema=escuro] svg text[fill="#333"]{fill:#d5dfe2!important}
+[data-tema=escuro] svg [fill="#eef5fd"]{fill:#1b3047}
+[data-tema=escuro] svg [fill="#cce3fd"]{fill:#24486f}
+[data-tema=escuro] svg [fill="#fff"],[data-tema=escuro] svg [fill="#ffffff"]{fill:var(--sup)}
+[data-tema=escuro] svg [stroke="#d3dcdf"],[data-tema=escuro] svg [stroke="#e5ebed"]{stroke:#34464c}
+[data-tema=escuro] img{background:#fff;border-radius:6px}
+
+[data-tema=escuro]{--pet:#8fd0de;--pet-2:#18343c}
+[data-tema=escuro] .arvore .kpi-no,[data-tema=escuro] .turno i,[data-tema=escuro] .nivel-c,[data-tema=escuro] .outras-linhas a[aria-current=page],[data-tema=escuro] .drill .br i,[data-tema=escuro] .alterna button[aria-pressed=true],[data-tema=escuro] .como-ler div::before,[data-tema=escuro] .fta .num-ramo{background:#2a7486!important;border-color:#2a7486!important;color:#fff!important}
+[data-tema=escuro] .sumario-linha{background:rgba(15,24,27,.94)}
+[data-tema=escuro] .alterna button{border-color:#2a7486}
+
+
+:root{
+  --fonte:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --fonte-d:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --chao:#f2f2f7;--sup:#fff;--sup-2:#f7f7fa;--tinta:#1d1d1f;--mudo:#636369;--linha:#d9d9de;--linha-2:#ececf0;
+  --pet:#0e5468;--pet-2:#e5eff2;--sel:#0e5468;--sel-ink:#fff;
+  --amb:#f0a81c;--amb-2:#fdf3dc;--amb-ink:#8a5a00;
+  --rail:rgba(244,244,247,.86);--rail-2:rgba(0,0,0,.055);--rail-ink:#1d1d1f;--rail-mute:#636369;
+  --fill:rgba(120,120,128,.16);--fill-2:rgba(120,120,128,.09);
+  --ruim:#c4281c;--ruim-2:#fdecea;--bom:#1f7a43;--bom-2:#e5f4ea;
+  --r:14px;--r-s:10px;
+  --sombra:0 0 0 .5px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.04),0 4px 14px -6px rgba(0,0,0,.08);
+  --sombra-2:0 0 0 .5px rgba(0,0,0,.05),0 8px 28px -10px rgba(0,0,0,.18);
+  --ease:cubic-bezier(.22,1,.36,1);--ease-folha:cubic-bezier(.32,.72,0,1);
+}
+:root[data-tema=escuro]{color-scheme:dark;
+  --chao:#000;--sup:#1c1c1e;--sup-2:#232326;--tinta:#f5f5f7;--mudo:#a1a1a8;--linha:#38383c;--linha-2:#2c2c2f;
+  --pet:#7cc4d4;--pet-2:#13303a;--sel:#2f7d90;--sel-ink:#fff;
+  --amb-2:#3a2d10;--amb-ink:#ffc65c;
+  --rail:rgba(28,28,30,.82);--rail-2:rgba(255,255,255,.07);--rail-ink:#f5f5f7;--rail-mute:#a1a1a8;
+  --fill:rgba(120,120,128,.32);--fill-2:rgba(120,120,128,.2);
+  --ruim:#ff7b6e;--ruim-2:#3a1c19;--bom:#5fd38f;--bom-2:#143222;
+  --sombra:0 0 0 .5px rgba(255,255,255,.06);--sombra-2:0 0 0 .5px rgba(255,255,255,.08),0 10px 30px -10px rgba(0,0,0,.7);
+}
+html{-webkit-text-size-adjust:100%}
+body{font:15px/1.5 var(--fonte);letter-spacing:-.006em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::selection{background:color-mix(in srgb,var(--amb) 45%,transparent);color:inherit}
+a{color:var(--pet)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--pet) 55%,transparent);outline-offset:2px;border-radius:6px}
+button,a,summary,select,[role=tab],th[data-ord]{cursor:pointer}
+input,select,textarea{caret-color:var(--pet)}
+*{scrollbar-color:color-mix(in srgb,var(--mudo) 40%,transparent) transparent}
+
+
+.app{grid-template-columns:260px minmax(0,1fr)}
+.rail{background:var(--rail);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);border-right:.5px solid var(--linha);padding:16px 12px 22px;gap:16px}
+.marca{border-bottom:0;padding:4px 8px 4px;gap:11px}
+.marca svg{border-radius:9px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.marca b{font:700 17px/1.1 var(--fonte-d);letter-spacing:-.01em}
+.marca small{font-size:12px;color:var(--rail-mute)}
+.rail .grupo{margin:0 0 4px 10px;font:600 11.5px/1 var(--fonte);letter-spacing:.02em;text-transform:none;color:var(--rail-mute)}
+.rail a,.rail-sub>summary{color:var(--rail-ink);padding:7px 10px;border-radius:8px;font:500 14px/1.3 var(--fonte);gap:10px;min-height:32px;transition:background-color .18s var(--ease),color .18s var(--ease)}
+.rail a svg,.rail-sub>summary svg:first-child{color:var(--pet);opacity:1}
+.rail a:hover,.rail-sub>summary:hover{background:var(--rail-2)}
+.rail a[aria-current=page],.rail .sub a[aria-current=page],.rail a[aria-current=page]:hover{background:var(--sel);color:var(--sel-ink);font-weight:600}
+.rail a[aria-current=page] svg{color:var(--sel-ink)}
+.rail-sub>summary.atual{font-weight:600}
+.rail .sub a{padding:5px 10px 5px 40px;font-size:13.5px;color:var(--rail-mute);min-height:28px}
+.rail .sub a:hover{color:var(--rail-ink)}
+.rail .rodape{font-size:11.5px;line-height:1.45;color:var(--rail-mute);border-top:.5px solid var(--linha);padding-top:12px}
+.tema-bt{border:0;background:var(--fill-2);color:var(--rail-ink);font:600 11.5px/1 var(--fonte);border-radius:999px;padding:3px 10px;margin:-6px 0 0 8px;min-height:24px}
+.tema-bt:hover{background:var(--fill)}
+
+
+.topo-pg{background:transparent;border-bottom:0;padding:34px 40px 8px}
+.topo-pg h1{font:700 clamp(28px,3vw,34px)/1.12 var(--fonte-d);letter-spacing:-.022em}
+.topo-pg p{font-size:16px;line-height:1.45;color:var(--mudo);margin-top:8px;max-width:72ch}
+.miolo{padding:18px 40px 72px;max-width:1440px}
+.rec-tudo{margin-top:14px}
+
+
+.bloco{border:0;border-radius:var(--r);box-shadow:var(--sombra);padding:18px 22px;margin:0 0 14px}
+.bloco>h2,.bloco>header h2,details.recolhe>summary h2,.cab-rec>h2{font:650 20px/1.25 var(--fonte-d);letter-spacing:-.015em}
+.cab-rec>h3,.secao>h3,h3{font-family:var(--fonte-d);letter-spacing:-.01em}
+.bloco>p.sub,.bloco header p,.secao>p.sub{color:var(--mudo);font-size:14.5px}
+.recolhida{padding-top:14px;padding-bottom:14px}
+.recolhida:hover{box-shadow:var(--sombra-2)}
+.bloco,.recs li{transition:box-shadow .25s var(--ease)}
+.rec-tudo button,.bt-rec,.dica-rec{font:600 13px/1 var(--fonte);color:var(--pet);border:0;background:var(--fill-2);border-radius:999px;padding:7px 12px;min-height:30px;transition:background-color .18s var(--ease)}
+.rec-tudo button:hover,.bt-rec:hover{background:var(--fill);border:0}
+.bt-rec svg{transition:transform .3s var(--ease-folha)}
+details.recolhe>summary:hover{background:var(--fill-2)}
+.secao{border-top:.5px solid var(--linha)}
+
+
+.kpis{gap:10px}
+.kpi{border:0;background:var(--sup-2);border-radius:12px;padding:14px 16px}
+.kpi b{font:650 26px/1.1 var(--fonte-d);letter-spacing:-.02em;color:var(--tinta);font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;line-height:1.4}
+.kpi.alerta b{color:var(--ruim)}.kpi.ok b{color:var(--bom)}
+
+
+.tabela{border:.5px solid var(--linha);border-radius:12px}
+table{font-size:13.5px}
+th{background:var(--sup);color:var(--mudo);font:600 12.5px/1.3 var(--fonte);border-bottom:.5px solid var(--linha);padding:9px 10px}
+td{border-bottom:.5px solid var(--linha-2);padding:8px 10px}
+tbody tr:hover td{background:var(--fill-2)}
+tr.foco td{background:var(--amb-2)}
+[data-tema=escuro] th{background:var(--sup);color:var(--mudo)}
+[data-tema=escuro] tbody tr:hover td{background:var(--fill-2)}
+[data-tema=escuro] tr.foco td{background:var(--amb-2)}
+.barra-lista input,.barra-lista select,.seletor select{font:14px var(--fonte);border:0;background:var(--fill-2);border-radius:9px;color:var(--tinta);min-height:34px}
+.barra-lista input:focus,.barra-lista select:focus,.seletor select:focus{background:var(--sup);box-shadow:0 0 0 3px color-mix(in srgb,var(--pet) 35%,transparent);outline:0}
+.menu-lista>summary{border:0;background:var(--fill-2);border-radius:9px;font:600 13px var(--fonte);min-height:34px}
+.menu-lista .painel{border:.5px solid var(--linha);border-radius:12px;box-shadow:var(--sombra-2);background:color-mix(in srgb,var(--sup) 92%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.menu-lista .painel button:hover{background:var(--fill-2)}
+
+
+.abas{display:inline-flex;flex-wrap:wrap;gap:2px;border:0;background:var(--fill-2);border-radius:10px;padding:3px;margin:0 0 16px;max-width:100%}
+.abas button{font:600 13.5px var(--fonte);border:0;border-radius:8px;padding:6px 14px;min-height:32px;color:var(--tinta);transition:background-color .2s var(--ease),box-shadow .2s var(--ease)}
+.abas button:hover{background:var(--fill-2)}
+.abas button[aria-selected=true]{background:var(--sup);color:var(--tinta);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+[data-tema=escuro] .abas button[aria-selected=true]{background:#636366;color:#fff}
+.abas:has(>button:nth-child(6)){background:none;padding:0;gap:6px}
+.abas:has(>button:nth-child(6)) button{background:var(--fill-2)}
+.abas:has(>button:nth-child(6)) button[aria-selected=true]{background:var(--sel);color:var(--sel-ink);box-shadow:none}
+.sumario-linha{background:color-mix(in srgb,var(--chao) 86%,transparent);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:.5px solid var(--linha)}
+[data-tema=escuro] .sumario-linha{background:rgba(0,0,0,.78)}
+.sumario-linha a,.outras-linhas a{font:600 13px/1 var(--fonte);border:0;background:var(--sup);box-shadow:var(--sombra);color:var(--tinta);border-radius:999px;padding:8px 13px;transition:background-color .18s var(--ease)}
+.sumario-linha a:hover,.outras-linhas a:hover{background:var(--pet-2)}
+.outras-linhas a[aria-current=page]{background:var(--sel);color:var(--sel-ink)}
+.alterna{background:var(--fill-2);border-radius:10px;padding:3px;gap:2px;display:inline-flex}
+.alterna button{border:0;background:none;color:var(--tinta);border-radius:8px;min-height:32px;padding:6px 14px;font:600 13.5px var(--fonte)}
+.alterna button[aria-pressed=true]{background:var(--sup);color:var(--tinta);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+[data-tema=escuro] .alterna button[aria-pressed=true]{background:#636366!important;color:#fff!important;border-color:transparent!important}
+.pill,.selo,.prazo,.tend{font-family:var(--fonte)}
+
+
+.cartao,.drill .col,.recs li{border:0;background:var(--sup-2);border-radius:12px}
+.recs li{background:var(--sup);box-shadow:var(--sombra)}
+.recs li:hover{box-shadow:var(--sombra-2);transform:none}
+.leitura,.caso{border-radius:12px}
+.aviso{border:0;background:var(--amb-2);color:var(--tinta);border-radius:12px}
+.como-ler div{background:var(--sup-2);border-radius:12px}
+.como-ler div::before{background:var(--sel);font-family:var(--fonte)}
+.nivel-c{background:var(--sel)}
+svg.graf text,svg.graf .val{font-family:var(--fonte)}
+
+
+.atalhos{gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.atalho{border:0;border-radius:0;background:none;padding:12px 4px;align-items:center;border-bottom:.5px solid var(--linha-2);transition:background-color .18s var(--ease)}
+.atalho:hover{transform:none;box-shadow:none;background:var(--fill-2);border-radius:10px}
+.atalho svg{width:34px;height:34px;padding:7px;border-radius:9px;background:var(--sel);color:#fff;margin:0;flex:none}
+.atalho span{flex:1;min-width:0}
+.atalho b{font-size:15px}
+.atalho small{font-size:13px}
+.atalho::after{content:"";width:8px;height:8px;border-right:2px solid var(--mudo);border-top:2px solid var(--mudo);transform:rotate(45deg);opacity:.5;flex:none;margin-right:6px}
+
+
+.hero{position:relative;margin:0 0 18px}
+.hero-tese{font:600 clamp(19px,1.7vw,23px)/1.35 var(--fonte-d);letter-spacing:-.016em;max-width:46ch;margin:0 0 18px;color:var(--tinta);text-wrap:balance}
+.hero-tese em{font-style:normal;color:var(--ruim)}
+.hero-num{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));background:var(--sup);border-radius:var(--r);box-shadow:var(--sombra);overflow:hidden}
+.hero-num>div{padding:18px 20px;border-right:.5px solid var(--linha-2)}
+.hero-num>div:last-child{border-right:0}
+.hero-num b{display:flex;align-items:flex-end;gap:8px;font:650 clamp(26px,2.6vw,34px)/1 var(--fonte-d);letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.hero-num b small{font-size:.5em;font-weight:600;color:var(--mudo);letter-spacing:0}
+.hero-num>div>span{display:block;margin-top:8px;font-size:13px;line-height:1.4;color:var(--mudo)}
+.hero-num .ruim b{color:var(--ruim)}
+.hero-num .trio{height:30px}.hero-num .trio i{width:9px}
+.fluxo-cab{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 10px}
+.fluxo-cab h2{margin:0;font:650 20px/1.25 var(--fonte-d);letter-spacing:-.015em}
+.fluxo-cab p{margin:0;color:var(--mudo);font-size:14px}
+.fluxo{display:grid;grid-template-columns:1fr 1.35fr 1fr 1fr;gap:0;background:var(--sup);border-radius:var(--r);box-shadow:var(--sombra);overflow:hidden;counter-reset:etapa}
+.etapa{padding:18px 18px 16px;position:relative;border-right:.5px solid var(--linha-2)}
+.etapa:last-child{border-right:0}
+.etapa:not(:last-child)::after{content:"";position:absolute;right:-7px;top:26px;width:12px;height:12px;background:var(--sup);border-top:.5px solid var(--linha);border-right:.5px solid var(--linha);transform:rotate(45deg);z-index:1}
+.etapa h3{margin:0 0 2px;font:650 15px/1.3 var(--fonte-d);display:flex;align-items:center;gap:8px}
+.etapa h3::before{counter-increment:etapa;content:counter(etapa);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--fill);color:var(--tinta);font:700 12px/1 var(--fonte)}
+.etapa.agente h3::before{background:var(--sel);color:var(--sel-ink)}
+.etapa>p{margin:0 0 12px;font-size:13px;color:var(--mudo);line-height:1.4}
+.etapa ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.etapa li>a,.etapa li>span{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:9px;background:var(--sup-2);text-decoration:none;color:var(--tinta);font-size:13.5px;line-height:1.3;transition:background-color .18s var(--ease),transform .25s var(--ease)}
+.etapa li a:hover{background:var(--pet-2)}
+.etapa li a:active{transform:scale(.98)}
+.etapa li svg{flex:none;color:var(--pet)}
+.etapa li>a>span{display:flex;flex-direction:column;gap:1px;min-width:0;font-weight:550}
+.etapa li small{display:block;color:var(--mudo);font-size:12px;font-weight:400}
+.etapa.agente{background:linear-gradient(180deg,color-mix(in srgb,var(--pet-2) 70%,transparent),transparent 70%)}
+.etapa .regra{margin:12px 0 0;font-size:12.5px;color:var(--mudo);border-top:.5px solid var(--linha-2);padding-top:10px}
+.etapa .regra b{color:var(--tinta)}
+.leia-524{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:14px 2px 0;font-size:13px;color:var(--mudo)}
+.leia-524 .trio{height:22px}
+.leia-524 b{color:var(--tinta);font-weight:600}
+@media (max-width:1100px){.fluxo{grid-template-columns:1fr 1fr}.etapa:nth-child(2){border-right:0}.etapa:nth-child(-n+2){border-bottom:.5px solid var(--linha-2)}.etapa:nth-child(2)::after{display:none}}
+@media (max-width:640px){.fluxo{grid-template-columns:1fr}.etapa{border-right:0;border-bottom:.5px solid var(--linha-2)}.etapa:not(:last-child)::after{right:auto;left:26px;top:auto;bottom:-7px;transform:rotate(135deg)}.hero-num>div{border-right:0;border-bottom:.5px solid var(--linha-2)}}
+
+
+@keyframes rcm-sobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes rcm-abre{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .anima .topo-pg>*,.anima .miolo>*,.anima .hero-num>div,.anima .etapa{animation:rcm-sobe .6s var(--ease) both;animation-delay:calc(var(--i,0) * 60ms)}
+  .rec-corpo:not([hidden]){animation:rcm-abre .32s var(--ease-folha)}
+  .bt-rec:active,.rec-tudo button:active,.abas button:active,.alterna button:active,.sumario-linha a:active{transform:scale(.97)}
+}
+
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .rail{background:var(--sup);width:280px}
+  .menu-mob{background:color-mix(in srgb,var(--chao) 85%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:var(--pet);border-bottom:.5px solid var(--linha);font:600 15px var(--fonte);min-height:48px}
+  .topo-pg{padding:20px 16px 4px}.miolo{padding:14px 16px 56px}
+  .bloco{padding:16px}
+}
+.rail-sub>summary.atual,.rail-sub>summary.atual:hover{background:var(--rail-2)!important;color:var(--rail-ink)!important;font-weight:600}
+.rail-sub>summary.atual svg{color:var(--pet)!important;opacity:1}
+
+
+.conteudo>header:not(.topo-pg){background:transparent;color:var(--tinta);padding:34px 40px 10px}
+.conteudo>header:not(.topo-pg) h1{font:700 clamp(24px,2.6vw,30px)/1.15 var(--fonte-d);letter-spacing:-.02em;margin:0 0 8px;color:var(--tinta)}
+.conteudo>header:not(.topo-pg) p{color:var(--mudo);opacity:1;font-size:14.5px}
+.conteudo>header:not(.topo-pg) p b{color:var(--tinta)}
+.conteudo>header:not(.topo-pg) a{color:var(--pet)!important}
+.conteudo .topo{background:transparent;color:var(--tinta);padding:4px 40px 10px;gap:6px}
+.conteudo .topo span{color:var(--mudo);opacity:1}
+.conteudo .topo a{border:0;background:var(--fill-2);color:var(--tinta);border-radius:999px;padding:7px 13px;font:600 13px/1 var(--fonte);transition:background-color .18s var(--ease)}
+.conteudo .topo a:hover{background:var(--fill)}
+.conteudo .topo a[aria-current=page]{background:var(--sel);color:var(--sel-ink)}
+.conteudo nav.passos{padding:4px 40px 10px;gap:8px;background:transparent;border:0;position:static}
+.conteudo nav.passos a{border:0;background:var(--sup);box-shadow:var(--sombra);border-radius:12px;color:var(--tinta);padding:8px 12px;font:600 13px/1.25 var(--fonte);transition:box-shadow .2s var(--ease)}
+.conteudo nav.passos a:hover{box-shadow:var(--sombra-2)}
+.conteudo nav.passos a small{color:var(--mudo)}
+.conteudo nav.passos a.n b{background:var(--sel);color:var(--sel-ink)}
+.conteudo nav.passos a.x{box-shadow:none;border:1px dashed var(--linha);background:transparent}
+.conteudo nav:not(.passos):not(.rail nav){background:color-mix(in srgb,var(--chao) 86%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:.5px solid var(--linha)}
+.conteudo nav:not(.passos) a{color:var(--pet)}
+.conteudo .passo{border:0;border-radius:var(--r);box-shadow:var(--sombra);background:var(--sup);padding:18px 22px;margin:0 0 14px}
+.conteudo main h2,.conteudo .passo>h2,.conteudo .passo .cab-rec>h2{color:var(--tinta);border-bottom:0;padding-bottom:0;font:650 20px/1.25 var(--fonte-d);letter-spacing:-.015em}
+.conteudo main{padding-top:6px}
+.conteudo .perg{color:var(--mudo)}
+.conteudo .ia,.conteudo .hum{border:0;border-radius:12px}
+.conteudo .ia{background:var(--pet-2)}.conteudo .hum{background:var(--amb-2)}
+.conteudo .card,.conteudo .arq>div,.conteudo .kpi{border:0;background:var(--sup-2);border-radius:12px}
+.conteudo .card.ssma{background:var(--ruim-2)}
+.conteudo .kpi b{color:var(--tinta)}
+.conteudo .arq h3,.conteudo details summary{color:var(--pet)}
+.conteudo table{border-collapse:separate;border-spacing:0;background:var(--sup)}
+.conteudo th,.conteudo td{border:0;border-bottom:.5px solid var(--linha-2)}
+.conteudo th{border-bottom-color:var(--linha);color:var(--mudo);background:var(--sup)}
+.conteudo tr:nth-child(even) td{background:transparent}
+.conteudo .pol{background:var(--sel);color:var(--sel-ink);border-radius:6px}
+.conteudo .tag{border-color:var(--linha)}
+.conteudo main svg:not(.graf){border:0;border-radius:12px;box-shadow:var(--sombra)}
+[data-tema=escuro] .conteudo main svg:not(.graf):not(.tema-ok){background:#f5f5f7}
+[data-tema=escuro] .conteudo .req,[data-tema=escuro] .conteudo .tag{color:#1d1d1f}
+@media (max-width:900px){.conteudo>header:not(.topo-pg),.conteudo .topo,.conteudo nav.passos{padding-left:16px;padding-right:16px}}
+.bt-rec svg,.conteudo main .bt-rec svg{padding:0!important;box-shadow:none!important;border-radius:0!important;background:none!important;width:14px!important;height:14px!important}
+
+.rail .grupo,.rail .rodape,.tema-bt{font-size:12px}
+.hero-num b small{font-size:15px}
+.rail .sub a[aria-current=page]:hover{color:var(--sel-ink)}
+.bloco .kpi,.conteudo .passo .kpi{background:none;border-radius:0;border-left:.5px solid var(--linha);padding:4px 16px}
+.tabela{border:0;border-radius:0;background:transparent}
+.bloco>h2,.bloco>header h2,details.recolhe>summary h2,.cab-rec>h2,.fluxo-cab h2,.conteudo main h2,.conteudo .passo>h2,.conteudo .passo .cab-rec>h2{font-size:22px}
+h3,.cab-rec>h3,.secao>h3{font-size:17px}
+[data-tema=escuro] .foco-r{stroke:#7cc4d4}
+[data-tema=escuro] .legenda i[style*="dashed"]{outline-color:#7cc4d4!important}
+
+
+ul.hoje{margin:4px 0 0;padding-left:16px}ul.hoje li{margin:2px 0}ul.hoje small{color:var(--mudo)}
+td ul.hoje{min-width:240px}
+
+
+.rail .sub a:has(.nome){display:grid;grid-template-columns:96px 1fr;gap:8px;padding-left:20px;align-items:baseline}
+.rail .sub a .nome{font-size:12.5px;line-height:1.3}
+.rail .sub a b{font-weight:600;font-size:13px;white-space:nowrap}
+.norma-lista{display:grid;gap:1px;background:var(--linha-2);border-radius:var(--r);overflow:hidden;box-shadow:var(--sombra);margin:0 0 12px}
+.norma-item{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 18px;background:var(--sup);color:var(--tinta);text-decoration:none}
+.norma-item:hover{background:var(--sup-2)}
+.norma-item b{color:var(--pet);font-weight:600}
+.norma-item span{font-weight:600}
+.norma-item small{display:block;font-weight:400;font-size:13.5px;color:var(--mudo);margin-top:2px}
+.norma-txt{background:var(--sup);border-radius:var(--r);box-shadow:var(--sombra);padding:26px 30px;margin:0 0 22px}
+.norma-txt>header h2{font:600 22px/1.25 var(--fonte-d);margin:0 0 4px}
+.norma-ficha{color:var(--mudo);font-size:14px;margin:0 0 10px}
+.norma-papel{font-size:16.5px;margin:0 0 8px;max-width:68ch}
+.norma-txt .nota{max-width:74ch}
+.norma-txt .norma-ind{background:none!important;box-shadow:none;border-radius:0;margin:18px 0 8px;padding:14px 0;border-top:1px solid var(--linha-2);border-bottom:1px solid var(--linha-2)}
+.norma-ind ol{list-style:none;margin:0;padding:0;columns:3 220px;column-gap:24px}
+.norma-ind li{break-inside:avoid;margin:0}
+.norma-ind a{display:block;padding:4px 0;font-size:13.5px;text-decoration:none}
+.norma-ind a:hover{text-decoration:underline}
+.norma-ind a span{display:inline-block;min-width:44px;color:var(--mudo);margin-right:8px;font-variant-numeric:tabular-nums}
+.norma-txt section{padding:20px 0 4px;scroll-margin-top:16px}
+.norma-txt section h3{font:600 17px/1.35 var(--fonte-d);margin:0 0 6px;max-width:72ch}
+.norma-txt section h3 span{color:var(--pet);margin-right:4px}
+.norma-txt section h3 small{font:400 12.5px/1 var(--fonte);color:var(--mudo);margin-left:10px;white-space:nowrap}
+.norma-txt section p,.norma-txt section li{max-width:72ch;font-size:15.5px;line-height:1.6}
+.norma-txt section p{margin:0 0 8px}
+.norma-txt section ul{margin:0 0 10px;padding-left:20px}
+.norma-txt section li{margin:3px 0}
+.norma-aplica{font:600 20px/1.25 var(--fonte-d);margin:0 0 12px;scroll-margin-top:16px}
+.matriz-os td.alta{background:var(--amb-2)!important;color:var(--tinta);font-weight:600}
+@media (max-width:640px){.norma-item{grid-template-columns:1fr;gap:2px;padding:13px 16px}.norma-txt{padding:20px 18px}}
+.norma-lista+.nota{margin:0 0 18px}
+.faixa{white-space:nowrap}
+@media print{.norma-ind{display:none}}
+
+.rolagem svg.graf.cult-curva{min-width:760px}
+@media(max-width:640px){.rolagem svg.graf.cult-curva{min-width:920px!important}}
+.cult-planta td{border-top:2px solid var(--linha);background:var(--sup-2)}
+.cult-mapa td.cult-cel{text-align:center;font-weight:600;font-variant-numeric:tabular-nums;border:2px solid var(--sup);border-radius:6px;min-width:62px}
+.cult-mapa td.cult-cel{color:#162226!important;vertical-align:middle}.cult-mapa td.cult-cel.claro{color:#fff!important}
+[data-tema=escuro] .pill.amb{color:var(--amb-ink)}
+.cult-mapa th.num{text-align:center}
+.cult-mapa small{color:var(--mudo)}
+
+
+.rail-grupo>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 4px;padding:6px 10px;border-radius:8px;cursor:pointer;font:600 12px/1.2 var(--fonte);color:var(--rail-mute);min-height:28px}
+.rail-grupo>summary::-webkit-details-marker{display:none}
+.rail-grupo>summary:hover{background:var(--rail-2);color:var(--rail-ink)}
+.rail-grupo>summary .chev{transition:transform .2s var(--ease)}
+.rail-grupo[open]>summary .chev{transform:rotate(90deg)}
+.rail-grupo:not([open])>summary.tem-atual{background:var(--rail-2);color:var(--rail-ink)}
+.fluxo-bloco .fluxo{box-shadow:none;border:.5px solid var(--linha)}
+.s5{margin:0 0 22px}
+.s5-outra{margin:0 0 14px;font-size:14px}
+.s5-h{font:650 17px/1.3 var(--fonte-d);margin:0 0 10px}
+.s5-tipos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:8px;margin:0 0 18px}
+.s5-tipo{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-content:start;text-align:left;border:0;border-radius:var(--r-s);background:var(--sup);box-shadow:var(--sombra);padding:11px 13px;color:var(--tinta);font:14px/1.35 var(--fonte);transition:background-color .18s var(--ease)}
+.s5-tipo b{font-weight:600}
+.s5-tipo .n{font-weight:650;font-variant-numeric:tabular-nums;color:var(--pet)}
+.s5-tipo small{grid-column:1/-1;color:var(--mudo);font-size:12.5px;line-height:1.35}
+.s5-tipo:hover{background:var(--pet-2)}
+.s5-tipo[aria-pressed=true]{background:var(--sel);color:var(--sel-ink)}
+.s5-tipo[aria-pressed=true] .n,.s5-tipo[aria-pressed=true] small{color:inherit}
+.s5-tipo:disabled{opacity:.5;cursor:default;background:var(--sup)}
+.s5-barra{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px 12px;align-items:end;background:var(--sup);border-radius:var(--r);box-shadow:var(--sombra);padding:14px 16px}
+.s5-f{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:12.5px;color:var(--mudo)}
+.s5-f select,.s5-f input{width:100%;min-width:0;font:14px var(--fonte);border:0;border-radius:9px;background:var(--fill-2);color:var(--tinta);min-height:36px;padding:6px 10px}
+.s5-f select.on{background:var(--pet-2);font-weight:600}
+.s5-f select:disabled{opacity:.5}
+.s5-f select option{background:var(--sup);color:var(--tinta)}
+.s5-f select:focus-visible,.s5-f input:focus-visible,.s5-item>summary:focus-visible,.s5-tipo:focus-visible{outline:2px solid var(--pet);outline-offset:2px}
+.s5-chk{display:flex;align-items:center;gap:8px;font-size:14px;min-height:36px;color:var(--tinta);cursor:pointer}
+.s5-acoes{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 10px}
+.s5-cont{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.s5-bts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.s5-visao{display:inline-flex;background:var(--fill-2);border-radius:9px;padding:2px}
+.s5-visao button{border:0;background:none;color:var(--tinta);font:500 13px/1 var(--fonte);padding:8px 12px;border-radius:7px}
+.s5-visao button[aria-pressed=true]{background:var(--sup);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+[data-tema=escuro] .s5-visao button[aria-pressed=true]{background:#636366;color:#fff}
+.s5-lista{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.s5-item{background:var(--sup);border-radius:var(--r-s);box-shadow:var(--sombra)}
+.s5-item>summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:13px 16px;cursor:pointer;border-radius:var(--r-s)}
+.s5-item>summary::-webkit-details-marker{display:none}
+.s5-item>summary:hover{background:var(--sup-2)}
+.s5-cab{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;margin-bottom:6px}
+.s5-ferr{font-size:12.5px;color:var(--mudo)}
+.s5-oque{display:block;font-weight:600;font-size:15.5px;line-height:1.35;text-wrap:pretty;overflow-wrap:anywhere}
+.s5-onde{display:block;color:var(--mudo);font-size:13.5px;margin-top:3px;overflow-wrap:anywhere}
+.s5-lado{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:13px;color:var(--mudo);white-space:nowrap;font-variant-numeric:tabular-nums}
+.s5-lado b{color:var(--tinta);font-weight:600}
+.s5-w{margin:0;padding:14px 16px 4px;border-top:.5px solid var(--linha-2);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px 26px}
+.s5-w dt{font-size:12.5px;font-weight:600;color:var(--pet);margin:0 0 2px}
+.s5-w dd{margin:0;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
+.s5-id{margin:0;padding:4px 16px 12px;font-size:12px;color:var(--mudo)}
+.s5-vazio{background:var(--sup);border-radius:var(--r-s);padding:22px 16px;margin:0;color:var(--mudo)}
+.s5-mais{margin:14px auto 0;display:flex}.s5-mais[hidden]{display:none}
+.s5-tab{min-width:1500px}.s5-tab td{vertical-align:top;font-size:13.5px;line-height:1.45;min-width:120px}
+.s5-tab td:nth-child(3),.s5-tab td:nth-child(4),.s5-tab td:nth-child(8){min-width:230px}
+@media (max-width:640px){.s5-item>summary{grid-template-columns:minmax(0,1fr)}.s5-lado{flex-direction:row;gap:12px;align-items:baseline}.s5-tipos{grid-template-columns:1fr 1fr}.s5-tipo small{display:none}}
+
+
+.rail .rail-grupo>summary{font:500 14px/1.3 var(--fonte);min-height:32px;padding:7px 10px}
+.rail .rail-grupo nav a,.rail .rail-sub>summary,.rail .rail-sub>summary.atual,.rail .rail-grupo nav a[aria-current=page]{font:600 12px/1.3 var(--fonte)}
+.rail .rail-grupo .sub a,.rail .rail-grupo .sub a[aria-current=page]{font:500 12px/1.3 var(--fonte)}
+.rail .rail-grupo .sub a b{font-weight:600}
+</style><style>.conteudo>header{padding:26px 36px 18px}.conteudo main{padding-left:36px;padding-right:36px}.conteudo main svg:not(.rail svg){padding:4px}@media(max-width:900px){.conteudo>header,.conteudo main{padding-left:16px;padding-right:16px}}</style></head><body><button class='menu-mob' aria-expanded='false' type='button'><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><path d='M4 7h16M4 12h16M4 17h16'/></svg> Menu</button><div class='app'><aside class="rail" aria-label="Menu da ferramenta"><div class="marca"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#f0a81c"/><rect x="7" y="16" width="5" height="11" rx="1" fill="#b8c0c3"/><rect x="14.5" y="11" width="5" height="16" rx="1" fill="#fff4d6"/><rect x="22" y="7" width="5" height="20" rx="1" fill="#e2722b"/></svg><div><b>RCM-IA</b><small>confiabilidade · envase</small></div></div><details class='rail-grupo' data-grupo='Ferramenta'><summary class='tem-atual'><span>Ferramenta</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><nav><a href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/></svg><span>Painel</span></a><details class='rail-sub'><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M10 20V4M15 20v-7M20 20v-11"/></svg><span>Análise estruturada</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><div class='sub'><a href="estruturada.html">Visão da planta (6 linhas)</a><a href="linha-a.html">Linha A · Latas</a><a href="linha-b.html">Linha B · Latas</a><a href="linha-c.html">Linha C · Latas</a><a href="linha-d.html">Linha D · Vidro</a><a href="linha-e.html">Linha E · PET</a><a href="linha-f.html">Linha F · PET</a></div></details><a href="cultura.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M15 5.5a3 3 0 0 1 0 5M17 14.5c2 .7 3.5 2.3 3.5 4.5"/></svg><span>Nível de cultura</span></a><a href="pf-ssma.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c4 0 4-12 8-12s4 8 8 8"/><path d="M4 4v16h16"/></svg><span>Padrões de falha, P-F e SSMA</span></a><a href="fta.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v5M12 8l-6 5M12 8l6 5M6 13v4M18 13v4"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><rect x="9" y="2" width="6" height="4" rx="1"/></svg><span>FTA por falha e blindagem</span></a><a href="gestao-ativos.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6M15 6h3v3"/></svg><span>Gestão de ativos</span></a><a href="os.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>OS · Ordens de serviço</span></a><details class='rail-sub'><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg><span>RCM: 7 passos</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><div class='sub'><a href="analise-01.html">Enchedora 01 · Linha B</a><a href="analise-02.html" aria-current="page">Paletizadora 01 · Linha E</a><a href="analise-03.html">Rotuladora 02 · Linha F</a><a href="analise-04.html">Rotuladora 01 · Linha A</a><a href="analise-05.html">Inspetora 01 · Linha D</a></div></details><a href="estatistica.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c4 0 4-12 8-12s4 8 8 8"/><path d="M4 4v16h16"/></svg><span>Estatística da planta</span></a><a href="sugestao-5w2h.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h2M4 12h2M4 18h2M10 6h10M10 12h10M10 18h6"/></svg><span>Sugestão - 5W2H</span></a></nav></details><details class='rail-grupo' data-grupo='Estratégia vigente'><summary><span>Estratégia vigente</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><nav><a href="planos.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>Planos SAP</span></a><a href="ajustes-sap.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6M15 6h3v3"/></svg><span>Recomendação × plano SAP</span></a><a href="cobertura.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="3" y="17" width="6" height="4" rx="1"/><rect x="15" y="17" width="6" height="4" rx="1"/><path d="M12 7v5M6 17v-5h12v5"/></svg><span>Cobertura, ABC e causa da falha</span></a><a href="rca.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M9.5 9.5a1.6 1.6 0 1 1 2.2 1.5c-.5.2-.7.6-.7 1v.3M11 14.5v.01"/></svg><span>RCA: 5 porquês e RCM vivo</span></a><a href="rca-acoes.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M9.5 9.5a1.6 1.6 0 1 1 2.2 1.5c-.5.2-.7.6-.7 1v.3M11 14.5v.01"/></svg><span>RCA: ações mais fortes</span></a><a href="checklist.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"/><path d="M5 4h14v16H5z"/><path d="M9 2v4M15 2v4"/></svg><span>Checklist autônomo</span></a><a href="recomendacoes.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h2M4 12h2M4 18h2M10 6h10M10 12h10M10 18h6"/></svg><span>Sugestão - 5W2H</span></a></nav></details><details class='rail-grupo' data-grupo='Base normativa'><summary><span>Base normativa</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><nav><details class='rail-sub'><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5"/><circle cx="10" cy="14" r="2.5"/><path d="M12 16l2 2"/></svg><span>Normas</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><div class='sub'><a href="normas.html">Todas as normas</a><a href="ja1011.html"><b>SAE JA1011</b> <span class='nome'>Critérios para processos de RCM</span></a><a href="ja1012.html"><b>SAE JA1012</b> <span class='nome'>Guia para o padrão de RCM</span></a><a href="iec60812.html"><b>IEC 60812</b> <span class='nome'>FMEA e FMECA</span></a><a href="iso14224.html"><b>ISO 14224</b> <span class='nome'>Dados de confiabilidade e manutenção</span></a><a href="iso55000.html"><b>NBR ISO 55000</b> <span class='nome'>Gestão de ativos</span></a><a href="iec60300.html"><b>IEC 60300-3-11</b> <span class='nome'>Aplicação do RCM</span></a><a href="nbr5462.html"><b>NBR 5462</b> <span class='nome'>Confiabilidade: terminologia</span></a></div></details></nav></details><details class='rail-grupo' data-grupo='Observações'><summary><span>Observações</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><nav><a href="modelo.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c4 0 4-12 8-12s4 8 8 8"/><path d="M4 4v16h16"/></svg><span>Modelo matemático</span></a><a href="revisao.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"/><path d="M5 4h14v16H5z"/><path d="M9 2v4M15 2v4"/></svg><span>Revisão e assinatura</span></a></nav></details><div class="rodape">Dados fictícios de paradas, ordens SAP, planos SAP, Checklist autônomo e 5 porquês · latas, vidro e PET · versão TCC, sem dados de empresa.<br>RCM-IA · Versão TCC</div></aside><script>(function(){var g=[].slice.call(document.querySelectorAll('.rail-grupo')),k='rcmia-menu-ida',v=null;try{v=sessionStorage.getItem(k);sessionStorage.removeItem(k)}catch(e){}if(v)v.split('|').forEach(function(n){g.forEach(function(d){if(d.dataset.grupo===n)d.open=true})});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||a.target==='_blank'||!/^[a-z0-9-]+[.]html/.test(a.getAttribute('href')))return;try{sessionStorage.setItem(k,g.filter(function(d){return d.open}).map(function(d){return d.dataset.grupo}).join('|'))}catch(e){}})})()</script><div class="conteudo"><header><h1>Agente de IA integrado a gêmeo digital para Manutenção Centrada em Confiabilidade</h1><p>Implementação dos 7 passos com dados fictícios · RCM-IA · Versão TCC</p><p><b>Paletizadora 01 · Linha E (E-01)</b> · PET</p><p>apontamento de paradas (≥ 10 min) de 2025-01-06 a 2026-01-04; 174 falhas próprias até 2025-12-07 e 17 depois (eventos novos)</p></header><div class="topo"><span>Máquina:</span><a href="analise-01.html">Enchedora 01 · Linha B</a><a href="analise-02.html" aria-current="page">Paletizadora 01 · Linha E</a><a href="analise-03.html">Rotuladora 02 · Linha F</a><a href="analise-04.html">Rotuladora 01 · Linha A</a><a href="analise-05.html">Inspetora 01 · Linha D</a></div><nav class="passos" aria-label="Passos do RCM"><a class="" href="#inicio"><span>Início</span><small>fontes e arquitetura</small></a><a class="n" href="#p1"><span><b>1</b>Funções</span><small>pergunta 1</small></a><a class="n" href="#p2"><span><b>2</b>Falhas funcionais</span><small>pergunta 2</small></a><a class="n" href="#p3"><span><b>3</b>Modos de falha</span><small>pergunta 3</small></a><a class="n" href="#p4"><span><b>4</b>Efeitos</span><small>pergunta 4</small></a><a class="n" href="#p5"><span><b>5</b>Consequências</span><small>pergunta 5</small></a><a class="n" href="#p6"><span><b>6</b>Tarefas e intervalos</span><small>pergunta 6</small></a><a class="n" href="#p7"><span><b>7</b>Ações padrão</span><small>pergunta 7</small></a><a class="" href="#ass"><span>Assinatura</span><small>auditoria JA1011</small></a><a class="" href="#gemeo"><span>Gêmeo digital</span><small>simulação</small></a><a class="" href="#vivo"><span>Programa vivo</span><small>eventos novos</small></a><a class="x" href="estatistica.html"><span>Estatística da planta</span><small>FTA, Weibull, Markov, Monte Carlo →</small></a></nav><main><section class="passo" id="inicio"><h2>Como a ferramenta funciona nesta máquina</h2><p class="perg">Fontes internas → cinco motores de IA → grupo de análise → saídas da JA1011. O LLM percebe, as regras decidem, o gêmeo simula e o grupo assina.</p><div class="kpis"><div class="kpi"><b>174</b>paradas de falha própria analisadas</div><div class="kpi"><b>9</b>funções</div><div class="kpi"><b>8</b>modos de falha no ciclo</div><div class="kpi"><b>98</b>paradas sem modo (vão ao grupo)</div><div class="kpi"><b>8</b>decisões aguardando o grupo</div><div class="kpi"><b>68%</b>conformidade JA1011 antes da assinatura</div></div><div class="arq"><div><h3>Fontes</h3><div style="padding:3px 0"><span class="ok2">✓</span> <b>Apontamento de paradas</b><br><small>paradas ≥ 10 min com subconjunto, componente e sintoma</small></div><div style="padding:3px 0"><span class="ok2">✓</span> <b>FMEA do histórico</b><br><small>modos, perda, MTTR, β (gerado da mesma base)</small></div><div style="padding:3px 0"><span class="ok2">✓</span> <b>Prática de análise de perdas</b><br><small>gatilhos, 52/12/4 semanas, portão de deterioração forçada</small></div><div style="padding:3px 0"><span class="fal">✗</span> <b>Ordens de manutenção (texto)</b><br><small>não compartilhadas: o motor 1 usa o texto estruturado do apontamento</small></div><div style="padding:3px 0"><span class="fal">✗</span> <b>Plano preventivo vigente</b><br><small>não compartilhado: nenhuma tarefa vigente foi considerada</small></div><div style="padding:3px 0"><span class="fal">✗</span> <b>Manual do fabricante</b><br><small>padrões de desempenho ficam [a confirmar]</small></div><div style="padding:3px 0"><span class="fal">✗</span> <b>APR/HAZOP (SSMA)</b><br><small>SSMA tratado como premissa e devolvido ao grupo</small></div><div style="padding:3px 0"><span class="fal">✗</span> <b>Telemetria / P-F</b><br><small>P-F não medido: sob condição fica como sinal candidato</small></div></div><div><h3>Cinco motores</h3><b>1</b> leitura e redação (funções, modos, ISO 14224)<br><b>2</b> estatística (Weibull com IC, Crow-AMSAA, Laplace)<br><b>3</b> condição e P-F<br><b>4</b> intervalos (idade ótima, sob condição, busca de falha)<br><b>5</b> decisão com salvaguardas e trilha</div><div><h3>Grupo de análise</h3>Facilitador, operação e manutenção validam o “razoavelmente provável”, decidem o risco tolerável, aprovam fórmulas e intervalos e assinam. Nesta máquina, 8 de 8 decisões foram para o grupo porque faltam SSMA, P-F e custos aprovados.</div><div><h3>Saídas</h3>FMEA com evidência, política por modo, intervalos justificados, pacotes para o CMMS e gatilhos de revisão.<br><br><b>Políticas propostas:</b><br>Tarefa sob condição (preditiva/inspeção): 5<br>Operar até falhar (corretiva planejada): 3</div></div><h3>Contexto operacional</h3><table data-lista="Lista"><tr><th>ativo</th><td>Paletizadora 01 · Linha E (E-01)</td></tr><tr><th>linha</th><td>Linha E</td></tr><tr><th>familia</th><td>PET</td></tr><tr><th>hierarquia_iso14224</th><td>Bebidas › Envase › Planta fictícia › PET › Linha E › Paletizadora 01 › subconjuntos › componentes</td></tr><tr><th>processo</th><td>Envase contínuo</td></tr><tr><th>regime</th><td>5.980 h produtivas por ano (premissa)</td></tr><tr><th>padrao_qualidade</th><td>[a confirmar]</td></tr></table></section><section class="passo" id="p1"><h2>Passo 1: Funções</h2><p class="perg">Quais são as funções e os padrões de desempenho do ativo no seu contexto operacional atual? <span class="req ok" title="Enunciado de função = verbo + objeto + padrão de desempenho, quantificado sempre que possível (fonte: texto)">SAE JA1011:1999 §5.1.3, p.6</span></p><div class="dupla"><div class="ia"><b>O que o agente fez · Motor 1 (leitura e redação)</b>monta a descrição funcional a partir dos subconjuntos que aparecem nas paradas e valida verbo + objeto + padrão. </div><div class="hum"><b>O que continua humano</b>Confirmar o contexto operacional e os padrões de desempenho que dependem do manual do fabricante (marcados [a confirmar]).</div></div><table data-lista="Lista"><tr><th>ID</th><th>Tipo</th><th>Função (verbo + objeto + padrão)</th><th>Conformidade §5.1.3</th></tr><tr><td>F1</td><td>primaria</td><td>A formação de camada deve formar a camada de pacotes no padrão de montagem do palete.</td><td><span class="sim">conforme</span></td></tr><tr><td>F2</td><td>primaria</td><td>O elevador deve posicionar a carga na altura da camada sem parar a máquina por mais de 10 min.</td><td><span class="sim">conforme</span></td></tr><tr><td>F3</td><td>primaria</td><td>O cabeçote de garras deve transferir a camada para o palete sem queda de pacote.</td><td><span class="sim">conforme</span></td></tr><tr><td>F4</td><td>primaria</td><td>O magazine de paletes deve alimentar paletes vazios sem faltar palete por mais de 10 min.</td><td><span class="sim">conforme</span></td></tr><tr><td>F5</td><td>primaria</td><td>O magazine de separadores deve colocar o separador entre camadas em toda camada pedida pelo padrão.</td><td><span class="sim">conforme</span></td></tr><tr><td>F6</td><td>primaria</td><td>O transporte de paletes deve transportar os paletes cheios até a saída sem parar a máquina por mais de 10 min.</td><td><span class="sim">conforme</span></td></tr><tr><td>F7</td><td>secundaria</td><td>A pneumática deve fornecer ar comprimido aos atuadores na pressão do fabricante [valor a confirmar no manual].</td><td><span class="nao">padrão de desempenho sem número</span> → grupo</td></tr><tr><td>F8</td><td>secundaria</td><td>O painel elétrico deve comandar motores, válvulas e sensores sem parar a máquina por mais de 10 min.</td><td><span class="sim">conforme</span></td></tr><tr><td>F9</td><td>protecao</td><td>O sistema de proteção deve parar a máquina quando alguém acessa a zona de risco em todo acionamento da proteção.</td><td><span class="sim">conforme</span></td></tr></table></section><section class="passo" id="p2"><h2>Passo 2: Falhas funcionais</h2><p class="perg">De que forma ele deixa de cumprir essas funções? <span class="req ok" title="Todos os estados de falha associados a cada função identificados (fonte: texto)">SAE JA1011:1999 §5.2, p.6</span></p><div class="dupla"><div class="ia"><b>O que o agente fez · Motor 1</b>gera os estados de falha de cada função (total, parcial, limites, atuação espúria). </div><div class="hum"><b>O que continua humano</b>Aceitar os estados de falha e justificar por escrito as falhas funcionais que não serão analisadas.</div></div><table data-lista="Lista"><tr><th>Função</th><th>Falha funcional</th><th>Tipo</th><th>Modos ligados</th></tr><tr><td>F1</td><td><b>F1.A</b> Não formar a camada de pacotes</td><td>total</td><td>M06</td></tr><tr><td>F1</td><td><b>F1.B</b> Formar a camada de pacotes fora do padrão (no padrão de montagem do palete)</td><td>parcial</td><td>-</td></tr><tr><td>F2</td><td><b>F2.A</b> Não posicionar a carga na altura da camada</td><td>total</td><td>M02, M03</td></tr><tr><td>F2</td><td><b>F2.B</b> Posicionar a carga na altura da camada fora do padrão (sem parar a máquina por mais de 10 min)</td><td>parcial</td><td>-</td></tr><tr><td>F3</td><td><b>F3.A</b> Não transferir a camada para o palete</td><td>total</td><td>-</td></tr><tr><td>F3</td><td><b>F3.B</b> Transferir a camada para o palete fora do padrão (sem queda de pacote)</td><td>parcial</td><td>-</td></tr><tr><td>F4</td><td><b>F4.A</b> Não alimentar paletes vazios</td><td>total</td><td>-</td></tr><tr><td>F4</td><td><b>F4.B</b> Alimentar paletes vazios fora do padrão (sem faltar palete por mais de 10 min)</td><td>parcial</td><td>-</td></tr><tr><td>F5</td><td><b>F5.A</b> Não colocar o separador entre camadas</td><td>total</td><td>M07</td></tr><tr><td>F5</td><td><b>F5.B</b> Colocar o separador entre camadas fora do padrão (em toda camada pedida pelo padrão)</td><td>parcial</td><td>-</td></tr><tr><td>F6</td><td><b>F6.A</b> Não transportar os paletes cheios até a saída</td><td>total</td><td>M05</td></tr><tr><td>F6</td><td><b>F6.B</b> Transportar os paletes cheios até a saída fora do padrão (sem parar a máquina por mais de 10 min)</td><td>parcial</td><td>-</td></tr><tr><td>F7</td><td><b>F7.A</b> Não fornecer ar comprimido aos atuadores</td><td>total</td><td>M08</td></tr><tr><td>F7</td><td><b>F7.B</b> Fornecer ar comprimido aos atuadores fora do padrão (na pressão do fabricante)</td><td>parcial</td><td>-</td></tr><tr><td>F8</td><td><b>F8.A</b> Não comandar motores, válvulas e sensores</td><td>total</td><td>M01, M04</td></tr><tr><td>F8</td><td><b>F8.B</b> Comandar motores, válvulas e sensores fora do padrão (sem parar a máquina por mais de 10 min)</td><td>parcial</td><td>-</td></tr><tr><td>F9</td><td><b>F9.A</b> Não parar a máquina quando alguém acessa a zona de risco</td><td>total</td><td>-</td></tr><tr><td>F9</td><td><b>F9.B</b> Parar a máquina quando alguém acessa a zona de risco fora do padrão (em todo acionamento da proteção)</td><td>parcial</td><td>-</td></tr><tr><td>F9</td><td><b>F9.C</b> Parar a máquina sem ninguém na zona de risco</td><td>atuação espúria</td><td>-</td></tr></table><p class="mono">Toda parada registrada é perda total da função naquele momento (a máquina parou); estados parciais precisam de dado de processo que o apontamento não traz.</p></section><section class="passo" id="p3"><h2>Passo 3: Modos de falha</h2><p class="perg">O que causa cada falha funcional? <span class="req ok" title="Todos os modos de falha razoavelmente prováveis de causar cada falha funcional (fonte: texto)">SAE JA1011:1999 §5.3.1, p.6</span></p><div class="dupla"><div class="ia"><b>O que o agente fez · Motores 1 e 2</b>agrupa as paradas de falha própria em modos (subconjunto + componente + sintoma), codifica em ISO 14224 e separa as paradas sem modo. Das 174 paradas, 76 caíram em modos com 3 ou mais ocorrências e 98 ficaram sem modo (74 sem subconjunto informado; as demais são modos raros).</div><div class="hum"><b>O que continua humano</b>Validar o que é “razoavelmente provável”, o nível de causa de cada modo e os modos novos (paradas sem modo).</div></div><div class="scroll"><table data-lista="Lista"><tr><th>Modo</th><th>Falha funcional</th><th>Modo de falha (componente, subconjunto: sintoma)</th><th>ISO 14224</th><th>Causa 6M</th><th>Deterioração</th><th>Paradas</th></tr><tr><td><b>M01</b></td><td>F8.A</td><td>Inversor de frequência (Painel elétrico e comando): Ruptura</td><td>BRD</td><td>Máquina</td><td>Natural</td><td>45</td></tr><tr><td><b>M02</b></td><td>F2.A</td><td>Freio do elevador (Elevador): Desgaste</td><td>BRD</td><td>Máquina</td><td>Natural</td><td>4</td></tr><tr><td><b>M03</b></td><td>F2.A</td><td>Guia linear (Elevador): Desgaste</td><td>BRD</td><td>Máquina</td><td>Natural</td><td>8</td></tr><tr><td><b>M04</b></td><td>F8.A</td><td>Contator principal (Painel elétrico e comando): Ruptura</td><td>BRD</td><td>Máquina</td><td>Natural</td><td>3</td></tr><tr><td><b>M05</b></td><td>F6.A</td><td>Rolete acionado (Transporte de paletes): Ruptura</td><td>BRD</td><td>Máquina</td><td>Natural</td><td>3</td></tr><tr><td><b>M06</b></td><td>F1.A</td><td>Rolete de camada (Formação de camada): Folga excessiva</td><td>BRD</td><td>Máquina</td><td>Forçada</td><td>3</td></tr><tr><td><b>M07</b></td><td>F5.A</td><td>Ventosa (Magazine de separadores): Travamento</td><td>STP</td><td>Indefinida</td><td>Indefinida</td><td>5</td></tr><tr><td><b>M08</b></td><td>F7.A</td><td>Válvula solenoide (Pneumática): Desgaste</td><td>BRD</td><td>Máquina</td><td>Natural</td><td>5</td></tr></table></div></section><section class="passo" id="p4"><h2>Passo 4: Efeitos</h2><p class="perg">O que acontece quando cada falha ocorre? <span class="req ok" title="Efeito = o que acontece sem tarefa específica; inclui evidência, ameaça SSMA, efeito na produção, dano físico e ação para restaurar (fonte: texto)">SAE JA1011:1999 §5.4.1-5.4.2, p.7</span></p><div class="dupla"><div class="ia"><b>O que o agente fez · Motor 2 (estatística)</b>resume duração, frequência e reincidência e ajusta Weibull com intervalo de confiança por modo. </div><div class="hum"><b>O que continua humano</b>Descrever os efeitos de SSMA, dano secundário e como a falha é percebida, que o apontamento não registra.</div></div><div class="scroll"><table data-lista="Lista"><tr><th>Modo</th><th>Efeitos (evidência, SSMA, produção, dano, reparo)</th><th>Dados de vida</th></tr><tr><td><b>M01</b></td><td><small><b>evidência:</b> parada da máquina percebida pela operação; sintoma registrado 'Ruptura'<br><b>SSMA:</b> classe O (nenhuma palavra de risco no texto da parada); classificação por regra; confirmar com APR/HAZOP<br><b>produção:</b> Linha E para (fluxo contínuo): mediana 28 min, P90 67 min por evento; 28,1 h no período<br><b>dano:</b> não registrado no apontamento<br><b>reparo:</b> reparo mediano 28 min (duração da parada)</small></td><td><small>β = 0,77 (IC90 0,63–0,93); η = 99 h<br>48,8 falhas/ano · MTBF 123 h · parada típica 0,47 h</small></td></tr><tr><td><b>M02</b></td><td><small><b>evidência:</b> parada da máquina percebida pela operação; sintoma registrado 'Desgaste'<br><b>SSMA:</b> classe S (carga suspensa sem retenção); classificação por regra; confirmar com APR/HAZOP<br><b>produção:</b> Linha E para (fluxo contínuo): mediana 66 min, P90 335 min por evento; 10,2 h no período<br><b>dano:</b> não registrado no apontamento<br><b>reparo:</b> reparo mediano 66 min (duração da parada)</small></td><td><small>β não estimado (menos de 6 paradas)<br>4,3 falhas/ano · MTBF 1.380 h (8,2 sem.) · parada típica 1,10 h</small></td></tr><tr><td><b>M03</b></td><td><small><b>evidência:</b> parada da máquina percebida pela operação; sintoma registrado 'Desgaste'<br><b>SSMA:</b> classe O (nenhuma palavra de risco no texto da parada); classificação por regra; confirmar com APR/HAZOP<br><b>produção:</b> Linha E para (fluxo contínuo): mediana 30 min, P90 47 min por evento; 4,5 h no período<br><b>dano:</b> não registrado no apontamento<br><b>reparo:</b> reparo mediano 30 min (duração da parada)</small></td><td><small>β = 0,65 (IC90 0,41–1,02); η = 536 h (3,2 sem.)<br>8,7 falhas/ano · MTBF 690 h (4,1 sem.) · parada típica 0,50 h</small></td></tr><tr><td><b>M04</b></td><td><small><b>evidência:</b> parada da máquina percebida pela operação; sintoma registrado 'Ruptura'<br><b>SSMA:</b> classe O (nenhuma palavra de risco no texto da parada); classificação por regra; confirmar com APR/HAZOP<br><b>produção:</b> Linha E para (fluxo contínuo): mediana 51 min, P90 119 min por evento; 3,6 h no período<br><b>dano:</b> não registrado no apontamento<br><b>reparo:</b> reparo mediano 51 min (duração da parada)</small></td><td><small>β não estimado (menos de 6 paradas)<br>3,2 falhas/ano · MTBF 1.840 h (11,0 sem.) · parada típica 0,85 h</small></td></tr><tr><td><b>M05</b></td><td><small><b>evidência:</b> parada da máquina percebida pela operação; sintoma registrado 'Ruptura'<br><b>SSMA:</b> classe O (nenhuma palavra de risco no texto da parada); classificação por regra; confirmar com APR/HAZOP<br><b>produção:</b> Linha E para (fluxo contínuo): mediana 67 min, P90 73 min por evento; 2,9 h no período<br><b>dano:</b> não registrado no apontamento<br><b>reparo:</b> reparo mediano 67 min (duração da parada)</small></td><td><small>β não estimado (menos de 6 paradas)<br>3,2 falhas/ano · MTBF 1.840 h (11,0 sem.) · parada típica 1,12 h</small></td></tr><tr><td><b>M06</b></td><td><small><b>evidência:</b> parada da máquina percebida pela operação; sintoma registrado 'Folga excessiva'<br><b>SSMA:</b> classe O (nenhuma palavra de risco no texto da parada); classificação por regra; confirmar com APR/HAZOP<br><b>produção:</b> Linha E para (fluxo contínuo): mediana 28 min, P90 92 min por evento; 2,7 h no período<br><b>dano:</b> não registrado no apontamento<br><b>reparo:</b> reparo mediano 28 min (duração da parada)</small></td><td><small>β não estimado (menos de 6 paradas)<br>3,2 falhas/ano · MTBF 1.840 h (11,0 sem.) · parada típica 0,47 h</small></td></tr><tr><td><b>M07</b></td><td><small><b>evidência:</b> parada da máquina percebida pela operação; sintoma registrado 'Travamento'<br><b>SSMA:</b> classe O (nenhuma palavra de risco no texto da parada); classificação por regra; confirmar com APR/HAZOP<br><b>produção:</b> Linha E para (fluxo contínuo): mediana 25 min, P90 48 min por evento; 2,6 h no período<br><b>dano:</b> não registrado no apontamento<br><b>reparo:</b> reparo mediano 25 min (duração da parada)</small></td><td><small>β não estimado (menos de 6 paradas)<br>5,4 falhas/ano · MTBF 1.104 h (6,6 sem.) · parada típica 0,42 h</small></td></tr><tr><td><b>M08</b></td><td><small><b>evidência:</b> parada da máquina percebida pela operação; sintoma registrado 'Desgaste'<br><b>SSMA:</b> classe O (nenhuma palavra de risco no texto da parada); classificação por regra; confirmar com APR/HAZOP<br><b>produção:</b> Linha E para (fluxo contínuo): mediana 14 min, P90 21 min por evento; 1,2 h no período<br><b>dano:</b> não registrado no apontamento<br><b>reparo:</b> reparo mediano 14 min (duração da parada)</small></td><td><small>β não estimado (menos de 6 paradas)<br>5,4 falhas/ano · MTBF 1.104 h (6,6 sem.) · parada típica 0,23 h</small></td></tr></table></div><p class="mono">β &lt; 1 com IC abaixo de 1 = as falhas se concentram logo após o reparo (reincidência): troca por tempo não ajuda.</p></section><section class="passo" id="p5"><h2>Passo 5: Consequências</h2><p class="perg">De que modo cada falha importa? <span class="req ok" title="Consequências de todo modo de falha categorizadas formalmente (fonte: texto)">SAE JA1011:1999 §5.5.1, p.7</span></p><div class="dupla"><div class="ia"><b>O que o agente fez · Motor 5 (decisão)</b>percorre evidente → SSMA → operacional/econômico com a evidência de cada resposta. </div><div class="hum"><b>O que continua humano</b>Classificar SSMA com APR/HAZOP e decidir o risco tolerável; o agente só usa o que estiver registrado.</div></div><div class="scroll"><table data-lista="Lista"><tr><th>Modo</th><th>Consequência</th><th>Custo por evento</th><th>Operar até falhar</th><th>Respostas com evidência</th></tr><tr><td><b>M01</b></td><td>Operacional</td><td>R$ 7.818</td><td>R$ 381.149/ano</td><td><small><b>A perda de função é evidente à operação em circunstâncias normais?</b> Sim <small>(parada da máquina percebida pela operação; sintoma registrado 'Ruptura' | detecção ISO dominante: parada)</small><br><b>Há risco intolerável de ferir/matar ou violar norma ambiental?</b> Não <small>(classificação por regra; confirmar com APR/HAZOP)</small><br><b>Qual a consequência operacional?</b> parada típica 0,47 h; R$ 7.818 por evento <small>(45 paradas; mediana 0,47 h)</small></small></td></tr><tr><td><b>M02</b></td><td>Segurança</td><td>R$ 30.442</td><td>R$ 131.914/ano</td><td><small><b>A perda de função é evidente à operação em circunstâncias normais?</b> Sim <small>(parada da máquina percebida pela operação; sintoma registrado 'Desgaste' | detecção ISO dominante: parada)</small><br><b>Há risco intolerável de ferir/matar ou violar norma ambiental?</b> A confirmar <small>(carga suspensa sem retenção; classificação por regra; confirmar com APR/HAZOP)</small><br><b>Qual a consequência operacional?</b> parada típica 1,10 h; R$ 30.442 por evento <small>(4 paradas; mediana 1,10 h)</small></small></td></tr><tr><td><b>M03</b></td><td>Operacional</td><td>R$ 7.112</td><td>R$ 61.638/ano</td><td><small><b>A perda de função é evidente à operação em circunstâncias normais?</b> Sim <small>(parada da máquina percebida pela operação; sintoma registrado 'Desgaste' | detecção ISO dominante: parada)</small><br><b>Há risco intolerável de ferir/matar ou violar norma ambiental?</b> Não <small>(classificação por regra; confirmar com APR/HAZOP)</small><br><b>Qual a consequência operacional?</b> parada típica 0,50 h; R$ 7.112 por evento <small>(8 paradas; mediana 0,50 h)</small></small></td></tr><tr><td><b>M04</b></td><td>Operacional</td><td>R$ 14.479</td><td>R$ 47.056/ano</td><td><small><b>A perda de função é evidente à operação em circunstâncias normais?</b> Sim <small>(parada da máquina percebida pela operação; sintoma registrado 'Ruptura' | detecção ISO dominante: parada)</small><br><b>Há risco intolerável de ferir/matar ou violar norma ambiental?</b> Não <small>(classificação por regra; confirmar com APR/HAZOP)</small><br><b>Qual a consequência operacional?</b> parada típica 0,85 h; R$ 14.479 por evento <small>(3 paradas; mediana 0,85 h)</small></small></td></tr><tr><td><b>M05</b></td><td>Operacional</td><td>R$ 11.988</td><td>R$ 38.960/ano</td><td><small><b>A perda de função é evidente à operação em circunstâncias normais?</b> Sim <small>(parada da máquina percebida pela operação; sintoma registrado 'Ruptura' | detecção ISO dominante: parada)</small><br><b>Há risco intolerável de ferir/matar ou violar norma ambiental?</b> Não <small>(classificação por regra; confirmar com APR/HAZOP)</small><br><b>Qual a consequência operacional?</b> parada típica 1,12 h; R$ 11.988 por evento <small>(3 paradas; mediana 1,12 h)</small></small></td></tr><tr><td><b>M06</b></td><td>Operacional</td><td>R$ 11.070</td><td>R$ 35.978/ano</td><td><small><b>A perda de função é evidente à operação em circunstâncias normais?</b> Sim <small>(parada da máquina percebida pela operação; sintoma registrado 'Folga excessiva' | detecção ISO dominante: parada)</small><br><b>Há risco intolerável de ferir/matar ou violar norma ambiental?</b> Não <small>(classificação por regra; confirmar com APR/HAZOP)</small><br><b>Qual a consequência operacional?</b> parada típica 0,47 h; R$ 11.070 por evento <small>(3 paradas; mediana 0,47 h)</small></small></td></tr><tr><td><b>M07</b></td><td>Operacional</td><td>R$ 6.665</td><td>R$ 36.100/ano</td><td><small><b>A perda de função é evidente à operação em circunstâncias normais?</b> Sim <small>(parada da máquina percebida pela operação; sintoma registrado 'Travamento' | detecção ISO dominante: parada)</small><br><b>Há risco intolerável de ferir/matar ou violar norma ambiental?</b> Não <small>(classificação por regra; confirmar com APR/HAZOP)</small><br><b>Qual a consequência operacional?</b> parada típica 0,42 h; R$ 6.665 por evento <small>(5 paradas; mediana 0,42 h)</small></small></td></tr><tr><td><b>M08</b></td><td>Operacional</td><td>R$ 3.400</td><td>R$ 18.417/ano</td><td><small><b>A perda de função é evidente à operação em circunstâncias normais?</b> Sim <small>(parada da máquina percebida pela operação; sintoma registrado 'Desgaste' | detecção ISO dominante: parada)</small><br><b>Há risco intolerável de ferir/matar ou violar norma ambiental?</b> Não <small>(classificação por regra; confirmar com APR/HAZOP)</small><br><b>Qual a consequência operacional?</b> parada típica 0,23 h; R$ 3.400 por evento <small>(5 paradas; mediana 0,23 h)</small></small></td></tr></table></div><p class="mono">Custos: hora parada e reparo são premissas do estudo, a aprovar pelo proprietário.</p></section><section class="passo" id="p6"><h2>Passo 6: Tarefas e intervalos</h2><p class="perg">O que pode ser feito para prever ou prevenir cada falha? <span class="req ok" title="Considerar que a probabilidade condicional pode mudar com a idade; tarefas tecnicamente viáveis e que valem a pena; entre as válidas, a mais custo-efetiva; selecionar como se nada fosse feito hoje (fonte: texto)">SAE JA1011:1999 §5.6.1-5.6.4, p.7</span></p><div class="dupla"><div class="ia"><b>O que o agente fez · Motores 2, 3, 4 e gêmeo digital</b>testa sob condição, restauração e descarte com as fórmulas aprovadas e simula a política contra operar até falhar. </div><div class="hum"><b>O que continua humano</b>Aprovar fórmulas e custos, medir o P-F dos sinais candidatos e aceitar ou ajustar os intervalos.</div></div><div class="scroll"><table data-lista="Lista"><tr><th>Modo</th><th>Política</th><th>Intervalo</th><th>Opções avaliadas</th><th>Sinal candidato para medir P-F</th><th>Respostas com evidência</th></tr><tr><td><b>M01</b></td><td><span class="pol">SC</span> Tarefa sob condição (preditiva/inspeção)</td><td>24 h</td><td><small>SC: 24 h · R$ 80.523/ano</small></td><td><small>trinca ou perda de tensão<br>Inspeção de trinca e tensão</small></td><td><small><b>Tarefa sob condição é tecnicamente aplicável?</b> Sim: sinal 'trinca ou perda de tensão', P-F provável 160 h, menor provável 51 h, intervalo 24 h <small>(P-F ESTIMADO por modelo, não medido: P10 51 h, P50 160 h, P90 528 h; PF-DET diária (95,7%))</small><br><b>Vale a pena?</b> Sim: R$ 80.523/ano x R$ 381.149/ano operando até falhar <small>(custos das premissas)</small><br><b>Existe idade definida para restauração/descarte?</b> Não: mortalidade infantil (β=0,77) <small>(Weibull MLE com censura)</small></small></td></tr><tr><td><b>M02</b></td><td><span class="pol">SC</span> Tarefa sob condição (preditiva/inspeção)</td><td>24 h</td><td><small>SC: 24 h · R$ 37.729/ano</small></td><td><small>desgaste medido fora do limite<br>Medição de desgaste com instrumento</small></td><td><small><b>Tarefa sob condição é tecnicamente aplicável?</b> Sim: sinal 'desgaste medido fora do limite', P-F provável 581 h, menor provável 182 h, intervalo 24 h <small>(P-F ESTIMADO por modelo, não medido: P10 182 h, P50 581 h, P90 1.636 h; PF-DET diária (99,9%))</small><br><b>Vale a pena?</b> Sim: R$ 37.729/ano x R$ 131.914/ano operando até falhar <small>(custos das premissas)</small><br><b>Existe idade definida para restauração/descarte?</b> Desconhecido: poucos dados <small>(4 paradas)</small></small></td></tr><tr><td><b>M03</b></td><td><span class="pol">SC</span> Tarefa sob condição (preditiva/inspeção)</td><td>72 h</td><td><small>SC: 72 h · R$ 17.759/ano</small></td><td><small>desgaste medido fora do limite<br>Medição de desgaste com instrumento</small></td><td><small><b>Tarefa sob condição é tecnicamente aplicável?</b> Sim: sinal 'desgaste medido fora do limite', P-F provável 488 h, menor provável 167 h, intervalo 72 h <small>(P-F ESTIMADO por modelo, não medido: P10 167 h, P50 488 h, P90 923 h; PF-DET a cada 3 dias (98,8%))</small><br><b>Vale a pena?</b> Sim: R$ 17.759/ano x R$ 61.638/ano operando até falhar <small>(custos das premissas)</small><br><b>Existe idade definida para restauração/descarte?</b> Não: mortalidade infantil (β=0,65) <small>(Weibull MLE com censura)</small></small></td></tr><tr><td><b>M04</b></td><td><span class="pol">OAF</span> Operar até falhar (corretiva planejada)</td><td>-</td><td><small>SC: 24 h · R$ 37.389/ano</small></td><td><small>trinca ou perda de tensão<br>Inspeção de trinca e tensão</small></td><td><small><b>Tarefa sob condição é tecnicamente aplicável?</b> Sim: sinal 'trinca ou perda de tensão', P-F provável 365 h, menor provável 106 h, intervalo 24 h <small>(P-F ESTIMADO por modelo, não medido: P10 106 h, P50 365 h, P90 916 h; PF-DET diária (99,0%))</small><br><b>Vale a pena?</b> Sim: R$ 37.389/ano x R$ 47.056/ano operando até falhar <small>(custos das premissas)</small><br><b>Existe idade definida para restauração/descarte?</b> Desconhecido: poucos dados <small>(3 paradas)</small></small></td></tr><tr><td><b>M05</b></td><td><span class="pol">OAF</span> Operar até falhar (corretiva planejada)</td><td>-</td><td><small>SC: 24 h · R$ 37.250/ano</small></td><td><small>trinca ou perda de tensão<br>Inspeção de trinca e tensão</small></td><td><small><b>Tarefa sob condição é tecnicamente aplicável?</b> Sim: sinal 'trinca ou perda de tensão', P-F provável 443 h, menor provável 117 h, intervalo 24 h <small>(P-F ESTIMADO por modelo, não medido: P10 117 h, P50 443 h, P90 1.540 h; PF-DET diária (99,1%))</small><br><b>Vale a pena?</b> Sim: R$ 37.250/ano x R$ 38.960/ano operando até falhar <small>(custos das premissas)</small><br><b>Existe idade definida para restauração/descarte?</b> Desconhecido: poucos dados <small>(3 paradas)</small></small></td></tr><tr><td><b>M06</b></td><td><span class="pol">OAF</span> Operar até falhar (corretiva planejada)</td><td>-</td><td><small>SC: 72 h · R$ 14.127/ano</small></td><td><small>folga acima do limite<br>Medição de folga com calibre</small></td><td><small><b>Tarefa sob condição é tecnicamente aplicável?</b> Sim: sinal 'folga acima do limite', P-F provável 486 h, menor provável 166 h, intervalo 72 h <small>(P-F ESTIMADO por modelo, não medido: P10 166 h, P50 486 h, P90 1.430 h; PF-DET a cada 3 dias (98,7%))</small><br><b>Vale a pena?</b> Sim: R$ 14.127/ano x R$ 35.978/ano operando até falhar <small>(custos das premissas)</small><br><b>Existe idade definida para restauração/descarte?</b> Desconhecido: poucos dados <small>(3 paradas)</small></small></td></tr><tr><td><b>M07</b></td><td><span class="pol">SC</span> Tarefa sob condição (preditiva/inspeção)</td><td>72 h</td><td><small>SC: 72 h · R$ 16.049/ano</small></td><td><small>ruído ou movimento pesado<br>Ruído, temperatura ao toque e lubrificação</small></td><td><small><b>Tarefa sob condição é tecnicamente aplicável?</b> Sim: sinal 'ruído ou movimento pesado', P-F provável 500 h, menor provável 125 h, intervalo 72 h <small>(P-F ESTIMADO por modelo, não medido: P10 125 h, P50 500 h, P90 1.345 h; PF-DET a cada 3 dias (96,9%))</small><br><b>Vale a pena?</b> Sim: R$ 16.049/ano x R$ 36.100/ano operando até falhar <small>(custos das premissas)</small><br><b>Existe idade definida para restauração/descarte?</b> Desconhecido: poucos dados <small>(5 paradas)</small></small></td></tr><tr><td><b>M08</b></td><td><span class="pol">SC</span> Tarefa sob condição (preditiva/inspeção)</td><td>72 h</td><td><small>SC: 72 h · R$ 15.203/ano</small></td><td><small>desgaste medido fora do limite<br>Medição de desgaste com instrumento</small></td><td><small><b>Tarefa sob condição é tecnicamente aplicável?</b> Sim: sinal 'desgaste medido fora do limite', P-F provável 555 h, menor provável 166 h, intervalo 72 h <small>(P-F ESTIMADO por modelo, não medido: P10 166 h, P50 555 h, P90 1.662 h; PF-DET a cada 3 dias (98,9%))</small><br><b>Vale a pena?</b> Sim: R$ 15.203/ano x R$ 18.417/ano operando até falhar <small>(custos das premissas)</small><br><b>Existe idade definida para restauração/descarte?</b> Desconhecido: poucos dados <small>(5 paradas)</small></small></td></tr></table></div></section><section class="passo" id="p7"><h2>Passo 7: Ações padrão</h2><p class="perg">O que fazer se não houver tarefa proativa adequada? <span class="req ok" title="Operar até falhar: só se o modo (ou a falha múltipla associada) não tiver consequência SSMA (fonte: texto)">SAE JA1011:1999 §5.8.2.1-5.8.2.2, p.9</span></p><div class="dupla"><div class="ia"><b>O que o agente fez · Motor 5 (decisão)</b>propõe a ação padrão (operar até falhar, mudança única, busca de falha) e monta os pacotes; nada vai ao CMMS sem assinatura. </div><div class="hum"><b>O que continua humano</b>Assinar operar até falhar e executar as mudanças únicas (padrão, treinamento, projeto).</div></div><div class="scroll"><table data-lista="Lista"><tr><th>Modo</th><th>Ação</th><th>Por quê</th><th>Portão da análise de perdas</th><th>Pendências (default)</th></tr><tr><td><b>M01</b></td><td><span class="pol">SC</span> Tarefa sob condição (preditiva/inspeção)</td><td><small><b>Existe tarefa proativa aplicável?</b> Sim: tarefa do passo 6 <small>(intervalo provisório até medir o P-F)</small></small></td><td>-</td><td><small>SSMA a confirmar (APR/HAZOP); medir P-F: trinca ou perda de tensão; custo da hora parada e do reparo a aprovar</small></td></tr><tr><td><b>M02</b></td><td><span class="pol">SC</span> Tarefa sob condição (preditiva/inspeção)</td><td><small><b>Existe tarefa proativa aplicável?</b> Sim: tarefa do passo 6 <small>(intervalo provisório até medir o P-F)</small></small></td><td>-</td><td><small>SSMA a confirmar (APR/HAZOP); medir P-F: desgaste medido fora do limite; custo da hora parada e do reparo a aprovar</small></td></tr><tr><td><b>M03</b></td><td><span class="pol">SC</span> Tarefa sob condição (preditiva/inspeção)</td><td><small><b>Existe tarefa proativa aplicável?</b> Sim: tarefa do passo 6 <small>(intervalo provisório até medir o P-F)</small></small></td><td>-</td><td><small>SSMA a confirmar (APR/HAZOP); medir P-F: desgaste medido fora do limite; custo da hora parada e do reparo a aprovar</small></td></tr><tr><td><b>M04</b></td><td><span class="pol">OAF</span> Operar até falhar (corretiva planejada)</td><td><small><b>Operar até falhar é aceitável?</b> Sim: sem consequência SSMA; decisão documentada, não omissão <small>(3 paradas no período)</small></small></td><td>-</td><td><small>SSMA a confirmar (APR/HAZOP); medir P-F: trinca ou perda de tensão; custo da hora parada e do reparo a aprovar</small></td></tr><tr><td><b>M05</b></td><td><span class="pol">OAF</span> Operar até falhar (corretiva planejada)</td><td><small><b>Operar até falhar é aceitável?</b> Sim: sem consequência SSMA; decisão documentada, não omissão <small>(3 paradas no período)</small></small></td><td>-</td><td><small>SSMA a confirmar (APR/HAZOP); medir P-F: trinca ou perda de tensão; custo da hora parada e do reparo a aprovar</small></td></tr><tr><td><b>M06</b></td><td><span class="pol">OAF</span> Operar até falhar (corretiva planejada)</td><td><small><b>Operar até falhar é aceitável?</b> Sim: sem consequência SSMA; decisão documentada, não omissão <small>(3 paradas no período)</small></small></td><td>restaurar a condição básica antes (deterioração forçada)</td><td><small>SSMA a confirmar (APR/HAZOP); medir P-F: folga acima do limite; custo da hora parada e do reparo a aprovar</small></td></tr><tr><td><b>M07</b></td><td><span class="pol">SC</span> Tarefa sob condição (preditiva/inspeção)</td><td><small><b>Existe tarefa proativa aplicável?</b> Sim: tarefa do passo 6 <small>(intervalo provisório até medir o P-F)</small></small></td><td>-</td><td><small>SSMA a confirmar (APR/HAZOP); medir P-F: ruído ou movimento pesado; custo da hora parada e do reparo a aprovar</small></td></tr><tr><td><b>M08</b></td><td><span class="pol">SC</span> Tarefa sob condição (preditiva/inspeção)</td><td><small><b>Existe tarefa proativa aplicável?</b> Sim: tarefa do passo 6 <small>(intervalo provisório até medir o P-F)</small></small></td><td>-</td><td><small>SSMA a confirmar (APR/HAZOP); medir P-F: desgaste medido fora do limite; custo da hora parada e do reparo a aprovar</small></td></tr></table></div><h3>Pacotes de trabalho propostos para o CMMS</h3><table data-lista="Lista"><tr><th>Pacote</th><th>Tipo</th><th>Frequência</th><th>Especialidade</th><th>Tarefas</th></tr><tr><td>PT-01</td><td>Inspeção/preditiva (rota)</td><td>a cada 3 dias</td><td>mecânica</td><td>M03: Medição de desgaste com instrumento<br>M07: Ruído, temperatura ao toque e lubrificação<br>M08: Medição de desgaste com instrumento</td></tr><tr><td>PT-02</td><td>Inspeção/preditiva (rota)</td><td>diária</td><td>mecânica</td><td>M01: Inspeção de trinca e tensão<br>M02: Medição de desgaste com instrumento</td></tr><tr><td>PT-03</td><td>Sem plano: estoque + procedimento de reparo</td><td>na falha</td><td>-</td><td>M04: kit e instrução de reparo de contator principal<br>M05: kit e instrução de reparo de rolete acionado<br>M06: kit e instrução de reparo de rolete de camada</td></tr></table></section><section class="passo" id="ass"><h2>Assinatura do grupo e auditoria JA1011: 68%</h2><p class="perg">Nada é gravado no CMMS sem a assinatura do facilitador e do grupo. As não conformidades mostram o que falta para fechar a análise.</p><table data-lista="Lista"><tr><th>Critério</th><th>Resultado</th><th>Detalhe</th></tr><tr><td><span class="req ok" title="Contexto operacional do ativo definido (fonte: texto)">SAE JA1011:1999 §5.1.1, p.6</span></td><td class="nao">não conforme</td><td>faltam: padrao_qualidade, ambiente, sobressalentes</td></tr><tr><td><span class="req ok" title="Todas as funções identificadas: primárias e secundárias, inclusive as de dispositivos de proteção (fonte: texto)">SAE JA1011:1999 §5.1.2, p.6</span></td><td class="sim">conforme</td><td>tipos de função: primaria, secundaria, protecao</td></tr><tr><td><span class="req ok" title="Enunciado de função = verbo + objeto + padrão de desempenho, quantificado sempre que possível (fonte: texto)">SAE JA1011:1999 §5.1.3, p.6</span></td><td class="nao">não conforme</td><td>sem valor numérico: F7</td></tr><tr><td><span class="req ok" title="Todos os estados de falha associados a cada função identificados (fonte: texto)">SAE JA1011:1999 §5.2, p.6</span></td><td class="sim">conforme</td><td>≥2 estados de falha por função</td></tr><tr><td><span class="req ok" title="Todos os modos de falha razoavelmente prováveis de causar cada falha funcional (fonte: texto)">SAE JA1011:1999 §5.3.1, p.6</span></td><td class="nao">não conforme</td><td>sem modo: F3.A, F4.A, F9.A</td></tr><tr><td><span class="req ok" title="Método para decidir o que é 'razoavelmente provável' aceitável ao proprietário/usuário (fonte: texto)">SAE JA1011:1999 §5.3.2, p.6</span></td><td class="sim">conforme</td><td>ocorreu no período analisado (apontamento de paradas) OU é crível com consequência alta (consenso do grupo)</td></tr><tr><td><span class="req ok" title="Inclui modos já ocorridos, os hoje prevenidos pelo plano e os ainda não ocorridos mas reais no contexto (fonte: texto)">SAE JA1011:1999 §5.3.4, p.6</span></td><td class="sim">conforme</td><td>origens presentes: crivel, historico, plano_vigente</td></tr><tr><td><span class="req ok" title="Inclui deterioração, defeito de projeto e erro humano (de operador ou mantenedor), salvo se tratado por outro processo (fonte: texto)">SAE JA1011:1999 §5.3.5, p.6</span></td><td class="sim">conforme</td><td>erro humano/projeto considerado</td></tr><tr><td><span class="req tra" title="Modo de falha descrito ao menos com substantivo + verbo; evitar verbos vagos ('falhar', 'quebrar', 'mau funcionamento') (fonte: traducao)">SAE JA1012 (trad. PT 2013) §8.1, p.17-18</span></td><td class="nao">não conforme</td><td>verbo vago sem causa: M07</td></tr><tr><td><span class="req ok" title="Efeito = o que acontece sem tarefa específica; inclui evidência, ameaça SSMA, efeito na produção, dano físico e ação para restaurar (fonte: texto)">SAE JA1011:1999 §5.4.1-5.4.2, p.7</span></td><td class="sim">conforme</td><td>efeitos com 5 elementos</td></tr><tr><td><span class="req ok" title="Consequências de todo modo de falha categorizadas formalmente (fonte: texto)">SAE JA1011:1999 §5.5.1, p.7</span></td><td class="sim">conforme</td><td>todas categorizadas (oculta/evidente, SSMA/econ.)</td></tr><tr><td><span class="req ok" title="Considerar que a probabilidade condicional pode mudar com a idade; tarefas tecnicamente viáveis e que valem a pena; entre as válidas, a mais custo-efetiva; selecionar como se nada fosse feito hoje (fonte: texto)">SAE JA1011:1999 §5.6.1-5.6.4, p.7</span></td><td class="sim">conforme</td><td>todas aplicáveis e que valem a pena</td></tr><tr><td><span class="req ok" title="Intervalo da tarefa menor que o menor intervalo P-F provável (fonte: texto)">SAE JA1011:1999 §5.7.2.3, p.8</span></td><td class="sim">conforme</td><td>intervalos sob condição &lt; menor P-F provável</td></tr><tr><td><span class="req ok" title="Busca de falha (só ocultas): intervalo reduz a falha múltipla a nível tolerável; testa todos os componentes do modo; considera a chance de o próprio teste deixar a função falhada; fisicamente possível (fonte: texto)">SAE JA1011:1999 §5.7.5.1-5.7.5.4, p.9</span></td><td class="sim">conforme</td><td>busca de falha só em modos ocultos</td></tr><tr><td><span class="req ok" title="Primeiro extrair o desempenho do sistema como está; sem tarefa, mudança única: obrigatória se SSMA (oculta ou evidente), se custo-efetiva na opinião do proprietário nos demais casos (fonte: texto)">SAE JA1011:1999 §5.8.1.1-5.8.1.2, p.9</span></td><td class="sim">conforme</td><td>SSMA sem tarefa sempre com mudança única obrigatória</td></tr><tr><td><span class="req ok" title="Operar até falhar: só se o modo (ou a falha múltipla associada) não tiver consequência SSMA (fonte: texto)">SAE JA1011:1999 §5.8.2.1-5.8.2.2, p.9</span></td><td class="sim">conforme</td><td>nenhum operar-até-falhar com SSMA</td></tr><tr><td><span class="req ok" title="Fórmulas matemáticas/estatísticas logicamente robustas, disponíveis e aprovadas pelo proprietário/usuário (fonte: texto)">SAE JA1011:1999 §5.10.1, p.10</span></td><td class="nao">não conforme</td><td>NÃO aprovadas: PF-DET</td></tr><tr><td><span class="req ok" title="Programa vivo: revisão periódica das informações e das decisões, garantindo as 7 perguntas e os critérios 5.1-5.8 (fonte: texto)">SAE JA1011:1999 §5.9.1-5.9.2, p.9-10</span></td><td class="sim">conforme</td><td>7 gatilhos; revisão a cada 12 meses</td></tr><tr><td><span class="req ok" title="Informação e decisões documentadas de forma totalmente disponível e aceitável ao proprietário/usuário (fonte: texto)">SAE JA1011:1999 §5, p.5</span></td><td class="nao">não conforme</td><td>trilha íntegra; 8 decisões aguardando assinatura do grupo</td></tr><tr><td><span class="req tra" title="Duas abordagens (rigorosa e diagrama); decisões tomadas por 'default' na ausência de dados podem errar, sobretudo nas consequências (fonte: traducao)">SAE JA1012 (trad. PT 2013) §15.1, p.53</span></td><td class="">informativo, fora do índice</td><td>6 decisões com premissa 'default' marcada para revisão</td></tr></table><details><summary>Trilha de auditoria encadeada (17 registros)</summary><table data-lista="Lista"><tr><th>#</th><th>Agente</th><th>Etapa</th><th>Status</th><th>Hash</th></tr><tr><td>1</td><td>iniciacao</td><td>diretrizes e envelope</td><td>aprovado</td><td class="mono">000000→526a0b</td></tr><tr><td>2</td><td>agente-funcoes</td><td>P1 contexto e funções</td><td>proposto</td><td class="mono">526a0b→8e4a90</td></tr><tr><td>3</td><td>agente-falhas</td><td>P2 falhas funcionais</td><td>proposto</td><td class="mono">8e4a90→239056</td></tr><tr><td>4</td><td>agente-modos</td><td>P3 modos de falha</td><td>proposto</td><td class="mono">239056→a85058</td></tr><tr><td>5</td><td>agente-efeitos</td><td>P4 efeitos e dados de vida</td><td>proposto</td><td class="mono">a85058→4aa2e1</td></tr><tr><td>6</td><td>agente-decisao</td><td>P5-P7 M01</td><td>aguardando-grupo</td><td class="mono">4aa2e1→3668c5</td></tr><tr><td>7</td><td>agente-decisao</td><td>P5-P7 M02</td><td>aguardando-grupo</td><td class="mono">3668c5→35f8f1</td></tr><tr><td>8</td><td>agente-decisao</td><td>P5-P7 M03</td><td>aguardando-grupo</td><td class="mono">35f8f1→6efe61</td></tr><tr><td>9</td><td>agente-decisao</td><td>P5-P7 M04</td><td>aguardando-grupo</td><td class="mono">6efe61→348c22</td></tr><tr><td>10</td><td>agente-decisao</td><td>P5-P7 M05</td><td>aguardando-grupo</td><td class="mono">348c22→424e8a</td></tr><tr><td>11</td><td>agente-decisao</td><td>P5-P7 M06</td><td>aguardando-grupo</td><td class="mono">424e8a→6e99e9</td></tr><tr><td>12</td><td>agente-decisao</td><td>P5-P7 M07</td><td>aguardando-grupo</td><td class="mono">6e99e9→e9ca1d</td></tr><tr><td>13</td><td>agente-decisao</td><td>P5-P7 M08</td><td>aguardando-grupo</td><td class="mono">e9ca1d→009a82</td></tr><tr><td>14</td><td>agente-pacotes</td><td>pacotes de trabalho</td><td>aguardando-grupo</td><td class="mono">009a82→3cf939</td></tr><tr><td>15</td><td>auditor</td><td>auditoria JA1011</td><td>concluído</td><td class="mono">3cf939→ebfdca</td></tr><tr><td>16</td><td>gemeo</td><td>simulação das políticas</td><td>concluído</td><td class="mono">ebfdca→c58f5c</td></tr><tr><td>17</td><td>programa-vivo</td><td>eventos novos</td><td>proposto</td><td class="mono">c58f5c→5c7d43</td></tr></table></details></section><section class="passo" id="gemeo"><h2>Gêmeo digital: a política contra operar até falhar</h2><p class="perg">Monte Carlo de 400 histórias de 5 anos por modo, com as taxas fictícias da máquina. O gêmeo não decide: confere se a tarefa vale a pena e mostra a dispersão.</p><div class="scroll"><table data-lista="Lista"><tr><th>Modo</th><th>Política</th><th>Custo/ano com a política (P5–P95)</th><th>Operar até falhar (P5–P95)</th><th>Falhas/ano</th><th>Concorda?</th></tr><tr><td>M01</td><td>SC</td><td>R$ 80.296 (71.153–89.704)</td><td>R$ 383.018 (343.933–420.632)</td><td>2,06 × 48,99</td><td>Sim</td></tr><tr><td>M02</td><td>SC</td><td>R$ 37.788 (36.773–38.915)</td><td>R$ 129.484 (85.237–176.562)</td><td>0,00 × 4,25</td><td>Sim</td></tr><tr><td>M03</td><td>SC</td><td>R$ 17.842 (16.031–20.153)</td><td>R$ 61.772 (48.362–76.882)</td><td>0,10 × 8,69</td><td>Sim</td></tr><tr><td>M04</td><td>OAF</td><td>R$ 47.657 (28.958–69.499)</td><td>R$ 47.657 (28.958–69.499)</td><td>3,29 × 3,29</td><td>Não comparado: sem tarefa aplicável</td></tr><tr><td>M05</td><td>OAF</td><td>R$ 39.254 (23.976–57.541)</td><td>R$ 39.254 (23.976–57.541)</td><td>3,27 × 3,27</td><td>Não comparado: sem tarefa aplicável</td></tr><tr><td>M06</td><td>OAF</td><td>R$ 35.330 (22.140–50.922)</td><td>R$ 35.330 (22.140–50.922)</td><td>3,19 × 3,19</td><td>Não comparado: sem tarefa aplicável</td></tr><tr><td>M07</td><td>SC</td><td>R$ 16.157 (14.274–18.833)</td><td>R$ 36.399 (26.592–47.986)</td><td>0,18 × 5,46</td><td>Sim</td></tr><tr><td>M08</td><td>SC</td><td>R$ 15.155 (14.022–16.418)</td><td>R$ 18.703 (12.920–24.480)</td><td>0,05 × 5,50</td><td>Sim</td></tr></table></div></section><section class="passo" id="vivo"><h2>Programa vivo: as últimas 4 semanas contra a análise</h2><p class="perg">A análise usa o histórico até 4 semanas atrás; as paradas das últimas 4 semanas entram como eventos novos. 11 gatilhos; 1 modo volta ao grupo e 7 ficam como estão.</p><div class="scroll"><table data-lista="Lista"><tr><th>Gatilho</th><th>Modos</th><th>Evento</th><th>Detalhe</th></tr><tr><td>R1 OS sem modo correspondente (possível modo novo) - JA1012 §16 c</td><td>modo novo?</td><td>EV-E-3104</td><td>'Magazine de paletes: Garfo do magazine · Travamento' → ISO STP sem modo na análise</td></tr><tr><td>R1 OS sem modo correspondente (possível modo novo) - JA1012 §16 c</td><td>modo novo?</td><td>EV-E-3193</td><td>'Não informado: Não informado' → ISO UNK sem modo na análise</td></tr><tr><td>R1 OS sem modo correspondente (possível modo novo) - JA1012 §16 c</td><td>modo novo?</td><td>EV-E-3199</td><td>'Não informado: Não informado' → ISO UNK sem modo na análise</td></tr><tr><td>R1 OS sem modo correspondente (possível modo novo) - JA1012 §16 c</td><td>modo novo?</td><td>EV-E-3203</td><td>'Magazine de paletes: Sensor de palete · Enrosco de recipiente' → ISO PDE sem modo na análise</td></tr><tr><td>R1 OS sem modo correspondente (possível modo novo) - JA1012 §16 c</td><td>modo novo?</td><td>EV-E-3222</td><td>'Transporte de paletes: Corrente de rolos · Desalinhamento' → ISO UNK sem modo na análise</td></tr><tr><td>R1 OS sem modo correspondente (possível modo novo) - JA1012 §16 c</td><td>modo novo?</td><td>EV-E-3225</td><td>'Transporte de paletes: Corrente de rolos · Desalinhamento' → ISO UNK sem modo na análise</td></tr><tr><td>R1 OS sem modo correspondente (possível modo novo) - JA1012 §16 c</td><td>modo novo?</td><td>EV-E-3239</td><td>'Não informado: Não informado' → ISO UNK sem modo na análise</td></tr><tr><td>R1 OS sem modo correspondente (possível modo novo) - JA1012 §16 c</td><td>modo novo?</td><td>EV-E-3244</td><td>'Não informado: Não informado' → ISO UNK sem modo na análise</td></tr><tr><td>R1 OS sem modo correspondente (possível modo novo) - JA1012 §16 c</td><td>modo novo?</td><td>EV-E-3265</td><td>'Não informado: Não informado' → ISO UNK sem modo na análise</td></tr><tr><td>R1 OS sem modo correspondente (possível modo novo) - JA1012 §16 c</td><td>modo novo?</td><td>EV-E-3309</td><td>'Não informado: Não informado' → ISO UNK sem modo na análise</td></tr><tr><td>R2 Taxa de falha acima da premissa (atualização bayesiana) - JA1012 §16 f/h</td><td>M02</td><td>EV-E-3108, EV-E-3109</td><td>MTBF atualizado 748 h &lt; premissa 1.380 h</td></tr></table></div><table data-lista="Lista"><tr><th>Modo</th><th>Antes</th><th>Depois (proposta ao grupo)</th></tr><tr><td>M02</td><td>SC · 24 h</td><td>SC · 24 h · revisar com o grupo</td></tr></table></section><section class="passo" id="lote"><h2>Escala: o motor de decisão sobre todo o FMEA das 6 linhas</h2><p>Modos com 6 ou mais paradas no FMEA das 6 linhas (Latas A, B e C; Vidro D; PET E e F), todas as máquinas. SSMA e custos não constam do apontamento e foram tratados como premissa: o objetivo é mostrar escala e lacunas.</p><div class="kpis"><div class="kpi"><b>68</b>modos processados</div><div class="kpi"><b>68</b>com β estimado</div><div class="kpi"><b>1</b>β &gt; 1,2 (idade definida)</div><div class="kpi"><b>34 h</b>tempo de grupo equivalente (30 min/modo)</div><div class="kpi"><b>6</b>linhas</div></div><table data-lista="Lista"><tr><th>Achado</th><th>Leitura</th></tr><tr><td>Padrão de falha</td><td>67 de 68 modos com β ≤ 1,2: troca/restauração por tempo NÃO é aplicável a eles (JA1011 §5.7.3). Plano preventivo por calendário nesses modos tende a não reduzir falhas (Nowlan &amp; Heap; IEC 60300-3-11 Anexo C).</td></tr><tr><td>Sem P-F registrado</td><td>Nenhum modo tem sinal de falha potencial e intervalo P-F documentados; por isso o motor não pode propor tarefa sob condição com base normativa e cai em operar até falhar/mudança única. A primeira ação do programa é medir P-F nos modos de maior perda.</td></tr><tr><td>SSMA não classificado</td><td>O FMEA não separa consequências de segurança/ambiente. Sem isso, a JA1011 §5.5 não é atendida; o agente marca como default e devolve ao grupo.</td></tr><tr><td>Mortalidade infantil</td><td>65 modos com β &lt; 0,95. Cuidado: em dados de parada agregados, β &lt; 1 também aparece por mistura de causas no mesmo modo e por reparo imperfeito; antes de concluir mortalidade infantil, separar por causa (ISO 14224) e checar reincidência pós-reparo. Em qualquer caso, preventiva por tempo não ajuda.</td></tr></table></section></main></div></div><script>/* RCM-IA v0.8 · recolher/expandir em todas as caixas, submenu no trilho, cascata clicável, alternância de painéis · listas com busca, filtros por coluna, ordenação e menu (CSV, colunas, limpar); abas; menu móvel */
+(function () {
+  "use strict";
+  const ICO = {
+    busca: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    menu: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+    csv: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>',
+    limpar: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    copiar: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>'
+  };
+  const txt = (el) => (el.dataset.v !== undefined ? el.dataset.v : el.textContent).trim();
+  const num = (s) => {
+    const t = s.replace(/[^\d,.\-−]/g, "").replace("−", "-");
+    if (!/\d/.test(t)) return NaN;
+    return parseFloat(t.includes(",") ? t.replace(/\./g, "").replace(",", ".") : t);
+  };
+
+  function lista(tab) {
+    const nome = tab.dataset.lista || "lista";
+    if (!tab.tHead && tab.rows.length) { const th = tab.createTHead(); th.append(tab.rows[0]); }
+    const head = tab.tHead ? tab.tHead.rows[0] : null;
+    const corpo = tab.tBodies[0];
+    if (!head || !corpo) return;
+    const ths = Array.from(head.cells);
+    const linhas = Array.from(corpo.rows);
+    const wrap = document.createElement("div");
+    wrap.className = "lista";
+    const barra = document.createElement("div");
+    barra.className = "barra-lista";
+    const cx = document.createElement("div");
+    cx.className = "tabela";
+    tab.parentNode.insertBefore(wrap, tab);
+    wrap.append(barra, cx);
+    cx.append(tab);
+
+    const busca = document.createElement("label");
+    busca.className = "busca";
+    busca.innerHTML = ICO.busca + '<input type="search" placeholder="Buscar nesta lista" aria-label="Buscar em ' + nome + '">';
+    barra.append(busca);
+    const filtros = [];
+    ths.forEach((th, i) => {
+      if (th.dataset.filtro === undefined) return;
+      const vals = Array.from(new Set(linhas.map((r) => r.cells[i] && txt(r.cells[i])))).filter(Boolean).sort((a, b) => a.localeCompare(b, "pt"));
+      if (vals.length < 2) return;
+      const s = document.createElement("select");
+      s.setAttribute("aria-label", "Filtrar por " + th.textContent.trim());
+      s.innerHTML = '<option value="">' + th.textContent.trim() + ": todos</option>" + vals.map((v) => '<option>' + v.replace(/</g, "&lt;") + "</option>").join("");
+      s.dataset.col = i;
+      if (th.dataset.filtro) s.value = th.dataset.filtro;
+      barra.append(s);
+      filtros.push(s);
+    });
+    const cont = document.createElement("span");
+    cont.className = "cont";
+    cont.setAttribute("aria-live", "polite");
+    barra.append(cont);
+    const menu = document.createElement("details");
+    menu.className = "menu-lista";
+    menu.innerHTML = "<summary>" + ICO.menu + "Menu da lista</summary><div class='painel'>" +
+      "<button type='button' data-a='csv'>" + ICO.csv + "Exportar CSV (linhas visíveis)</button>" +
+      "<button type='button' data-a='copiar'>" + ICO.copiar + "Copiar para planilha</button>" +
+      "<button type='button' data-a='limpar'>" + ICO.limpar + "Limpar busca e filtros</button><hr>" +
+      "<div style='font:600 12px Barlow;color:#55636a;padding:2px 10px'>Colunas visíveis</div><div class='cols'>" +
+      ths.map((th, i) => "<label><input type='checkbox' checked data-c='" + i + "'>" + th.textContent.trim() + "</label>").join("") + "</div></div>";
+    barra.append(menu);
+    const vazio = document.createElement("div");
+    vazio.className = "vazio";
+    vazio.textContent = "Nenhuma linha com esse filtro. Limpe a busca ou os filtros.";
+    vazio.hidden = true;
+    cx.append(vazio);
+
+    const inp = busca.querySelector("input");
+    function aplicar() {
+      const q = inp.value.trim().toLowerCase();
+      let n = 0;
+      linhas.forEach((r) => {
+        let ok = !q || r.textContent.toLowerCase().includes(q);
+        filtros.forEach((s) => { if (ok && s.value) ok = r.cells[+s.dataset.col] && txt(r.cells[+s.dataset.col]) === s.value; });
+        r.hidden = !ok;
+        if (ok) n++;
+      });
+      cont.textContent = n + " de " + linhas.length + " linhas";
+      vazio.hidden = n > 0;
+    }
+    inp.addEventListener("input", aplicar);
+    filtros.forEach((s) => s.addEventListener("change", aplicar));
+    ths.forEach((th, i) => {
+      if (th.dataset.semord !== undefined) return;
+      th.dataset.ord = "";
+      th.tabIndex = 0;
+      const ordenar = () => {
+        const asc = th.getAttribute("aria-sort") !== "ascending";
+        ths.forEach((t) => t.removeAttribute("aria-sort"));
+        th.setAttribute("aria-sort", asc ? "ascending" : "descending");
+        const numerico = linhas.filter((r) => r.cells[i] && !isNaN(num(txt(r.cells[i])))).length > linhas.length * 0.6;
+        linhas.sort((a, b) => {
+          const x = a.cells[i] ? txt(a.cells[i]) : "", y = b.cells[i] ? txt(b.cells[i]) : "";
+          const d = numerico ? (num(x) || 0) - (num(y) || 0) : x.localeCompare(y, "pt");
+          return asc ? d : -d;
+        });
+        linhas.forEach((r) => corpo.append(r));
+      };
+      th.addEventListener("click", ordenar);
+      th.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ordenar(); } });
+    });
+    const visiveis = () => linhas.filter((r) => !r.hidden);
+    const colsOn = () => ths.map((th, i) => i).filter((i) => !ths[i].hidden);
+    const linhaTxt = (r, sep) => colsOn().map((i) => '"' + (r.cells[i] ? txt(r.cells[i]) : "").replace(/"/g, '""') + '"').join(sep);
+    menu.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.a === "csv") {
+        const csv = [colsOn().map((i) => '"' + ths[i].textContent.trim() + '"').join(";")].concat(visiveis().map((r) => linhaTxt(r, ";"))).join("\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
+        a.download = nome.replace(/[^\w\-]+/g, "_") + ".csv";
+        a.click();
+      } else if (b.dataset.a === "copiar") {
+        const t = [colsOn().map((i) => ths[i].textContent.trim()).join("\t")].concat(visiveis().map((r) => colsOn().map((i) => r.cells[i] ? txt(r.cells[i]) : "").join("\t"))).join("\n");
+        navigator.clipboard && navigator.clipboard.writeText(t).then(() => { b.lastChild.textContent = "Copiado"; setTimeout(() => (b.lastChild.textContent = "Copiar para planilha"), 1500); });
+      } else if (b.dataset.a === "limpar") {
+        inp.value = ""; filtros.forEach((s) => (s.value = "")); aplicar();
+      }
+    });
+    menu.addEventListener("change", (e) => {
+      const c = e.target.dataset.c;
+      if (c === undefined) return;
+      const on = e.target.checked;
+      ths[c].hidden = !on;
+      linhas.forEach((r) => { if (r.cells[c]) r.cells[c].hidden = !on; });
+    });
+    document.addEventListener("click", (e) => { if (!menu.contains(e.target)) menu.open = false; });
+    aplicar();
+  }
+
+  function abas(grupo) {
+    const bts = Array.from(grupo.querySelectorAll("[role=tab]"));
+    const chave = "aba-" + (grupo.id || "x") + "-" + location.pathname.split("/").pop();
+    const ativar = (b, foco) => {
+      bts.forEach((x) => { const on = x === b; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+      if (foco) b.focus();
+      try { localStorage.setItem(chave, b.id); } catch (_) {}
+      window.dispatchEvent(new Event("resize"));
+    };
+    bts.forEach((b, i) => {
+      b.addEventListener("click", () => ativar(b));
+      b.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") ativar(bts[(i + 1) % bts.length], true);
+        if (e.key === "ArrowLeft") ativar(bts[(i - 1 + bts.length) % bts.length], true);
+      });
+    });
+    let ini = bts[0];
+    try { const s = localStorage.getItem(chave); if (s && document.getElementById(s)) ini = document.getElementById(s); } catch (_) {}
+    if (location.hash) { const alvo = document.querySelector(location.hash); const p = alvo && alvo.closest("[role=tabpanel]"); if (p) ini = bts.find((b) => b.getAttribute("aria-controls") === p.id) || ini; }
+    ativar(ini);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("[role=tablist]").forEach(abas);
+    document.querySelectorAll("table[data-lista]").forEach(lista);
+    const bt = document.querySelector(".menu-mob"), rail = document.querySelector(".rail");
+    if (bt && rail) {
+      bt.addEventListener("click", () => { const a = rail.classList.toggle("aberto"); bt.setAttribute("aria-expanded", a); });
+      rail.addEventListener("click", (e) => { if (e.target.closest("a")) rail.classList.remove("aberto"); });
+    }
+    document.querySelectorAll("select[data-mostra]").forEach((s) => {
+      const alvo = document.querySelectorAll(s.dataset.mostra);
+      const f = () => alvo.forEach((el) => (el.hidden = el.dataset.chave !== s.value));
+      s.addEventListener("change", f); f();
+    });
+    document.querySelectorAll("a[data-abre]").forEach((a) => a.addEventListener("click", (ev) => {
+      const s = document.getElementById("sel-fta");
+      if (!s) return;
+      ev.preventDefault(); s.value = a.dataset.abre; s.dispatchEvent(new Event("change"));
+      document.getElementById("fta-detalhe").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }));
+  });
+
+  /* ---------- recolher e expandir: toda caixa (.bloco, .secao e seções h2 das páginas envelopadas) */
+  const PG = location.pathname.split("/").pop() || "index.html";
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let nRec = 0;
+  function recolhivel(box, cab) {
+    if (box.dataset.rec) return;
+    box.dataset.rec = "1";
+    const i = nRec++;
+    let head = cab;
+    if (cab.parentElement && cab.parentElement.tagName === "HEADER" && cab.parentElement.parentElement === box) head = cab.parentElement;
+    if (head === cab) {
+      const w = document.createElement("div");
+      w.className = "cab-rec";
+      box.insertBefore(w, cab);
+      w.append(cab);
+      head = w;
+    } else head.classList.add("cab-rec");
+    const corpo = document.createElement("div");
+    corpo.className = "rec-corpo";
+    corpo.id = "rc-" + i;
+    let n = head.nextSibling;
+    while (n) { const nx = n.nextSibling; corpo.append(n); n = nx; }
+    box.append(corpo);
+    const bt = document.createElement("button");
+    bt.type = "button";
+    bt.className = "bt-rec";
+    bt.setAttribute("aria-controls", corpo.id);
+    const nome = cab.textContent.trim().slice(0, 80);
+    const chave = "rec:" + PG + ":" + nome;
+    const por = (aberto, salvar) => {
+      bt.setAttribute("aria-expanded", aberto);
+      bt.innerHTML = '<svg style="width:14px;height:14px;max-width:14px;border:0;background:none;flex:none" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>' +
+        (aberto ? "Recolher" : "Expandir") + '<span class="sr"> ' + nome.replace(/</g, "&lt;") + "</span>";
+      corpo.hidden = !aberto;
+      box.classList.toggle("recolhida", !aberto);
+      if (salvar) { try { localStorage.setItem(chave, aberto ? "1" : "0"); } catch (_) {} }
+      if (aberto) window.dispatchEvent(new Event("resize"));
+    };
+    bt.addEventListener("click", (ev) => { ev.stopPropagation(); por(bt.getAttribute("aria-expanded") !== "true", true); });
+    box._rec = por;
+    head.append(bt);
+    // layout inline: título por extenso à esquerda, botão pequeno à direita (resiste a CSS externo e a cache)
+    head.style.cssText += ";display:flex;flex-wrap:" + (head.tagName === "HEADER" ? "wrap" : "nowrap") + ";align-items:center;justify-content:space-between;gap:12px;cursor:pointer";
+    cab.style.cssText += ";flex:1 1 auto;min-width:0;margin-top:0;word-break:normal;overflow-wrap:normal";
+    bt.style.cssText += ";flex:0 0 auto;width:auto;max-width:max-content;white-space:nowrap;margin-left:auto";
+    head.addEventListener("click", (ev) => { if (ev.target.closest("a,button,input,select,label")) return; por(bt.getAttribute("aria-expanded") !== "true", true); });
+    // sempre abre recolhida; só abre se o link apontar para dentro dela
+    let ini = !!(location.hash && (box.id === location.hash.slice(1) || box.querySelector(location.hash)));
+    por(ini, false);
+  }
+  function envelopadas() {
+    document.querySelectorAll(".conteudo main:not(.miolo)").forEach((m) => {
+      const hs = Array.from(m.children).filter((x) => x.tagName === "H2");
+      hs.forEach((h) => {
+        const sec = document.createElement("section");
+        sec.className = "bloco env";
+        m.insertBefore(sec, h);
+        let n = h;
+        while (n && !(n !== h && n.tagName === "H2")) { const nx = n.nextElementSibling; sec.append(n); n = nx; }
+      });
+    });
+  }
+  function caixas() {
+    envelopadas();
+    document.querySelectorAll(".bloco, section.passo").forEach((b) => {
+      if (b.querySelector(":scope > details.recolhe")) return;
+      const cab = b.querySelector(":scope > header > h2, :scope > h2, :scope > header > h3, :scope > h3");
+      if (cab) recolhivel(b, cab);
+    });
+    document.querySelectorAll(".secao").forEach((b) => { const cab = b.querySelector(":scope > h3"); if (cab) recolhivel(b, cab); });
+    const ct = document.querySelector(".rec-tudo");
+    if (ct && nRec > 1) {
+      ct.hidden = false;
+      ct.querySelectorAll("button").forEach((x) => (x.style.cssText += ";width:auto;display:inline-flex;flex:0 0 auto"));
+      ct.addEventListener("click", (e) => {
+        const b = e.target.closest("button"); if (!b) return;
+        const ab = b.dataset.rec === "1";
+        document.querySelectorAll(".bloco, .secao, section.passo").forEach((x) => x._rec && x._rec(ab, true));
+      });
+    }
+  }
+
+  /* ---------- cascata clicável: linha → máquina → subconjunto → componente → sintoma */
+  function cascata(el) {
+    const D = JSON.parse(document.getElementById(el.dataset.src).textContent);
+    const niveis = D.niveis || ["Máquina", "Subconjunto", "Componente", "Sintoma (modo de falha)"];
+    const N = niveis.length, sel = new Array(N - 1).fill(0);
+    const un = D.unid || "h";
+    const f1 = (x) => (un === "h" ? x.toFixed(1).replace(".", ",") + " h" : x.toLocaleString("pt-BR") + " " + un);
+    const extra = (x) => (x.iq != null ? '<span class="vl">IQ ' + x.iq + (x.re != null ? " · reinc. " + x.re + "%" : "") + "</span>" : "");
+    function desenha() {
+      let nos = D.filhos, html = "";
+      for (let k = 0; k < N; k++) {
+        const tot = nos.reduce((a, b) => a + b.h, 0) || 1, mx = Math.max(...nos.map((x) => x.h), 0.01);
+        html += '<div class="col"><h4>' + niveis[k] + "</h4>" + nos.slice(0, 8).map((x, i) =>
+          '<button type="button" data-k="' + k + '" data-i="' + i + '" aria-pressed="' + (k < N - 1 && i === sel[k]) + '"' + (k === N - 1 ? " disabled" : "") + ">" +
+          '<span class="nm">' + x.nome.replace(/</g, "&lt;") + "</span>" +
+          '<span class="br"><i style="width:' + (100 * x.h / mx).toFixed(0) + '%"></i></span>' +
+          '<span class="vl">' + f1(x.h) + " · " + Math.round(100 * x.h / tot) + "%</span>" + extra(x) + "</button>").join("") +
+          (nos.length > 8 ? '<p class="nota">+ ' + (nos.length - 8) + " itens menores</p>" : "") + "</div>";
+        if (k < N - 1) { const pr = nos[Math.min(sel[k], nos.length - 1)]; nos = (pr && pr.filhos) || []; if (!nos.length) break; }
+      }
+      el.innerHTML = html;
+    }
+    el.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-k]"); if (!b || b.disabled) return;
+      const k = +b.dataset.k; sel[k] = +b.dataset.i; for (let j = k + 1; j < N - 1; j++) sel[j] = 0; desenha();
+      const nb = el.querySelector('button[data-k="' + k + '"][data-i="' + sel[k] + '"]'); if (nb) nb.focus();
+    });
+    desenha();
+  }
+
+  /* ---------- alternância de painéis por botões (ex.: máquina na estatística da linha) */
+  function alterna(g) {
+    const bts = Array.from(g.querySelectorAll("button[data-alvo]"));
+    const pn = document.querySelectorAll(g.dataset.alterna);
+    const ir = (b) => { bts.forEach((x) => x.setAttribute("aria-pressed", x === b)); pn.forEach((p) => (p.hidden = p.dataset.chave !== b.dataset.alvo)); window.dispatchEvent(new Event("resize")); };
+    bts.forEach((b) => b.addEventListener("click", () => ir(b)));
+    if (bts[0]) ir(bts[0]);
+  }
+
+  // link interno (#id) abre a caixa recolhida que contém o alvo
+  function abreAlvo() {
+    if (!location.hash) return;
+    let el; try { el = document.querySelector(location.hash); } catch (_) { return; }
+    for (let b = el; b; b = b.parentElement) if (b._rec && b.classList.contains("recolhida")) b._rec(true, false);
+    if (el) setTimeout(() => el.scrollIntoView({ block: "start" }), 30);
+  }
+  window.addEventListener("hashchange", abreAlvo);
+  document.addEventListener("click", (ev) => { const a = ev.target.closest('a[href^="#"]'); if (a && a.getAttribute("href").length > 1) setTimeout(abreAlvo, 0); });
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".drill[data-src]").forEach(cascata);
+    document.querySelectorAll("[data-alterna]").forEach(alterna);
+    caixas();
+    abreAlvo();
+  });
+
+  // v0.9.3 · botão Tema: alterna claro/escuro e lembra a escolha
+  (function tema() {
+    const K = "rcmia-tema", R = document.documentElement;
+    let s = null; try { s = localStorage.getItem(K); } catch (_) {}
+    // v1.0: sem escolha salva, segue a aparência do sistema (como as apps da Apple)
+    const mq = matchMedia("(prefers-color-scheme: dark)");
+    const aplica = (esc) => { if (esc) R.dataset.tema = "escuro"; else delete R.dataset.tema; };
+    if (s === "escuro" || s === "claro") aplica(s === "escuro"); else aplica(mq.matches);
+    try { mq.addEventListener("change", (e) => { let x = null; try { x = localStorage.getItem(K); } catch (_) {} if (!x) aplica(e.matches); }); } catch (_) {}
+    function botao() {
+      const rail = document.querySelector(".rail"); if (!rail || rail.querySelector(".tema-bt")) return;
+      const b = document.createElement("button"); b.type = "button"; b.className = "tema-bt";
+      b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span>Tema</span>';
+      const sinc = () => { const e = R.dataset.tema === "escuro"; b.setAttribute("aria-pressed", e); b.title = e ? "Mudar para o tema claro" : "Mudar para o tema escuro"; b.setAttribute("aria-label", b.title); };
+      b.addEventListener("click", () => {
+        if (R.dataset.tema === "escuro") delete R.dataset.tema; else R.dataset.tema = "escuro";
+        try { localStorage.setItem(K, R.dataset.tema === "escuro" ? "escuro" : "claro"); } catch (_) {}
+        sinc();
+      });
+      sinc();
+      const marca = rail.querySelector(".marca"); marca ? marca.after(b) : rail.prepend(b);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", botao); else botao();
+  })();
+
+  // v1.0 · entrada coreografada (título → números → caixas, 70 ms entre elas) e números que contam até o valor
+  (function entrada() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const R = document.documentElement;
+    function vai() {
+      // só o Painel tem entrada coreografada (é o momento de leitura); nas telas de trabalho nada espera
+      if (!document.querySelector(".hero")) return;
+      let i = 0;
+      document.querySelectorAll(".topo-pg>*, .miolo>*").forEach((el) => el.style.setProperty("--i", Math.min(i++, 6)));
+      document.querySelectorAll(".hero-num>div, .etapa").forEach((el, k) => el.style.setProperty("--i", 2 + k));
+      R.classList.add("anima");
+      setTimeout(() => R.classList.remove("anima"), 2600); // solta as transformações depois da entrada
+      document.querySelectorAll("[data-conta]").forEach((el) => {
+        const fim = parseFloat(el.dataset.conta), dec = +(el.dataset.dec || 0), t0 = performance.now(), dur = 1100;
+        if (!isFinite(fim)) return;
+        const fmt = (x) => x.toLocaleString("pt-BR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+        const final = el.textContent;
+        const passo = (t) => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 4); el.textContent = fmt(fim * e); if (p < 1) requestAnimationFrame(passo); else el.textContent = final; };
+        requestAnimationFrame(passo);
+      });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", vai); else vai();
+  })();
+
+  // v1.5 · menu lateral longo: rola o próprio menu até a página aberta
+  (function menuNaPagina() {
+    const rail = document.querySelector(".rail"), at = rail && rail.querySelector("[aria-current=page]");
+    if (!at || rail.scrollHeight <= rail.clientHeight) return;
+    const d = at.getBoundingClientRect().bottom - rail.getBoundingClientRect().bottom;
+    if (d > -60) rail.scrollTop += d + rail.clientHeight / 3;
+  })();
+})();
+</script></body></html>
